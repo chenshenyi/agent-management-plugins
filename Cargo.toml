@@ -1,0 +1,3 @@
+[workspace]
+members = ["sdk", "plugins/clock", "plugins/coffee", "plugins/branch-age"]
+resolver = "3"

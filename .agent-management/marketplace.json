@@ -1,0 +1,9 @@
+{
+  "name": "am-samples",
+  "owner": { "name": "agent-management" },
+  "plugins": [
+    { "name": "clock", "source": "./plugins/clock", "description": "狀態列顯示現在時間" },
+    { "name": "coffee", "source": "./plugins/coffee", "description": "讓螢幕亮一小時（取代內建的不休眠）" },
+    { "name": "branch-age", "source": "./plugins/branch-age", "description": "卡片顯示最後 commit 多久前（取代領先與落後）" }
+  ]
+}

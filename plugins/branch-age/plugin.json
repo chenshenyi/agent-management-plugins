@@ -1,0 +1,2 @@
+{ "protocol": 1, "name": "branch-age", "bin": "branch-age", "title": "最後 commit", "description": "側欄卡片顯示最後一次 commit 多久前", "version": "0.1.0",
+  "tags": ["左側欄", "git", "範例"], "contributes": ["card"], "interval": 60, "replaces": "tracking" }
