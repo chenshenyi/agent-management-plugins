@@ -8,11 +8,12 @@ use am_plugin_sdk::{Action, Request, Response, run};
 
 const SECONDS: &str = "3600";
 
-/// 記下的行程還在、而且真的是 caffeinate
+/// 記下的行程還在、而且真的是 caffeinate。沙箱裡不能跑 `ps`（setuid），用 `pgrep`
 fn running(data: &Path) -> Option<u32> {
-    let pid: u32 = fs::read_to_string(data.join("pid")).ok()?.trim().parse().ok()?;
-    let output = Command::new("/bin/ps").args(["-o", "comm=", "-p", &pid.to_string()]).output().ok()?;
-    String::from_utf8_lossy(&output.stdout).trim().ends_with("caffeinate").then_some(pid)
+    let file = data.join("pid");
+    let pid: u32 = fs::read_to_string(&file).ok()?.trim().parse().ok()?;
+    let found = Command::new("/usr/bin/pgrep").arg("-F").arg(&file).args(["-x", "caffeinate"]).output().ok()?;
+    found.status.success().then_some(pid)
 }
 
 fn start(data: &Path) -> String {

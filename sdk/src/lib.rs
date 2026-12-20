@@ -1,4 +1,4 @@
-//! Agent Management plugin 協定版本 1：stdin 讀一個請求，stdout 印一個回答。
+//! Agent Management plugin 協定版本 2：stdin 讀一個請求，stdout 印一個回答。
 
 use std::io::{self, Read as _, Write as _};
 use std::path::PathBuf;
@@ -16,6 +16,13 @@ pub struct Request {
     pub action: Option<String>,
     #[serde(default)]
     pub targets: Vec<Target>,
+    /// 分頁：目前看的資料夾、輸入框的字、點的那一列
+    #[serde(default)]
+    pub directory: Option<PathBuf>,
+    #[serde(default)]
+    pub input: Option<String>,
+    #[serde(default)]
+    pub item: Option<String>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -31,6 +38,26 @@ pub struct Response {
     pub actions: Vec<Action>,
     pub message: String,
     pub chips: Vec<Chip>,
+    /// 分頁：輸入框的提示字（空的不顯示）與各列
+    pub placeholder: String,
+    pub rows: Vec<Row>,
+    /// 請主程式在中間欄打開檔案
+    pub open: Option<Open>,
+}
+
+#[derive(Debug, Default, Serialize)]
+pub struct Row {
+    pub id: String,
+    pub text: String,
+    pub detail: String,
+    pub depth: u32,
+}
+
+#[derive(Debug, Serialize)]
+pub struct Open {
+    /// 相對分頁的資料夾
+    pub path: String,
+    pub line: u32,
 }
 
 #[derive(Debug, Serialize)]
@@ -53,7 +80,7 @@ pub fn run(handle: impl FnOnce(Request) -> Response) -> ExitCode {
     let Ok(request) = serde_json::from_str::<Request>(&input) else {
         return ExitCode::FAILURE;
     };
-    if request.protocol != 1 {
+    if request.protocol != 2 {
         return ExitCode::FAILURE;
     }
     let Ok(answer) = serde_json::to_vec(&handle(request)) else {

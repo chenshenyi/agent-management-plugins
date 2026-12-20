@@ -1,2 +1,3 @@
-{ "protocol": 1, "name": "coffee", "bin": "coffee", "title": "咖啡", "description": "讓螢幕亮一小時，不必讓本程式一直開著", "version": "0.1.0",
-  "tags": ["狀態列", "系統", "範例"], "contributes": ["statusbar"], "interval": 30, "replaces": "awake" }
+{ "protocol": 2, "name": "coffee", "bin": "coffee", "title": "咖啡", "description": "讓螢幕亮一小時，不必讓本程式一直開著", "version": "0.1.0",
+  "tags": ["狀態列", "系統", "範例"], "permissions": ["exec:caffeinate", "exec:pgrep", "exec:kill", "signal"],
+  "contributes": ["statusbar"], "interval": 30, "replaces": "awake" }

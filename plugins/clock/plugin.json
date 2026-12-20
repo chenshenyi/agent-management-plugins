@@ -1,2 +1,3 @@
-{ "protocol": 1, "name": "clock", "bin": "clock", "title": "時鐘", "description": "狀態列顯示現在時間", "version": "0.1.0",
-  "tags": ["狀態列", "範例"], "contributes": ["statusbar"], "interval": 20 }
+{ "protocol": 2, "name": "clock", "bin": "clock", "title": "時鐘", "description": "狀態列顯示現在時間", "version": "0.1.0",
+  "tags": ["狀態列", "範例"], "permissions": ["exec:date"],
+  "contributes": ["statusbar"], "interval": 20 }
