@@ -4,6 +4,8 @@
   "plugins": [
     { "name": "clock", "source": "./plugins/clock", "description": "狀態列顯示現在時間" },
     { "name": "coffee", "source": "./plugins/coffee", "description": "讓螢幕亮一小時（取代內建的不休眠）" },
-    { "name": "branch-age", "source": "./plugins/branch-age", "description": "卡片顯示最後 commit 多久前（取代領先與落後）" }
+    { "name": "branch-age", "source": "./plugins/branch-age", "description": "卡片顯示最後 commit 多久前（取代領先與落後）" },
+    { "name": "mini-files", "source": "./plugins/mini-files", "description": "右側欄的檔案樹（取代文件分頁）" },
+    { "name": "mini-search", "source": "./plugins/mini-search", "description": "搜尋檔案內容（取代搜尋分頁）" }
   ]
 }

@@ -15,6 +15,8 @@ agent-management plugin install clock@am-samples --yes    # 建置並安裝（�
 | `clock` | 狀態列：現在時間 | — |
 | `coffee` | 狀態列：讓螢幕亮一小時 | 內建 `awake` |
 | `branch-age` | 側欄卡片：最後一次 commit 多久前 | 內建 `tracking` |
+| `mini-files` | 右側欄分頁：檔案樹 | 內建 `files` |
+| `mini-search` | 右側欄分頁：搜尋 | 內建 `search` |
 
 ## 寫一個 plugin
 
@@ -26,14 +28,15 @@ agent-management plugin install clock@am-samples --yes    # 建置並安裝（�
 
 | 鍵 | 內容 |
 |---|---|
-| `protocol` | 目前是 1 |
+| `protocol` | 目前是 2 |
 | `name`、`bin` | 小寫英數字與 `-` |
 | `title`、`description`、`version`、`tags` | 顯示用 |
-| `contributes` | `statusbar`、`card` |
+| `permissions` | `read:workspace`、`write:workspace`、`network`、`signal`、`exec:git｜date｜caffeinate｜pgrep｜kill` |
+| `contributes` | `statusbar`、`card`、`tab` |
 | `interval` | 幾秒查一次（最少 5，預設 30） |
 | `replaces` | 取代哪個內建 plugin（選填） |
 
-## 通訊協定（版本 1）
+## 通訊協定（版本 2）
 
 每次請求開一次行程：stdin 一個 JSON，stdout 一個 JSON，10 秒內結束。
 
@@ -42,7 +45,8 @@ agent-management plugin install clock@am-samples --yes    # 建置並安裝（�
 | `statusbar` | — | `text`、`lines`、`actions: [{id, title}]` |
 | `action` | `action` | `message` |
 | `card` | `targets: [{path, branch}]` | `chips: [{path, text}]` |
+| `tab` | `directory`、`input`、`item`（點了哪一列） | `placeholder`、`rows: [{id, text, detail, depth}]`、`open: {path, line}`、`message` |
 
 每個請求都有 `protocol` 與 `data`（plugin 可以寫東西的資料夾）。`sdk/` 把讀寫包好了。
 
-plugin 以你的權限執行，沒有沙箱。
+plugin 跑在沙箱裡：預設只能讀寫自己的資料夾，其他要在 `permissions` 宣告、使用者同意。

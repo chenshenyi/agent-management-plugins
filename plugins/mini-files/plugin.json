@@ -1,0 +1,2 @@
+{ "protocol": 2, "name": "mini-files", "bin": "mini-files", "title": "簡易文件", "description": "右側欄的檔案樹", "version": "0.1.0",
+  "tags": ["右側欄", "檔案", "範例"], "permissions": ["read:workspace"], "contributes": ["tab"], "replaces": "files" }

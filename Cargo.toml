@@ -1,3 +1,3 @@
 [workspace]
-members = ["sdk", "plugins/clock", "plugins/coffee", "plugins/branch-age"]
+members = ["sdk", "plugins/clock", "plugins/coffee", "plugins/branch-age", "plugins/mini-files", "plugins/mini-search"]
 resolver = "3"
