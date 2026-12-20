@@ -1,6 +1,6 @@
 # agent-management-plugins
 
-[Agent Management](https://claude.com/claude-code) 的 plugin 市集，用來測試「從 git repo 安裝 plugin」。
+Agent Management（管理 Claude Code session 的 App）的 plugin 市集，用來測試「從 git repo 安裝 plugin」。
 
 ```sh
 agent-management plugin marketplace add <擁有者>/agent-management-plugins
