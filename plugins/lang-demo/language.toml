@@ -15,7 +15,7 @@ start = '"'
 end = '"'
 escapable = true
 
-[[blocks]]
+# 到行尾的註解：用單一規則，不用有頭有尾的區塊
+[[keywords]]
 kind = "comment"
-start = '#'
-end = '$'
+pattern = '#.*'
