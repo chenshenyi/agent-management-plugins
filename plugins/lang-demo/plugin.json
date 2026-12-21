@@ -1,3 +1,0 @@
-{ "protocol": 2, "name": "lang-demo", "title": "示範語言", "description": "副檔名 .demo 的語法上色（只有一個定義檔，不執行任何東西）", "version": "0.1.0",
-  "tags": ["語法上色", "範例"], "level": "data", "language": "language.toml",
-  "contributes": ["language"], "requires": [{ "name": "highlight" }] }

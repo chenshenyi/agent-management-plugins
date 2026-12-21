@@ -1,6 +1,7 @@
-//! Agent Management plugin 協定版本 2：stdin 讀一個請求，stdout 印一個回答。
+//! Agent Management plugin 協定：版本 2 是 stdin 讀一個請求、stdout 印一個回答（`run`）；
+//! 版本 3 是常駐，一行一個請求、一行一個回答，也能主動推更新（`run_persistent`、`push`）。
 
-use std::io::{self, Read as _, Write as _};
+use std::io::{self, BufRead as _, Read as _, Write as _};
 use std::path::PathBuf;
 use std::process::ExitCode;
 
@@ -9,6 +10,9 @@ use serde::{Deserialize, Serialize};
 #[derive(Debug, Deserialize)]
 pub struct Request {
     pub protocol: u32,
+    /// 常駐連線才有：回答要帶同一個編號（`run_persistent` 幫你帶）
+    #[serde(default)]
+    pub id: Option<u64>,
     pub method: String,
     /// 可以寫東西的資料夾
     pub data: PathBuf,
@@ -77,6 +81,8 @@ pub struct Action {
 pub struct Chip {
     pub path: PathBuf,
     pub text: String,
+    /// 語意色：`success`、`accent`、`danger`、`warning`、`muted`；空的是一般的小字
+    pub tone: String,
 }
 
 pub fn run(handle: impl FnOnce(Request) -> Response) -> ExitCode {
@@ -94,4 +100,40 @@ pub fn run(handle: impl FnOnce(Request) -> Response) -> ExitCode {
         return ExitCode::FAILURE;
     };
     if io::stdout().write_all(&answer).is_ok() { ExitCode::SUCCESS } else { ExitCode::FAILURE }
+}
+
+/// 協定 3（常駐）：一直讀 stdin，一行一個請求，回答一行（自動帶同一個 `id`）；stdin 關了就結束
+pub fn run_persistent(mut handle: impl FnMut(Request) -> Response) -> ExitCode {
+    let stdin = io::stdin();
+    let mut out = io::stdout();
+    for line in stdin.lock().lines().map_while(Result::ok) {
+        let Ok(request) = serde_json::from_str::<Request>(&line) else {
+            return ExitCode::FAILURE;
+        };
+        let id = request.id;
+        let Ok(mut answer) = serde_json::to_value(handle(request)) else {
+            return ExitCode::FAILURE;
+        };
+        if let (Some(object), Some(id)) = (answer.as_object_mut(), id) {
+            object.insert("id".to_owned(), id.into());
+        }
+        if writeln!(out, "{answer}").and_then(|()| out.flush()).is_err() {
+            return ExitCode::FAILURE;
+        }
+    }
+    ExitCode::SUCCESS
+}
+
+/// 主動推一個更新給畫面：`method` 是 `statusbar`、`card`、`tab` 或 `filter`。只能在 `run_persistent` 的處理函式之外、
+/// 或另一條執行緒呼叫，免得跟回答的那一行擠在一起
+pub fn push(method: &str, response: &Response) -> io::Result<()> {
+    let Ok(mut value) = serde_json::to_value(response) else {
+        return Err(io::Error::other("回答轉不成 JSON"));
+    };
+    if let Some(object) = value.as_object_mut() {
+        object.insert("update".to_owned(), method.into());
+    }
+    let mut out = io::stdout().lock();
+    writeln!(out, "{value}")?;
+    out.flush()
 }

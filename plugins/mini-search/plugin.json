@@ -1,2 +1,0 @@
-{ "protocol": 2, "name": "mini-search", "bin": "mini-search", "title": "簡易搜尋", "description": "搜尋檔案內容", "version": "0.1.0",
-  "tags": ["右側欄", "檔案", "範例"], "permissions": ["read:workspace"], "contributes": ["tab"], "replaces": "search" }

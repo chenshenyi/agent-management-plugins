@@ -32,7 +32,7 @@ fn handle(request: Request) -> Response {
         .targets
         .into_iter()
         .take_while(|_| started.elapsed() < BUDGET)
-        .filter_map(|target| age(&target.path, now).map(|text| Chip { path: target.path, text }))
+        .filter_map(|target| age(&target.path, now).map(|text| Chip { path: target.path, text, tone: "muted".to_owned() }))
         .collect();
     Response { chips, ..Response::default() }
 }

@@ -1,0 +1,15 @@
+{
+  "protocol": 2,
+  "name": "theme-paper",
+  "title": "紙張",
+  "description": "暖色的淺色，像米黃色的紙；深色是咖啡色",
+  "version": "0.1.0",
+  "tags": [
+    "主題"
+  ],
+  "level": "data",
+  "theme": "theme.toml",
+  "contributes": [
+    "theme"
+  ]
+}

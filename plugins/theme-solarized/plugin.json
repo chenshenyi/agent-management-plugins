@@ -1,0 +1,15 @@
+{
+  "protocol": 2,
+  "name": "theme-solarized",
+  "title": "Solarized",
+  "description": "Ethan Schoonover 的 Solarized 配色",
+  "version": "0.1.0",
+  "tags": [
+    "主題"
+  ],
+  "level": "data",
+  "theme": "theme.toml",
+  "contributes": [
+    "theme"
+  ]
+}
