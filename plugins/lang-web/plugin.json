@@ -1,0 +1,20 @@
+{
+  "protocol": 2,
+  "name": "lang-web",
+  "title": "HTML／CSS／XML",
+  "description": "HTML／CSS／XML 的語法上色（資料型，不執行任何東西）",
+  "version": "0.1.0",
+  "tags": [
+    "語法上色"
+  ],
+  "level": "data",
+  "language": "language.toml",
+  "requires": [
+    {
+      "name": "highlight"
+    }
+  ],
+  "contributes": [
+    "language"
+  ]
+}

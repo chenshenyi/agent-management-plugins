@@ -1,0 +1,2 @@
+names = ["cpp", "c++", "objective-c"]
+extensions = ["c", "h", "cpp", "hpp", "cc", "cxx", "hh", "mm", "objc"]

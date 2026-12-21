@@ -1,0 +1,2 @@
+names = ["javascript", "typescript"]
+extensions = ["js", "mjs", "cjs", "jsx", "ts", "tsx", "mts", "cts"]

@@ -1,0 +1,2 @@
+names = ["markdown"]
+extensions = ["md", "markdown"]

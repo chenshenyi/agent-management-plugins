@@ -31,6 +31,90 @@
       "source": "./plugins/theme-solarized",
       "category": "theme",
       "description": "Solarized 配色"
+    },
+    {
+      "name": "lang-rust",
+      "source": "./plugins/lang-rust",
+      "category": "language",
+      "description": "Rust 的語法上色"
+    },
+    {
+      "name": "lang-python",
+      "source": "./plugins/lang-python",
+      "category": "language",
+      "description": "Python 的語法上色"
+    },
+    {
+      "name": "lang-javascript",
+      "source": "./plugins/lang-javascript",
+      "category": "language",
+      "description": "JavaScript／TypeScript 的語法上色"
+    },
+    {
+      "name": "lang-c",
+      "source": "./plugins/lang-c",
+      "category": "language",
+      "description": "C／C++／Objective-C 的語法上色"
+    },
+    {
+      "name": "lang-shell",
+      "source": "./plugins/lang-shell",
+      "category": "language",
+      "description": "Shell 的語法上色"
+    },
+    {
+      "name": "lang-go",
+      "source": "./plugins/lang-go",
+      "category": "language",
+      "description": "Go 的語法上色"
+    },
+    {
+      "name": "lang-swift",
+      "source": "./plugins/lang-swift",
+      "category": "language",
+      "description": "Swift 的語法上色"
+    },
+    {
+      "name": "lang-web",
+      "source": "./plugins/lang-web",
+      "category": "language",
+      "description": "HTML／CSS／XML 的語法上色"
+    },
+    {
+      "name": "lang-config",
+      "source": "./plugins/lang-config",
+      "category": "language",
+      "description": "JSON／TOML／YAML 的語法上色"
+    },
+    {
+      "name": "lang-markdown",
+      "source": "./plugins/lang-markdown",
+      "category": "language",
+      "description": "Markdown 的語法上色"
+    },
+    {
+      "name": "lang-lean",
+      "source": "./plugins/lang-lean",
+      "category": "language",
+      "description": "Lean 4 的語法上色"
+    },
+    {
+      "name": "lang-slint",
+      "source": "./plugins/lang-slint",
+      "category": "language",
+      "description": "Slint 的語法上色"
+    },
+    {
+      "name": "lang-ignore",
+      "source": "./plugins/lang-ignore",
+      "category": "language",
+      "description": ".gitignore 等 的語法上色"
+    },
+    {
+      "name": "lang-other",
+      "source": "./plugins/lang-other",
+      "category": "language",
+      "description": "其他語言 的語法上色"
     }
   ]
 }

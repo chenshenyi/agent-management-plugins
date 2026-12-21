@@ -1,0 +1,8 @@
+names = ["config"]
+extensions = ["json", "jsonc", "json5", "toml", "yaml", "yml", "ini", "cfg", "hcl", "tf", "tfvars", "tfstate", "lock", "jsonl"]
+
+# 沒有自己規則的副檔名借用引擎內建的哪一種
+[like]
+tfstate = "json"
+jsonl = "json"
+lock = "toml"
