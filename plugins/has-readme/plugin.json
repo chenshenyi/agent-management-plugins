@@ -1,0 +1,2 @@
+{ "protocol": 2, "name": "has-readme", "title": "有 README", "description": "側欄篩選：只留根目錄有 README 的 repo 與 worktree", "version": "0.1.0",
+  "tags": ["左側欄", "範例"], "permissions": ["read:workspace"], "contributes": ["filter"], "interval": 30 }

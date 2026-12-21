@@ -1,0 +1,21 @@
+names = ["demo"]
+extensions = ["demo"]
+
+[[keywords]]
+kind = "keyword"
+pattern = '\b(magic|spell)\b'
+
+[[keywords]]
+kind = "digit"
+pattern = '\b[0-9]+\b'
+
+[[blocks]]
+kind = "string"
+start = '"'
+end = '"'
+escapable = true
+
+[[blocks]]
+kind = "comment"
+start = '#'
+end = '$'

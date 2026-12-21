@@ -58,7 +58,7 @@ fn handle(request: Request) -> Response {
     Response {
         text: text.to_owned(),
         lines: vec!["用 caffeinate 讓螢幕保持亮".to_owned()],
-        actions: vec![Action { id: id.to_owned(), title: title.to_owned() }],
+        actions: vec![Action { id: id.to_owned(), title: title.to_owned(), checked: false }],
         ..Response::default()
     }
 }

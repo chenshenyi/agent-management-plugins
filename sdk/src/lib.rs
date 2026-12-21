@@ -34,6 +34,8 @@ pub struct Target {
 #[derive(Debug, Default, Serialize)]
 pub struct Response {
     pub text: String,
+    /// 狀態列那一格標成作用中
+    pub active: bool,
     pub lines: Vec<String>,
     pub actions: Vec<Action>,
     pub message: String,
@@ -43,6 +45,8 @@ pub struct Response {
     pub rows: Vec<Row>,
     /// 請主程式在中間欄打開檔案
     pub open: Option<Open>,
+    /// 側欄篩選：符合的路徑（`targets` 的子集）
+    pub matches: Vec<PathBuf>,
 }
 
 #[derive(Debug, Default, Serialize)]
@@ -64,6 +68,9 @@ pub struct Open {
 pub struct Action {
     pub id: String,
     pub title: String,
+    /// 目前選中的那一項
+    #[serde(default)]
+    pub checked: bool,
 }
 
 #[derive(Debug, Serialize)]

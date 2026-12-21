@@ -6,6 +6,8 @@
     { "name": "coffee", "source": "./plugins/coffee", "description": "讓螢幕亮一小時（取代內建的不休眠）" },
     { "name": "branch-age", "source": "./plugins/branch-age", "description": "卡片顯示最後 commit 多久前（取代領先與落後）" },
     { "name": "mini-files", "source": "./plugins/mini-files", "description": "右側欄的檔案樹（取代文件分頁）" },
-    { "name": "mini-search", "source": "./plugins/mini-search", "description": "搜尋檔案內容（取代搜尋分頁）" }
+    { "name": "mini-search", "source": "./plugins/mini-search", "description": "搜尋檔案內容（取代搜尋分頁）" },
+    { "name": "has-readme", "source": "./plugins/has-readme", "description": "側欄篩選：根目錄有 README 的 repo" },
+    { "name": "lang-demo", "source": "./plugins/lang-demo", "description": "資料型：.demo 檔的語法上色，不執行任何東西" }
   ]
 }
