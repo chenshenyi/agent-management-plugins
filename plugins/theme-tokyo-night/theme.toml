@@ -98,7 +98,7 @@ comment-range = "#7aa2f72e"
 # 語法上色
 syntax-keyword = "#bb9af7"
 syntax-text = "#9ece6a"
-syntax-comment = "#6f789e"
+syntax-comment = "#838aab"
 syntax-number = "#ff9e64"
 syntax-boolean = "#ff9e64"
 syntax-type = "#73daca"

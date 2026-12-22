@@ -72,7 +72,7 @@ done
 | `replaces` | 取代哪個內建 plugin（選填） |
 | `requires` | `[{ "name": "highlight", "version": "^1" }]`：依賴內建 plugin 或同市集的 plugin，資料型的會一起裝 |
 
-主題檔：`name`、`[dark]`、`[light]`，只寫想換的顏色名稱（全部名稱用 `agent-management theme show` 看），沒寫的用預設的。
+主題檔：`name`、`[dark]`、`[light]`，只寫想換的顏色名稱（全部名稱用 `agent-management theme show` 看），沒寫的先從相近的名稱推（例如 `button` 用 `control`），再沒有才用預設的。
 
 ## 翻譯
 
