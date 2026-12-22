@@ -1,0 +1,15 @@
+{
+  "protocol": 2,
+  "name": "theme-ocean",
+  "title": "海洋",
+  "description": "海洋：深海的藍綠，淺色是淺灘的水色",
+  "version": "0.1.0",
+  "tags": [
+    "主題"
+  ],
+  "level": "data",
+  "theme": "theme.toml",
+  "contributes": [
+    "theme"
+  ]
+}

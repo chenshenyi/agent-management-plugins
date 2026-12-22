@@ -1,0 +1,15 @@
+{
+  "protocol": 2,
+  "name": "theme-dracula",
+  "title": "Dracula",
+  "description": "Dracula：深紫灰配霓虹色，淺色是米黃（Alucard）",
+  "version": "0.1.0",
+  "tags": [
+    "主題"
+  ],
+  "level": "data",
+  "theme": "theme.toml",
+  "contributes": [
+    "theme"
+  ]
+}

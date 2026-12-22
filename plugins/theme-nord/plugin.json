@@ -1,0 +1,15 @@
+{
+  "protocol": 2,
+  "name": "theme-nord",
+  "title": "Nord",
+  "description": "Nord：北極的冷藍灰",
+  "version": "0.1.0",
+  "tags": [
+    "主題"
+  ],
+  "level": "data",
+  "theme": "theme.toml",
+  "contributes": [
+    "theme"
+  ]
+}

@@ -33,6 +33,78 @@
       "description": "Solarized 配色"
     },
     {
+      "name": "theme-nord",
+      "source": "./plugins/theme-nord",
+      "category": "theme",
+      "description": "Nord：北極的冷藍灰"
+    },
+    {
+      "name": "theme-dracula",
+      "source": "./plugins/theme-dracula",
+      "category": "theme",
+      "description": "Dracula：深紫灰配霓虹色，淺色是米黃（Alucard）"
+    },
+    {
+      "name": "theme-catppuccin",
+      "source": "./plugins/theme-catppuccin",
+      "category": "theme",
+      "description": "Catppuccin：柔和的粉彩，深色 Mocha、淺色 Latte"
+    },
+    {
+      "name": "theme-gruvbox",
+      "source": "./plugins/theme-gruvbox",
+      "category": "theme",
+      "description": "Gruvbox：復古的暖棕與橘"
+    },
+    {
+      "name": "theme-tokyo-night",
+      "source": "./plugins/theme-tokyo-night",
+      "category": "theme",
+      "description": "Tokyo Night：夜裡的靛藍與霓虹"
+    },
+    {
+      "name": "theme-rose-pine",
+      "source": "./plugins/theme-rose-pine",
+      "category": "theme",
+      "description": "Rosé Pine：玫瑰、松綠與淡金，淺色 Dawn"
+    },
+    {
+      "name": "theme-everforest",
+      "source": "./plugins/theme-everforest",
+      "category": "theme",
+      "description": "Everforest：森林的綠，低對比的暖底色"
+    },
+    {
+      "name": "theme-kanagawa",
+      "source": "./plugins/theme-kanagawa",
+      "category": "theme",
+      "description": "Kanagawa：神奈川沖浪裏的墨藍與米白"
+    },
+    {
+      "name": "theme-one",
+      "source": "./plugins/theme-one",
+      "category": "theme",
+      "description": "One：Atom 的 One Dark 與 One Light"
+    },
+    {
+      "name": "theme-sakura",
+      "source": "./plugins/theme-sakura",
+      "category": "theme",
+      "description": "櫻花：粉紅重點色，深色是梅子色"
+    },
+    {
+      "name": "theme-ocean",
+      "source": "./plugins/theme-ocean",
+      "category": "theme",
+      "description": "海洋：深海的藍綠，淺色是淺灘的水色"
+    },
+    {
+      "name": "theme-contrast",
+      "source": "./plugins/theme-contrast",
+      "category": "theme",
+      "description": "高對比：黑底白字與白底黑字，字與框線都特別清楚"
+    },
+    {
       "name": "lang-c",
       "source": "./plugins/lang-c",
       "category": "language",

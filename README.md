@@ -20,7 +20,21 @@ agent-management plugin install theme-midnight@am-plugins --yes    # 安裝
 | `theme-midnight` | 資料（主題） | 午夜：深藍黑的深色與清爽的淺色 | — |
 | `theme-paper` | 資料（主題） | 紙張：暖色的淺色，深色是咖啡色 | — |
 | `theme-solarized` | 資料（主題） | Solarized | — |
+| `theme-nord` | 資料（主題） | Nord：北極的冷藍灰 | — |
+| `theme-dracula` | 資料（主題） | Dracula：深紫灰配霓虹色，淺色是米黃（Alucard） | — |
+| `theme-catppuccin` | 資料（主題） | Catppuccin：柔和的粉彩，深色 Mocha、淺色 Latte | — |
+| `theme-gruvbox` | 資料（主題） | Gruvbox：復古的暖棕與橘 | — |
+| `theme-tokyo-night` | 資料（主題） | Tokyo Night：夜裡的靛藍與霓虹 | — |
+| `theme-rose-pine` | 資料（主題） | Rosé Pine：玫瑰、松綠與淡金，淺色 Dawn | — |
+| `theme-everforest` | 資料（主題） | Everforest：森林的綠，低對比的暖底色 | — |
+| `theme-kanagawa` | 資料（主題） | Kanagawa：神奈川沖浪裏的墨藍與米白 | — |
+| `theme-one` | 資料（主題） | One：Atom 的 One Dark 與 One Light | — |
+| `theme-sakura` | 資料（主題） | 櫻花：粉紅重點色，深色是梅子色 | — |
+| `theme-ocean` | 資料（主題） | 海洋：深海的藍綠，淺色是淺灘的水色 | — |
+| `theme-contrast` | 資料（主題） | 高對比：黑底白字與白底黑字，字與框線都特別清楚 | — |
 | `lang-*`（59 個） | 資料（語言） | 語法上色，一種語言一個，清單見 `.agent-management/marketplace.json` | —（App 只帶上色引擎，語言從這裡裝） |
+
+部分主題的配色依下列專案調整（補了介面要的底色層次，對比不夠的顏色調過明度）：[Nord](https://github.com/nordtheme/nord)（MIT）、[Dracula](https://github.com/dracula/dracula-theme)（MIT）、[Catppuccin](https://github.com/catppuccin/palette)（MIT）、[Gruvbox](https://github.com/morhetz/gruvbox)（MIT/X11）、[Tokyo Night](https://github.com/enkia/tokyo-night-vscode-theme)（MIT）、[Rosé Pine](https://github.com/rose-pine/neovim)（MIT）、[Everforest](https://github.com/sainnhe/everforest)（MIT）、[Kanagawa](https://github.com/rebelot/kanagawa.nvim)（MIT）、[One](https://github.com/atom/atom)（MIT）。
 
 主題與語言是不執行任何東西的資料 plugin，安裝只是複製一個檔案。語言 plugin 依賴 App 內建的 `highlight`（上色引擎）；要全部裝起來，在這個 repo 裡跑：
 

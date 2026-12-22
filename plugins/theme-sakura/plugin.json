@@ -1,0 +1,15 @@
+{
+  "protocol": 2,
+  "name": "theme-sakura",
+  "title": "櫻花",
+  "description": "櫻花：粉紅重點色，深色是梅子色",
+  "version": "0.1.0",
+  "tags": [
+    "主題"
+  ],
+  "level": "data",
+  "theme": "theme.toml",
+  "contributes": [
+    "theme"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "protocol": 2,
+  "name": "theme-rose-pine",
+  "title": "Rosé Pine",
+  "description": "Rosé Pine：玫瑰、松綠與淡金，淺色 Dawn",
+  "version": "0.1.0",
+  "tags": [
+    "主題"
+  ],
+  "level": "data",
+  "theme": "theme.toml",
+  "contributes": [
+    "theme"
+  ]
+}

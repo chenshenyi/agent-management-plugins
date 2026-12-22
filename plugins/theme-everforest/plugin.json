@@ -1,0 +1,15 @@
+{
+  "protocol": 2,
+  "name": "theme-everforest",
+  "title": "Everforest",
+  "description": "Everforest：森林的綠，低對比的暖底色",
+  "version": "0.1.0",
+  "tags": [
+    "主題"
+  ],
+  "level": "data",
+  "theme": "theme.toml",
+  "contributes": [
+    "theme"
+  ]
+}

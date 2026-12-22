@@ -1,0 +1,15 @@
+{
+  "protocol": 2,
+  "name": "theme-one",
+  "title": "One",
+  "description": "One：Atom 的 One Dark 與 One Light",
+  "version": "0.1.0",
+  "tags": [
+    "主題"
+  ],
+  "level": "data",
+  "theme": "theme.toml",
+  "contributes": [
+    "theme"
+  ]
+}

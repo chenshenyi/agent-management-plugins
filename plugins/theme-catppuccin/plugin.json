@@ -1,0 +1,15 @@
+{
+  "protocol": 2,
+  "name": "theme-catppuccin",
+  "title": "Catppuccin",
+  "description": "Catppuccin：柔和的粉彩，深色 Mocha、淺色 Latte",
+  "version": "0.1.0",
+  "tags": [
+    "主題"
+  ],
+  "level": "data",
+  "theme": "theme.toml",
+  "contributes": [
+    "theme"
+  ]
+}

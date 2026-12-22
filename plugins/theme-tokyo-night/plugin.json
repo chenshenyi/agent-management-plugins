@@ -1,0 +1,15 @@
+{
+  "protocol": 2,
+  "name": "theme-tokyo-night",
+  "title": "Tokyo Night",
+  "description": "Tokyo Night：夜裡的靛藍與霓虹",
+  "version": "0.1.0",
+  "tags": [
+    "主題"
+  ],
+  "level": "data",
+  "theme": "theme.toml",
+  "contributes": [
+    "theme"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "protocol": 2,
+  "name": "theme-contrast",
+  "title": "高對比",
+  "description": "高對比：黑底白字與白底黑字，字與框線都特別清楚",
+  "version": "0.1.0",
+  "tags": [
+    "主題"
+  ],
+  "level": "data",
+  "theme": "theme.toml",
+  "contributes": [
+    "theme"
+  ]
+}

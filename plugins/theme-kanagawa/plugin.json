@@ -1,0 +1,15 @@
+{
+  "protocol": 2,
+  "name": "theme-kanagawa",
+  "title": "Kanagawa",
+  "description": "Kanagawa：神奈川沖浪裏的墨藍與米白",
+  "version": "0.1.0",
+  "tags": [
+    "主題"
+  ],
+  "level": "data",
+  "theme": "theme.toml",
+  "contributes": [
+    "theme"
+  ]
+}
