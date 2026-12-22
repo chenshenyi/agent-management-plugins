@@ -1,0 +1,19 @@
+{
+  "protocol": 2,
+  "name": "locale-zh-hans",
+  "title": "简体中文",
+  "description": "Simplified Chinese: the whole app and its command line",
+  "version": "0.1.0",
+  "tags": [
+    "Languages"
+  ],
+  "locales": {
+    "zh-Hant": "locales/zh-Hant.toml",
+    "zh-Hans": "locales/zh-Hans.toml"
+  },
+  "level": "data",
+  "locale": "messages.toml",
+  "contributes": [
+    "locale"
+  ]
+}

@@ -2,13 +2,17 @@
   "protocol": 2,
   "name": "branch-age",
   "bin": "branch-age",
-  "title": "最後 commit",
-  "description": "側欄卡片顯示最後一次 commit 多久前",
-  "version": "0.1.0",
+  "title": "Last commit",
+  "description": "Shows on sidebar cards how long ago the last commit was",
+  "version": "0.2.0",
   "tags": [
-    "左側欄",
+    "Left sidebar",
     "git"
   ],
+  "locales": {
+    "zh-Hant": "locales/zh-Hant.toml",
+    "zh-Hans": "locales/zh-Hans.toml"
+  },
   "permissions": [
     "read:workspace",
     "exec:git"

@@ -1,12 +1,16 @@
 {
   "protocol": 2,
   "name": "theme-paper",
-  "title": "紙張",
-  "description": "暖色的淺色，像米黃色的紙；深色是咖啡色",
-  "version": "0.1.0",
+  "title": "Paper",
+  "description": "A warm light set like cream paper; the dark one is coffee brown",
+  "version": "0.2.0",
   "tags": [
-    "主題"
+    "Themes"
   ],
+  "locales": {
+    "zh-Hant": "locales/zh-Hant.toml",
+    "zh-Hans": "locales/zh-Hans.toml"
+  },
   "level": "data",
   "theme": "theme.toml",
   "contributes": [

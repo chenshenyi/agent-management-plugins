@@ -16,9 +16,10 @@ fn running(data: &Path) -> Option<u32> {
     found.status.success().then_some(pid)
 }
 
-fn start(data: &Path) -> String {
+fn start(request: &Request) -> String {
+    let data = request.data.as_path();
     if running(data).is_some() {
-        return "已經開著".to_owned();
+        return request.tr("Already on");
     }
     let child = Command::new("/usr/bin/caffeinate")
         .args(["-d", "-t", SECONDS])
@@ -28,37 +29,38 @@ fn start(data: &Path) -> String {
         .spawn();
     match child {
         Ok(child) => match fs::write(data.join("pid"), child.id().to_string()) {
-            Ok(()) => "螢幕保持亮一小時".to_owned(),
-            Err(error) => format!("記不下行程編號：{error}"),
+            Ok(()) => request.tr("The screen stays on for an hour"),
+            Err(error) => request.tr("Could not note the process id: {error}").replace("{error}", &error.to_string()),
         },
-        Err(error) => format!("開不了 caffeinate：{error}"),
+        Err(error) => request.tr("Could not start caffeinate: {error}").replace("{error}", &error.to_string()),
     }
 }
 
-fn stop(data: &Path) -> String {
+fn stop(request: &Request) -> String {
+    let data = request.data.as_path();
     let Some(pid) = running(data) else {
-        return "本來就沒開".to_owned();
+        return request.tr("It was not on");
     };
     let done = Command::new("/bin/kill").arg(pid.to_string()).status().is_ok_and(|status| status.success());
-    if done { "已恢復照系統設定".to_owned() } else { "停不掉".to_owned() }
+    request.tr(if done { "Back to the system settings" } else { "Could not stop it" })
 }
 
 fn handle(request: Request) -> Response {
     let data = request.data.as_path();
     if request.method == "action" {
         let message = match request.action.as_deref() {
-            Some("on") => start(data),
-            Some("off") => stop(data),
-            _ => "不認得的動作".to_owned(),
+            Some("on") => start(&request),
+            Some("off") => stop(&request),
+            _ => request.tr("Unknown action"),
         };
         return Response { message, ..Response::default() };
     }
     let on = running(data).is_some();
-    let (text, id, title) = if on { ("咖啡：開", "off", "停止") } else { ("咖啡：關", "on", "亮一小時") };
+    let (text, id, title) = if on { ("Coffee: on", "off", "Stop") } else { ("Coffee: off", "on", "Keep on for an hour") };
     Response {
-        text: text.to_owned(),
-        lines: vec!["用 caffeinate 讓螢幕保持亮".to_owned()],
-        actions: vec![Action { id: id.to_owned(), title: title.to_owned(), checked: false }],
+        text: request.tr(text),
+        lines: vec![request.tr("Keeps the screen on with caffeinate")],
+        actions: vec![Action { id: id.to_owned(), title: request.tr(title), checked: false }],
         ..Response::default()
     }
 }

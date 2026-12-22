@@ -1,12 +1,16 @@
 {
   "protocol": 2,
   "name": "theme-sakura",
-  "title": "櫻花",
-  "description": "櫻花：粉紅重點色，深色是梅子色",
-  "version": "0.1.0",
+  "title": "Sakura",
+  "description": "Sakura: pink accents; the dark one is plum",
+  "version": "0.2.0",
   "tags": [
-    "主題"
+    "Themes"
   ],
+  "locales": {
+    "zh-Hant": "locales/zh-Hant.toml",
+    "zh-Hans": "locales/zh-Hans.toml"
+  },
   "level": "data",
   "theme": "theme.toml",
   "contributes": [

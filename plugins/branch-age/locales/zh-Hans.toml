@@ -1,0 +1,8 @@
+title = "最后 commit"
+description = "侧边栏卡片显示最后一次 commit 多久前"
+tags = ["左侧边栏", "git"]
+
+[messages]
+"{count} min ago" = "{count} 分钟前"
+"{count} h ago" = "{count} 小时前"
+"{count} d ago" = "{count} 天前"

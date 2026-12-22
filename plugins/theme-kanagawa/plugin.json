@@ -2,11 +2,15 @@
   "protocol": 2,
   "name": "theme-kanagawa",
   "title": "Kanagawa",
-  "description": "Kanagawa：神奈川沖浪裏的墨藍與米白",
-  "version": "0.1.0",
+  "description": "Kanagawa: the ink blue and off-white of The Great Wave",
+  "version": "0.2.0",
   "tags": [
-    "主題"
+    "Themes"
   ],
+  "locales": {
+    "zh-Hant": "locales/zh-Hant.toml",
+    "zh-Hans": "locales/zh-Hans.toml"
+  },
   "level": "data",
   "theme": "theme.toml",
   "contributes": [

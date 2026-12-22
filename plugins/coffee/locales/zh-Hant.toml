@@ -1,0 +1,18 @@
+title = "咖啡"
+description = "讓螢幕亮一小時，不必讓本程式一直開著"
+tags = ["狀態列", "系統"]
+
+[messages]
+"Already on" = "已經開著"
+"The screen stays on for an hour" = "螢幕保持亮一小時"
+"Could not note the process id: {error}" = "記不下行程編號：{error}"
+"Could not start caffeinate: {error}" = "開不了 caffeinate：{error}"
+"It was not on" = "本來就沒開"
+"Back to the system settings" = "已恢復照系統設定"
+"Could not stop it" = "停不掉"
+"Unknown action" = "不認得的動作"
+"Coffee: on" = "咖啡：開"
+"Stop" = "停止"
+"Coffee: off" = "咖啡：關"
+"Keep on for an hour" = "亮一小時"
+"Keeps the screen on with caffeinate" = "用 caffeinate 讓螢幕保持亮"

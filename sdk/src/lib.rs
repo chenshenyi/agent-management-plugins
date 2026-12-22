@@ -1,6 +1,7 @@
 //! Agent Management plugin 協定：版本 2 是 stdin 讀一個請求、stdout 印一個回答（`run`）；
 //! 版本 3 是常駐，一行一個請求、一行一個回答，也能主動推更新（`run_persistent`、`push`）。
 
+use std::collections::BTreeMap;
 use std::io::{self, BufRead as _, Read as _, Write as _};
 use std::path::PathBuf;
 use std::process::ExitCode;
@@ -27,6 +28,19 @@ pub struct Request {
     pub input: Option<String>,
     #[serde(default)]
     pub item: Option<String>,
+    /// 用哪個語言回答；`en` 是原文。舊版的 App 不給，當成原文
+    #[serde(default)]
+    pub locale: String,
+    /// 那個語言的翻譯（`locales/<代號>.toml` 的 `[messages]`）
+    #[serde(default)]
+    pub messages: BTreeMap<String, String>,
+}
+
+impl Request {
+    /// 英文原文換成使用者選的語言；沒有翻譯就是原文。帶資料的句子寫 `{count}` 之類的佔位，翻完再 `replace`
+    pub fn tr(&self, source: &str) -> String {
+        self.messages.get(source).map_or(source, String::as_str).to_owned()
+    }
 }
 
 #[derive(Debug, Deserialize)]
@@ -128,7 +142,7 @@ pub fn run_persistent(mut handle: impl FnMut(Request) -> Response) -> ExitCode {
 /// 或另一條執行緒呼叫，免得跟回答的那一行擠在一起
 pub fn push(method: &str, response: &Response) -> io::Result<()> {
     let Ok(mut value) = serde_json::to_value(response) else {
-        return Err(io::Error::other("回答轉不成 JSON"));
+        return Err(io::Error::other("the answer cannot be turned into JSON"));
     };
     if let Some(object) = value.as_object_mut() {
         object.insert("update".to_owned(), method.into());

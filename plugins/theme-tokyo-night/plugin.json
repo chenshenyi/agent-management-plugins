@@ -2,11 +2,15 @@
   "protocol": 2,
   "name": "theme-tokyo-night",
   "title": "Tokyo Night",
-  "description": "Tokyo Night：夜裡的靛藍與霓虹",
-  "version": "0.1.0",
+  "description": "Tokyo Night: the indigo and neon of the night",
+  "version": "0.2.0",
   "tags": [
-    "主題"
+    "Themes"
   ],
+  "locales": {
+    "zh-Hant": "locales/zh-Hant.toml",
+    "zh-Hans": "locales/zh-Hans.toml"
+  },
   "level": "data",
   "theme": "theme.toml",
   "contributes": [

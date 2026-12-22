@@ -7,456 +7,780 @@
     {
       "name": "coffee",
       "source": "./plugins/coffee",
-      "description": "讓螢幕亮一小時（取代內建的不休眠）"
+      "description": "Keeps the screen on for an hour (replaces the built-in stay awake)",
+      "locales": {
+        "zh-Hant": "讓螢幕亮一小時（取代內建的不休眠）",
+        "zh-Hans": "让屏幕亮一小时（替换内建的不休眠）"
+      }
     },
     {
       "name": "branch-age",
       "source": "./plugins/branch-age",
-      "description": "卡片顯示最後 commit 多久前（取代領先與落後）"
+      "description": "Shows how long ago the last commit was on cards (replaces ahead and behind)",
+      "locales": {
+        "zh-Hant": "卡片顯示最後 commit 多久前（取代領先與落後）",
+        "zh-Hans": "卡片显示最后 commit 多久前（替换领先与落后）"
+      }
+    },
+    {
+      "name": "locale-zh-hans",
+      "source": "./plugins/locale-zh-hans",
+      "category": "locale",
+      "description": "Simplified Chinese: the whole app and its command line",
+      "locales": {
+        "zh-Hant": "簡體中文：整個 App 與命令列",
+        "zh-Hans": "简体中文：整个 App 与命令行"
+      }
+    },
+    {
+      "name": "locale-zh-hant",
+      "source": "./plugins/locale-zh-hant",
+      "category": "locale",
+      "description": "Traditional Chinese: the whole app and its command line",
+      "locales": {
+        "zh-Hant": "繁體中文：整個 App 與命令列",
+        "zh-Hans": "繁体中文：整个 App 与命令行"
+      }
     },
     {
       "name": "theme-midnight",
       "source": "./plugins/theme-midnight",
       "category": "theme",
-      "description": "午夜：深藍黑的深色與清爽的淺色"
+      "description": "Midnight: a blue-black dark set and a crisp light set",
+      "locales": {
+        "zh-Hant": "午夜：深藍黑的深色與清爽的淺色",
+        "zh-Hans": "午夜：深蓝黑的深色与清爽的浅色"
+      }
     },
     {
       "name": "theme-paper",
       "source": "./plugins/theme-paper",
       "category": "theme",
-      "description": "紙張：暖色的淺色，深色是咖啡色"
+      "description": "Paper: a warm light set; the dark one is coffee brown",
+      "locales": {
+        "zh-Hant": "紙張：暖色的淺色，深色是咖啡色",
+        "zh-Hans": "纸张：暖色的浅色，深色是咖啡色"
+      }
     },
     {
       "name": "theme-solarized",
       "source": "./plugins/theme-solarized",
       "category": "theme",
-      "description": "Solarized 配色"
+      "description": "Solarized colors",
+      "locales": {
+        "zh-Hant": "Solarized 配色",
+        "zh-Hans": "Solarized 配色"
+      }
     },
     {
       "name": "theme-nord",
       "source": "./plugins/theme-nord",
       "category": "theme",
-      "description": "Nord：北極的冷藍灰"
+      "description": "Nord: cool arctic blue grays",
+      "locales": {
+        "zh-Hant": "Nord：北極的冷藍灰",
+        "zh-Hans": "Nord：北极的冷蓝灰"
+      }
     },
     {
       "name": "theme-dracula",
       "source": "./plugins/theme-dracula",
       "category": "theme",
-      "description": "Dracula：深紫灰配霓虹色，淺色是米黃（Alucard）"
+      "description": "Dracula: deep purple gray with neon colors; the light one is cream (Alucard)",
+      "locales": {
+        "zh-Hant": "Dracula：深紫灰配霓虹色，淺色是米黃（Alucard）",
+        "zh-Hans": "Dracula：深紫灰配霓虹色，浅色是米黄（Alucard）"
+      }
     },
     {
       "name": "theme-catppuccin",
       "source": "./plugins/theme-catppuccin",
       "category": "theme",
-      "description": "Catppuccin：柔和的粉彩，深色 Mocha、淺色 Latte"
+      "description": "Catppuccin: soft pastels, dark Mocha and light Latte",
+      "locales": {
+        "zh-Hant": "Catppuccin：柔和的粉彩，深色 Mocha、淺色 Latte",
+        "zh-Hans": "Catppuccin：柔和的粉彩，深色 Mocha、浅色 Latte"
+      }
     },
     {
       "name": "theme-gruvbox",
       "source": "./plugins/theme-gruvbox",
       "category": "theme",
-      "description": "Gruvbox：復古的暖棕與橘"
+      "description": "Gruvbox: retro warm browns and orange",
+      "locales": {
+        "zh-Hant": "Gruvbox：復古的暖棕與橘",
+        "zh-Hans": "Gruvbox：复古的暖棕与橘"
+      }
     },
     {
       "name": "theme-tokyo-night",
       "source": "./plugins/theme-tokyo-night",
       "category": "theme",
-      "description": "Tokyo Night：夜裡的靛藍與霓虹"
+      "description": "Tokyo Night: the indigo and neon of the night",
+      "locales": {
+        "zh-Hant": "Tokyo Night：夜裡的靛藍與霓虹",
+        "zh-Hans": "Tokyo Night：夜里的靛蓝与霓虹"
+      }
     },
     {
       "name": "theme-rose-pine",
       "source": "./plugins/theme-rose-pine",
       "category": "theme",
-      "description": "Rosé Pine：玫瑰、松綠與淡金，淺色 Dawn"
+      "description": "Rosé Pine: rose, pine green and pale gold; the light one is Dawn",
+      "locales": {
+        "zh-Hant": "Rosé Pine：玫瑰、松綠與淡金，淺色 Dawn",
+        "zh-Hans": "Rosé Pine：玫瑰、松绿与淡金，浅色 Dawn"
+      }
     },
     {
       "name": "theme-everforest",
       "source": "./plugins/theme-everforest",
       "category": "theme",
-      "description": "Everforest：森林的綠，低對比的暖底色"
+      "description": "Everforest: forest greens on a warm, low-contrast background",
+      "locales": {
+        "zh-Hant": "Everforest：森林的綠，低對比的暖底色",
+        "zh-Hans": "Everforest：森林的绿，低对比的暖底色"
+      }
     },
     {
       "name": "theme-kanagawa",
       "source": "./plugins/theme-kanagawa",
       "category": "theme",
-      "description": "Kanagawa：神奈川沖浪裏的墨藍與米白"
+      "description": "Kanagawa: the ink blue and off-white of The Great Wave",
+      "locales": {
+        "zh-Hant": "Kanagawa：神奈川沖浪裏的墨藍與米白",
+        "zh-Hans": "Kanagawa：神奈川冲浪里的墨蓝与米白"
+      }
     },
     {
       "name": "theme-one",
       "source": "./plugins/theme-one",
       "category": "theme",
-      "description": "One：Atom 的 One Dark 與 One Light"
+      "description": "One: One Dark and One Light from Atom",
+      "locales": {
+        "zh-Hant": "One：Atom 的 One Dark 與 One Light",
+        "zh-Hans": "One：Atom 的 One Dark 与 One Light"
+      }
     },
     {
       "name": "theme-sakura",
       "source": "./plugins/theme-sakura",
       "category": "theme",
-      "description": "櫻花：粉紅重點色，深色是梅子色"
+      "description": "Sakura: pink accents; the dark one is plum",
+      "locales": {
+        "zh-Hant": "櫻花：粉紅重點色，深色是梅子色",
+        "zh-Hans": "樱花：粉红重点色，深色是梅子色"
+      }
     },
     {
       "name": "theme-ocean",
       "source": "./plugins/theme-ocean",
       "category": "theme",
-      "description": "海洋：深海的藍綠，淺色是淺灘的水色"
+      "description": "Ocean: deep-sea teal; the light one is the color of shallow water",
+      "locales": {
+        "zh-Hant": "海洋：深海的藍綠，淺色是淺灘的水色",
+        "zh-Hans": "海洋：深海的蓝绿，浅色是浅滩的水色"
+      }
     },
     {
       "name": "theme-contrast",
       "source": "./plugins/theme-contrast",
       "category": "theme",
-      "description": "高對比：黑底白字與白底黑字，字與框線都特別清楚"
+      "description": "High contrast: white on black and black on white, with extra clear text and borders",
+      "locales": {
+        "zh-Hant": "高對比：黑底白字與白底黑字，字與框線都特別清楚",
+        "zh-Hans": "高对比：黑底白字与白底黑字，字与框线都特别清楚"
+      }
     },
     {
       "name": "lang-c",
       "source": "./plugins/lang-c",
       "category": "language",
-      "description": "C 的語法上色"
+      "description": "Syntax highlighting for C",
+      "locales": {
+        "zh-Hant": "C 的語法上色",
+        "zh-Hans": "C 的语法高亮"
+      }
     },
     {
       "name": "lang-clojure",
       "source": "./plugins/lang-clojure",
       "category": "language",
-      "description": "Clojure 的語法上色"
+      "description": "Syntax highlighting for Clojure",
+      "locales": {
+        "zh-Hant": "Clojure 的語法上色",
+        "zh-Hans": "Clojure 的语法高亮"
+      }
     },
     {
       "name": "lang-cmake",
       "source": "./plugins/lang-cmake",
       "category": "language",
-      "description": "CMake 的語法上色"
+      "description": "Syntax highlighting for CMake",
+      "locales": {
+        "zh-Hant": "CMake 的語法上色",
+        "zh-Hans": "CMake 的语法高亮"
+      }
     },
     {
       "name": "lang-cpp",
       "source": "./plugins/lang-cpp",
       "category": "language",
-      "description": "C++ 的語法上色"
+      "description": "Syntax highlighting for C++",
+      "locales": {
+        "zh-Hant": "C++ 的語法上色",
+        "zh-Hans": "C++ 的语法高亮"
+      }
     },
     {
       "name": "lang-csharp",
       "source": "./plugins/lang-csharp",
       "category": "language",
-      "description": "C# 的語法上色"
+      "description": "Syntax highlighting for C#",
+      "locales": {
+        "zh-Hant": "C# 的語法上色",
+        "zh-Hans": "C# 的语法高亮"
+      }
     },
     {
       "name": "lang-css",
       "source": "./plugins/lang-css",
       "category": "language",
-      "description": "CSS 的語法上色"
+      "description": "Syntax highlighting for CSS",
+      "locales": {
+        "zh-Hant": "CSS 的語法上色",
+        "zh-Hans": "CSS 的语法高亮"
+      }
     },
     {
       "name": "lang-dart",
       "source": "./plugins/lang-dart",
       "category": "language",
-      "description": "Dart 的語法上色"
+      "description": "Syntax highlighting for Dart",
+      "locales": {
+        "zh-Hant": "Dart 的語法上色",
+        "zh-Hans": "Dart 的语法高亮"
+      }
     },
     {
       "name": "lang-diff",
       "source": "./plugins/lang-diff",
       "category": "language",
-      "description": "Diff 的語法上色"
+      "description": "Syntax highlighting for Diff",
+      "locales": {
+        "zh-Hant": "Diff 的語法上色",
+        "zh-Hans": "Diff 的语法高亮"
+      }
     },
     {
       "name": "lang-dockerfile",
       "source": "./plugins/lang-dockerfile",
       "category": "language",
-      "description": "Dockerfile 的語法上色"
+      "description": "Syntax highlighting for Dockerfile",
+      "locales": {
+        "zh-Hant": "Dockerfile 的語法上色",
+        "zh-Hans": "Dockerfile 的语法高亮"
+      }
     },
     {
       "name": "lang-dockerignore",
       "source": "./plugins/lang-dockerignore",
       "category": "language",
-      "description": ".dockerignore 的語法上色"
+      "description": "Syntax highlighting for .dockerignore",
+      "locales": {
+        "zh-Hant": ".dockerignore 的語法上色",
+        "zh-Hans": ".dockerignore 的语法高亮"
+      }
     },
     {
       "name": "lang-editorconfig",
       "source": "./plugins/lang-editorconfig",
       "category": "language",
-      "description": ".editorconfig 的語法上色"
+      "description": "Syntax highlighting for .editorconfig",
+      "locales": {
+        "zh-Hant": ".editorconfig 的語法上色",
+        "zh-Hans": ".editorconfig 的语法高亮"
+      }
     },
     {
       "name": "lang-elixir",
       "source": "./plugins/lang-elixir",
       "category": "language",
-      "description": "Elixir 的語法上色"
+      "description": "Syntax highlighting for Elixir",
+      "locales": {
+        "zh-Hant": "Elixir 的語法上色",
+        "zh-Hans": "Elixir 的语法高亮"
+      }
     },
     {
       "name": "lang-erlang",
       "source": "./plugins/lang-erlang",
       "category": "language",
-      "description": "Erlang 的語法上色"
+      "description": "Syntax highlighting for Erlang",
+      "locales": {
+        "zh-Hant": "Erlang 的語法上色",
+        "zh-Hans": "Erlang 的语法高亮"
+      }
     },
     {
       "name": "lang-fish",
       "source": "./plugins/lang-fish",
       "category": "language",
-      "description": "Fish 的語法上色"
+      "description": "Syntax highlighting for Fish",
+      "locales": {
+        "zh-Hant": "Fish 的語法上色",
+        "zh-Hans": "Fish 的语法高亮"
+      }
     },
     {
       "name": "lang-fortran",
       "source": "./plugins/lang-fortran",
       "category": "language",
-      "description": "Fortran 的語法上色"
+      "description": "Syntax highlighting for Fortran",
+      "locales": {
+        "zh-Hant": "Fortran 的語法上色",
+        "zh-Hans": "Fortran 的语法高亮"
+      }
     },
     {
       "name": "lang-gitattributes",
       "source": "./plugins/lang-gitattributes",
       "category": "language",
-      "description": ".gitattributes 的語法上色"
+      "description": "Syntax highlighting for .gitattributes",
+      "locales": {
+        "zh-Hant": ".gitattributes 的語法上色",
+        "zh-Hans": ".gitattributes 的语法高亮"
+      }
     },
     {
       "name": "lang-gitignore",
       "source": "./plugins/lang-gitignore",
       "category": "language",
-      "description": ".gitignore 的語法上色"
+      "description": "Syntax highlighting for .gitignore",
+      "locales": {
+        "zh-Hant": ".gitignore 的語法上色",
+        "zh-Hans": ".gitignore 的语法高亮"
+      }
     },
     {
       "name": "lang-go",
       "source": "./plugins/lang-go",
       "category": "language",
-      "description": "Go 的語法上色"
+      "description": "Syntax highlighting for Go",
+      "locales": {
+        "zh-Hant": "Go 的語法上色",
+        "zh-Hans": "Go 的语法高亮"
+      }
     },
     {
       "name": "lang-graphql",
       "source": "./plugins/lang-graphql",
       "category": "language",
-      "description": "GraphQL 的語法上色"
+      "description": "Syntax highlighting for GraphQL",
+      "locales": {
+        "zh-Hant": "GraphQL 的語法上色",
+        "zh-Hans": "GraphQL 的语法高亮"
+      }
     },
     {
       "name": "lang-groovy",
       "source": "./plugins/lang-groovy",
       "category": "language",
-      "description": "Groovy（Gradle） 的語法上色"
+      "description": "Syntax highlighting for Groovy (Gradle)",
+      "locales": {
+        "zh-Hant": "Groovy（Gradle） 的語法上色",
+        "zh-Hans": "Groovy（Gradle） 的语法高亮"
+      }
     },
     {
       "name": "lang-haskell",
       "source": "./plugins/lang-haskell",
       "category": "language",
-      "description": "Haskell 的語法上色"
+      "description": "Syntax highlighting for Haskell",
+      "locales": {
+        "zh-Hant": "Haskell 的語法上色",
+        "zh-Hans": "Haskell 的语法高亮"
+      }
     },
     {
       "name": "lang-hcl",
       "source": "./plugins/lang-hcl",
       "category": "language",
-      "description": "HCL（Terraform） 的語法上色"
+      "description": "Syntax highlighting for HCL (Terraform)",
+      "locales": {
+        "zh-Hant": "HCL（Terraform） 的語法上色",
+        "zh-Hans": "HCL（Terraform） 的语法高亮"
+      }
     },
     {
       "name": "lang-html",
       "source": "./plugins/lang-html",
       "category": "language",
-      "description": "HTML 的語法上色"
+      "description": "Syntax highlighting for HTML",
+      "locales": {
+        "zh-Hant": "HTML 的語法上色",
+        "zh-Hans": "HTML 的语法高亮"
+      }
     },
     {
       "name": "lang-ini",
       "source": "./plugins/lang-ini",
       "category": "language",
-      "description": "INI 的語法上色"
+      "description": "Syntax highlighting for INI",
+      "locales": {
+        "zh-Hant": "INI 的語法上色",
+        "zh-Hans": "INI 的语法高亮"
+      }
     },
     {
       "name": "lang-java",
       "source": "./plugins/lang-java",
       "category": "language",
-      "description": "Java 的語法上色"
+      "description": "Syntax highlighting for Java",
+      "locales": {
+        "zh-Hant": "Java 的語法上色",
+        "zh-Hans": "Java 的语法高亮"
+      }
     },
     {
       "name": "lang-javascript",
       "source": "./plugins/lang-javascript",
       "category": "language",
-      "description": "JavaScript 的語法上色"
+      "description": "Syntax highlighting for JavaScript",
+      "locales": {
+        "zh-Hant": "JavaScript 的語法上色",
+        "zh-Hans": "JavaScript 的语法高亮"
+      }
     },
     {
       "name": "lang-json",
       "source": "./plugins/lang-json",
       "category": "language",
-      "description": "JSON 的語法上色"
+      "description": "Syntax highlighting for JSON",
+      "locales": {
+        "zh-Hant": "JSON 的語法上色",
+        "zh-Hans": "JSON 的语法高亮"
+      }
     },
     {
       "name": "lang-julia",
       "source": "./plugins/lang-julia",
       "category": "language",
-      "description": "Julia 的語法上色"
+      "description": "Syntax highlighting for Julia",
+      "locales": {
+        "zh-Hant": "Julia 的語法上色",
+        "zh-Hans": "Julia 的语法高亮"
+      }
     },
     {
       "name": "lang-kotlin",
       "source": "./plugins/lang-kotlin",
       "category": "language",
-      "description": "Kotlin 的語法上色"
+      "description": "Syntax highlighting for Kotlin",
+      "locales": {
+        "zh-Hant": "Kotlin 的語法上色",
+        "zh-Hans": "Kotlin 的语法高亮"
+      }
     },
     {
       "name": "lang-latex",
       "source": "./plugins/lang-latex",
       "category": "language",
-      "description": "LaTeX 的語法上色"
+      "description": "Syntax highlighting for LaTeX",
+      "locales": {
+        "zh-Hant": "LaTeX 的語法上色",
+        "zh-Hans": "LaTeX 的语法高亮"
+      }
     },
     {
       "name": "lang-lean",
       "source": "./plugins/lang-lean",
       "category": "language",
-      "description": "Lean 4 的語法上色"
+      "description": "Syntax highlighting for Lean 4",
+      "locales": {
+        "zh-Hant": "Lean 4 的語法上色",
+        "zh-Hans": "Lean 4 的语法高亮"
+      }
     },
     {
       "name": "lang-less",
       "source": "./plugins/lang-less",
       "category": "language",
-      "description": "Less 的語法上色"
+      "description": "Syntax highlighting for Less",
+      "locales": {
+        "zh-Hant": "Less 的語法上色",
+        "zh-Hans": "Less 的语法高亮"
+      }
     },
     {
       "name": "lang-lua",
       "source": "./plugins/lang-lua",
       "category": "language",
-      "description": "Lua 的語法上色"
+      "description": "Syntax highlighting for Lua",
+      "locales": {
+        "zh-Hant": "Lua 的語法上色",
+        "zh-Hans": "Lua 的语法高亮"
+      }
     },
     {
       "name": "lang-makefile",
       "source": "./plugins/lang-makefile",
       "category": "language",
-      "description": "Makefile 的語法上色"
+      "description": "Syntax highlighting for Makefile",
+      "locales": {
+        "zh-Hant": "Makefile 的語法上色",
+        "zh-Hans": "Makefile 的语法高亮"
+      }
     },
     {
       "name": "lang-markdown",
       "source": "./plugins/lang-markdown",
       "category": "language",
-      "description": "Markdown 的語法上色"
+      "description": "Syntax highlighting for Markdown",
+      "locales": {
+        "zh-Hant": "Markdown 的語法上色",
+        "zh-Hans": "Markdown 的语法高亮"
+      }
     },
     {
       "name": "lang-nim",
       "source": "./plugins/lang-nim",
       "category": "language",
-      "description": "Nim 的語法上色"
+      "description": "Syntax highlighting for Nim",
+      "locales": {
+        "zh-Hant": "Nim 的語法上色",
+        "zh-Hans": "Nim 的语法高亮"
+      }
     },
     {
       "name": "lang-nix",
       "source": "./plugins/lang-nix",
       "category": "language",
-      "description": "Nix 的語法上色"
+      "description": "Syntax highlighting for Nix",
+      "locales": {
+        "zh-Hant": "Nix 的語法上色",
+        "zh-Hans": "Nix 的语法高亮"
+      }
     },
     {
       "name": "lang-npmignore",
       "source": "./plugins/lang-npmignore",
       "category": "language",
-      "description": ".npmignore 的語法上色"
+      "description": "Syntax highlighting for .npmignore",
+      "locales": {
+        "zh-Hant": ".npmignore 的語法上色",
+        "zh-Hans": ".npmignore 的语法高亮"
+      }
     },
     {
       "name": "lang-objective-c",
       "source": "./plugins/lang-objective-c",
       "category": "language",
-      "description": "Objective-C 的語法上色"
+      "description": "Syntax highlighting for Objective-C",
+      "locales": {
+        "zh-Hant": "Objective-C 的語法上色",
+        "zh-Hans": "Objective-C 的语法高亮"
+      }
     },
     {
       "name": "lang-ocaml",
       "source": "./plugins/lang-ocaml",
       "category": "language",
-      "description": "OCaml 的語法上色"
+      "description": "Syntax highlighting for OCaml",
+      "locales": {
+        "zh-Hant": "OCaml 的語法上色",
+        "zh-Hans": "OCaml 的语法高亮"
+      }
     },
     {
       "name": "lang-perl",
       "source": "./plugins/lang-perl",
       "category": "language",
-      "description": "Perl 的語法上色"
+      "description": "Syntax highlighting for Perl",
+      "locales": {
+        "zh-Hant": "Perl 的語法上色",
+        "zh-Hans": "Perl 的语法高亮"
+      }
     },
     {
       "name": "lang-php",
       "source": "./plugins/lang-php",
       "category": "language",
-      "description": "PHP 的語法上色"
+      "description": "Syntax highlighting for PHP",
+      "locales": {
+        "zh-Hant": "PHP 的語法上色",
+        "zh-Hans": "PHP 的语法高亮"
+      }
     },
     {
       "name": "lang-protobuf",
       "source": "./plugins/lang-protobuf",
       "category": "language",
-      "description": "Protocol Buffers 的語法上色"
+      "description": "Syntax highlighting for Protocol Buffers",
+      "locales": {
+        "zh-Hant": "Protocol Buffers 的語法上色",
+        "zh-Hans": "Protocol Buffers 的语法高亮"
+      }
     },
     {
       "name": "lang-python",
       "source": "./plugins/lang-python",
       "category": "language",
-      "description": "Python 的語法上色"
+      "description": "Syntax highlighting for Python",
+      "locales": {
+        "zh-Hant": "Python 的語法上色",
+        "zh-Hans": "Python 的语法高亮"
+      }
     },
     {
       "name": "lang-r",
       "source": "./plugins/lang-r",
       "category": "language",
-      "description": "R 的語法上色"
+      "description": "Syntax highlighting for R",
+      "locales": {
+        "zh-Hant": "R 的語法上色",
+        "zh-Hans": "R 的语法高亮"
+      }
     },
     {
       "name": "lang-ruby",
       "source": "./plugins/lang-ruby",
       "category": "language",
-      "description": "Ruby 的語法上色"
+      "description": "Syntax highlighting for Ruby",
+      "locales": {
+        "zh-Hant": "Ruby 的語法上色",
+        "zh-Hans": "Ruby 的语法高亮"
+      }
     },
     {
       "name": "lang-rust",
       "source": "./plugins/lang-rust",
       "category": "language",
-      "description": "Rust 的語法上色"
+      "description": "Syntax highlighting for Rust",
+      "locales": {
+        "zh-Hant": "Rust 的語法上色",
+        "zh-Hans": "Rust 的语法高亮"
+      }
     },
     {
       "name": "lang-sass",
       "source": "./plugins/lang-sass",
       "category": "language",
-      "description": "Sass 的語法上色"
+      "description": "Syntax highlighting for Sass",
+      "locales": {
+        "zh-Hant": "Sass 的語法上色",
+        "zh-Hans": "Sass 的语法高亮"
+      }
     },
     {
       "name": "lang-scala",
       "source": "./plugins/lang-scala",
       "category": "language",
-      "description": "Scala 的語法上色"
+      "description": "Syntax highlighting for Scala",
+      "locales": {
+        "zh-Hant": "Scala 的語法上色",
+        "zh-Hans": "Scala 的语法高亮"
+      }
     },
     {
       "name": "lang-scss",
       "source": "./plugins/lang-scss",
       "category": "language",
-      "description": "SCSS 的語法上色"
+      "description": "Syntax highlighting for SCSS",
+      "locales": {
+        "zh-Hant": "SCSS 的語法上色",
+        "zh-Hans": "SCSS 的语法高亮"
+      }
     },
     {
       "name": "lang-shell",
       "source": "./plugins/lang-shell",
       "category": "language",
-      "description": "Shell 的語法上色"
+      "description": "Syntax highlighting for Shell",
+      "locales": {
+        "zh-Hant": "Shell 的語法上色",
+        "zh-Hans": "Shell 的语法高亮"
+      }
     },
     {
       "name": "lang-slint",
       "source": "./plugins/lang-slint",
       "category": "language",
-      "description": "Slint 的語法上色"
+      "description": "Syntax highlighting for Slint",
+      "locales": {
+        "zh-Hant": "Slint 的語法上色",
+        "zh-Hans": "Slint 的语法高亮"
+      }
     },
     {
       "name": "lang-sql",
       "source": "./plugins/lang-sql",
       "category": "language",
-      "description": "SQL 的語法上色"
+      "description": "Syntax highlighting for SQL",
+      "locales": {
+        "zh-Hant": "SQL 的語法上色",
+        "zh-Hans": "SQL 的语法高亮"
+      }
     },
     {
       "name": "lang-swift",
       "source": "./plugins/lang-swift",
       "category": "language",
-      "description": "Swift 的語法上色"
+      "description": "Syntax highlighting for Swift",
+      "locales": {
+        "zh-Hant": "Swift 的語法上色",
+        "zh-Hans": "Swift 的语法高亮"
+      }
     },
     {
       "name": "lang-toml",
       "source": "./plugins/lang-toml",
       "category": "language",
-      "description": "TOML 的語法上色"
+      "description": "Syntax highlighting for TOML",
+      "locales": {
+        "zh-Hant": "TOML 的語法上色",
+        "zh-Hans": "TOML 的语法高亮"
+      }
     },
     {
       "name": "lang-typescript",
       "source": "./plugins/lang-typescript",
       "category": "language",
-      "description": "TypeScript 的語法上色"
+      "description": "Syntax highlighting for TypeScript",
+      "locales": {
+        "zh-Hant": "TypeScript 的語法上色",
+        "zh-Hans": "TypeScript 的语法高亮"
+      }
     },
     {
       "name": "lang-xml",
       "source": "./plugins/lang-xml",
       "category": "language",
-      "description": "XML 的語法上色"
+      "description": "Syntax highlighting for XML",
+      "locales": {
+        "zh-Hant": "XML 的語法上色",
+        "zh-Hans": "XML 的语法高亮"
+      }
     },
     {
       "name": "lang-yaml",
       "source": "./plugins/lang-yaml",
       "category": "language",
-      "description": "YAML 的語法上色"
+      "description": "Syntax highlighting for YAML",
+      "locales": {
+        "zh-Hant": "YAML 的語法上色",
+        "zh-Hans": "YAML 的语法高亮"
+      }
     },
     {
       "name": "lang-zig",
       "source": "./plugins/lang-zig",
       "category": "language",
-      "description": "Zig 的語法上色"
+      "description": "Syntax highlighting for Zig",
+      "locales": {
+        "zh-Hant": "Zig 的語法上色",
+        "zh-Hans": "Zig 的语法高亮"
+      }
     }
   ]
 }

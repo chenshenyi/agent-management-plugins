@@ -1,0 +1,18 @@
+title = "咖啡"
+description = "让屏幕亮一小时，不必让本程序一直开着"
+tags = ["状态栏", "系统"]
+
+[messages]
+"Already on" = "已经开着"
+"The screen stays on for an hour" = "屏幕保持亮一小时"
+"Could not note the process id: {error}" = "记不下进程编号：{error}"
+"Could not start caffeinate: {error}" = "开不了 caffeinate：{error}"
+"It was not on" = "本来就没开"
+"Back to the system settings" = "已恢复照系统设置"
+"Could not stop it" = "停不掉"
+"Unknown action" = "不认得的动作"
+"Coffee: on" = "咖啡：开"
+"Stop" = "停止"
+"Coffee: off" = "咖啡：关"
+"Keep on for an hour" = "亮一小时"
+"Keeps the screen on with caffeinate" = "用 caffeinate 让屏幕保持亮"

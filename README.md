@@ -1,7 +1,7 @@
 # agent-management-plugins
 
 Agent Management（管理 Claude Code session 的 App）的 plugin 市集：
-能取代 App 內建功能的 plugin，與主題。
+能取代 App 內建功能的 plugin、語系、主題與語法上色。
 
 ```sh
 agent-management plugin marketplace add <擁有者>/agent-management-plugins
@@ -9,7 +9,7 @@ agent-management plugin install theme-midnight@am-plugins          # 先看來�
 agent-management plugin install theme-midnight@am-plugins --yes    # 安裝
 ```
 
-視窗裡在「設定 → 市集」做同樣的事；主題在「設定 → 主題」挑。
+視窗裡在「設定 → 市集」做同樣的事；主題與語系在「設定 → Plugins」各自的分頁挑。
 
 ## 裡面有什麼
 
@@ -17,6 +17,8 @@ agent-management plugin install theme-midnight@am-plugins --yes    # 安裝
 |---|---|---|---|
 | `coffee` | 沙箱 | 狀態列：讓螢幕亮一小時（建置要裝好 Rust） | `awake` |
 | `branch-age` | 沙箱 | 側欄卡片：最後一次 commit 多久前 | `tracking` |
+| `locale-zh-hant` | 資料（語系） | 整個 App 與命令列的繁體中文 | — |
+| `locale-zh-hans` | 資料（語系） | 整個 App 與命令列的簡體中文 | — |
 | `theme-midnight` | 資料（主題） | 午夜：深藍黑的深色與清爽的淺色 | — |
 | `theme-paper` | 資料（主題） | 紙張：暖色的淺色，深色是咖啡色 | — |
 | `theme-solarized` | 資料（主題） | Solarized | — |
@@ -50,7 +52,7 @@ done
 ## 寫一個 plugin
 
 1. `plugins/<名稱>/`：資料型只要 `plugin.json` 加一個檔；會執行的是一個 cargo 套件（套件名、執行檔名、資料夾名相同）。
-2. 在 `.agent-management/marketplace.json` 列出來（`category: "theme"` 的會分在市集頁的「主題」底下）。
+2. 在 `.agent-management/marketplace.json` 列出來（`category`：`theme`、`language`、`locale` 各有自己的分頁）；`locales` 是說明的翻譯（語系代號 → 文字）。
 3. 會執行的：`cargo build` 更新 `Cargo.lock` 並一起 commit（安裝時用 `--locked`）。
 
 `plugin.json`：
@@ -62,19 +64,32 @@ done
 | `title`、`description`、`version`、`tags` | 顯示用 |
 | `level` | `data`（只有檔案，不建置不執行）、`sandbox`（預設）、`full`（不受沙箱限制，安裝時要另外信任） |
 | `permissions` | `read:workspace`、`write:workspace`、`network`、`signal`、`exec:git｜date｜caffeinate｜pgrep｜kill` |
-| `contributes` | `statusbar`、`card`、`tab`、`filter`；資料型是 `language` 或 `theme` |
-| `language`、`theme` | 資料型：定義檔的路徑 |
+| `contributes` | `statusbar`、`card`、`tab`、`filter`；資料型是 `language`、`theme` 或 `locale` |
+| `language`、`theme`、`locale` | 資料型：定義檔的路徑 |
+| `locales` | 這個 plugin 自己的翻譯：`{ "zh-Hant": "locales/zh-Hant.toml" }`；安裝時只複製使用者要的 |
+| `restart` | `true`：安裝、更新、停用或解除安裝之後，要重新啟動 App 才生效 |
 | `interval` | 幾秒查一次（最少 5，預設 30） |
 | `replaces` | 取代哪個內建 plugin（選填） |
 | `requires` | `[{ "name": "highlight", "version": "^1" }]`：依賴內建 plugin 或同市集的 plugin，資料型的會一起裝 |
 
 主題檔：`name`、`[dark]`、`[light]`，只寫想換的顏色名稱（全部名稱用 `agent-management theme show` 看），沒寫的用預設的。
 
+## 翻譯
+
+`plugin.json`、程式與 `marketplace.json` 裡的字都寫英文。翻譯放 `locales/<代號>.toml`，每一項都可以不寫：
+`title`、`description`、`tags`，與 `[messages]`（英文原文 = 翻譯）。會執行的 plugin 從請求拿到使用者選的語言與
+`messages`，用 SDK 的 `request.tr("Stop")` 換；帶資料的句子寫 `{count}` 之類的佔位，翻完再換掉。
+
+`locale-*` 是整個 App 的語系：`messages.toml` 有 `code`、`name` 與 `[messages]`。App 新增句子時照
+App 的 `docs/development.md` 檢查有沒有漏翻。
+
 ## 通訊協定
 
 SDK 在 `sdk/`（`am-plugin-sdk`）。協定 2：stdin 一個請求 JSON、stdout 一個回答 JSON。協定 3（`run_persistent`）：
 一行一個請求（多一個 `id`）、一行一個回答（帶同一個 `id`），也可以隨時用 `push` 主動推一行
 `{"update": "statusbar｜card｜tab｜filter", …}`。完整說明見 App 的 `docs/plugins.md`。
+
+每個請求都有 `locale`（語言代號，`en` 是原文），有翻譯時還有 `messages`。
 
 | `method` | 請求多帶 | 回答 |
 |---|---|---|
