@@ -2,7 +2,7 @@
   "protocol": 2,
   "name": "lang-latex",
   "title": "LaTeX",
-  "description": "Syntax highlighting for LaTeX (data only, runs no code)",
+  "description": "Syntax highlighting for LaTeX",
   "version": "0.3.0",
   "tags": [
     "Syntax highlighting"

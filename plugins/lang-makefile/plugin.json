@@ -2,7 +2,7 @@
   "protocol": 2,
   "name": "lang-makefile",
   "title": "Makefile",
-  "description": "Syntax highlighting for Makefile (data only, runs no code)",
+  "description": "Syntax highlighting for Makefile",
   "version": "0.3.0",
   "tags": [
     "Syntax highlighting"

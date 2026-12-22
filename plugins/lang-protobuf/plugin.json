@@ -2,7 +2,7 @@
   "protocol": 2,
   "name": "lang-protobuf",
   "title": "Protocol Buffers",
-  "description": "Syntax highlighting for Protocol Buffers (data only, runs no code)",
+  "description": "Syntax highlighting for Protocol Buffers",
   "version": "0.3.0",
   "tags": [
     "Syntax highlighting"

@@ -2,7 +2,7 @@
   "protocol": 2,
   "name": "lang-swift",
   "title": "Swift",
-  "description": "Syntax highlighting for Swift (data only, runs no code)",
+  "description": "Syntax highlighting for Swift",
   "version": "0.2.0",
   "tags": [
     "Syntax highlighting"

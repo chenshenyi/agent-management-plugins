@@ -2,7 +2,7 @@
   "protocol": 2,
   "name": "lang-go",
   "title": "Go",
-  "description": "Syntax highlighting for Go (data only, runs no code)",
+  "description": "Syntax highlighting for Go",
   "version": "0.2.0",
   "tags": [
     "Syntax highlighting"

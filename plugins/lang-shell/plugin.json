@@ -2,7 +2,7 @@
   "protocol": 2,
   "name": "lang-shell",
   "title": "Shell",
-  "description": "Syntax highlighting for Shell (data only, runs no code)",
+  "description": "Syntax highlighting for Shell",
   "version": "0.3.0",
   "tags": [
     "Syntax highlighting"

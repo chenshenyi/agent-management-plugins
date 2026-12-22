@@ -2,7 +2,7 @@
   "protocol": 2,
   "name": "lang-groovy",
   "title": "Groovy (Gradle)",
-  "description": "Syntax highlighting for Groovy (Gradle) (data only, runs no code)",
+  "description": "Syntax highlighting for Groovy (Gradle)",
   "version": "0.3.0",
   "tags": [
     "Syntax highlighting"

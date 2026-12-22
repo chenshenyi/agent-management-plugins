@@ -2,7 +2,7 @@
   "protocol": 2,
   "name": "lang-markdown",
   "title": "Markdown",
-  "description": "Syntax highlighting for Markdown (data only, runs no code)",
+  "description": "Syntax highlighting for Markdown",
   "version": "0.2.0",
   "tags": [
     "Syntax highlighting"

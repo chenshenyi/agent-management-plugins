@@ -2,7 +2,7 @@
   "protocol": 2,
   "name": "lang-typescript",
   "title": "TypeScript",
-  "description": "Syntax highlighting for TypeScript (data only, runs no code)",
+  "description": "Syntax highlighting for TypeScript",
   "version": "0.3.0",
   "tags": [
     "Syntax highlighting"

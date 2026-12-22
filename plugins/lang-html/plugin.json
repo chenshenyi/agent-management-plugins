@@ -2,7 +2,7 @@
   "protocol": 2,
   "name": "lang-html",
   "title": "HTML",
-  "description": "Syntax highlighting for HTML (data only, runs no code)",
+  "description": "Syntax highlighting for HTML",
   "version": "0.3.0",
   "tags": [
     "Syntax highlighting"

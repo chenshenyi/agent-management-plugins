@@ -2,7 +2,7 @@
   "protocol": 2,
   "name": "lang-nim",
   "title": "Nim",
-  "description": "Syntax highlighting for Nim (data only, runs no code)",
+  "description": "Syntax highlighting for Nim",
   "version": "0.3.0",
   "tags": [
     "Syntax highlighting"

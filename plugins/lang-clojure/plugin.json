@@ -2,7 +2,7 @@
   "protocol": 2,
   "name": "lang-clojure",
   "title": "Clojure",
-  "description": "Syntax highlighting for Clojure (data only, runs no code)",
+  "description": "Syntax highlighting for Clojure",
   "version": "0.3.0",
   "tags": [
     "Syntax highlighting"

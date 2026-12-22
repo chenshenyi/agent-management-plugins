@@ -2,7 +2,7 @@
   "protocol": 2,
   "name": "lang-cpp",
   "title": "C++",
-  "description": "Syntax highlighting for C++ (data only, runs no code)",
+  "description": "Syntax highlighting for C++",
   "version": "0.3.0",
   "tags": [
     "Syntax highlighting"

@@ -2,7 +2,7 @@
   "protocol": 2,
   "name": "lang-nix",
   "title": "Nix",
-  "description": "Syntax highlighting for Nix (data only, runs no code)",
+  "description": "Syntax highlighting for Nix",
   "version": "0.3.0",
   "tags": [
     "Syntax highlighting"

@@ -2,7 +2,7 @@
   "protocol": 2,
   "name": "lang-scss",
   "title": "SCSS",
-  "description": "Syntax highlighting for SCSS (data only, runs no code)",
+  "description": "Syntax highlighting for SCSS",
   "version": "0.3.0",
   "tags": [
     "Syntax highlighting"

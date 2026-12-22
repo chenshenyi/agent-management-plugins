@@ -2,7 +2,7 @@
   "protocol": 2,
   "name": "lang-json",
   "title": "JSON",
-  "description": "Syntax highlighting for JSON (data only, runs no code)",
+  "description": "Syntax highlighting for JSON",
   "version": "0.3.0",
   "tags": [
     "Syntax highlighting"

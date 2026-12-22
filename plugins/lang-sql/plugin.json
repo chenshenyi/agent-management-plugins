@@ -2,7 +2,7 @@
   "protocol": 2,
   "name": "lang-sql",
   "title": "SQL",
-  "description": "Syntax highlighting for SQL (data only, runs no code)",
+  "description": "Syntax highlighting for SQL",
   "version": "0.3.0",
   "tags": [
     "Syntax highlighting"

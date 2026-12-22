@@ -2,7 +2,7 @@
   "protocol": 2,
   "name": "lang-toml",
   "title": "TOML",
-  "description": "Syntax highlighting for TOML (data only, runs no code)",
+  "description": "Syntax highlighting for TOML",
   "version": "0.3.0",
   "tags": [
     "Syntax highlighting"

@@ -2,7 +2,7 @@
   "protocol": 2,
   "name": "lang-hcl",
   "title": "HCL (Terraform)",
-  "description": "Syntax highlighting for HCL (Terraform) (data only, runs no code)",
+  "description": "Syntax highlighting for HCL (Terraform)",
   "version": "0.3.0",
   "tags": [
     "Syntax highlighting"

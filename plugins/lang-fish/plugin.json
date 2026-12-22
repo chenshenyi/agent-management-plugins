@@ -2,7 +2,7 @@
   "protocol": 2,
   "name": "lang-fish",
   "title": "Fish",
-  "description": "Syntax highlighting for Fish (data only, runs no code)",
+  "description": "Syntax highlighting for Fish",
   "version": "0.3.0",
   "tags": [
     "Syntax highlighting"

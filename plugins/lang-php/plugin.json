@@ -2,7 +2,7 @@
   "protocol": 2,
   "name": "lang-php",
   "title": "PHP",
-  "description": "Syntax highlighting for PHP (data only, runs no code)",
+  "description": "Syntax highlighting for PHP",
   "version": "0.3.0",
   "tags": [
     "Syntax highlighting"

@@ -2,7 +2,7 @@
   "protocol": 2,
   "name": "lang-slint",
   "title": "Slint",
-  "description": "Syntax highlighting for Slint (data only, runs no code)",
+  "description": "Syntax highlighting for Slint",
   "version": "0.2.0",
   "tags": [
     "Syntax highlighting"

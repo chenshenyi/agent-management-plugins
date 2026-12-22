@@ -2,7 +2,7 @@
   "protocol": 2,
   "name": "lang-dart",
   "title": "Dart",
-  "description": "Syntax highlighting for Dart (data only, runs no code)",
+  "description": "Syntax highlighting for Dart",
   "version": "0.3.0",
   "tags": [
     "Syntax highlighting"

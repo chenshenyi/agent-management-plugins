@@ -2,7 +2,7 @@
   "protocol": 2,
   "name": "lang-javascript",
   "title": "JavaScript",
-  "description": "Syntax highlighting for JavaScript (data only, runs no code)",
+  "description": "Syntax highlighting for JavaScript",
   "version": "0.3.0",
   "tags": [
     "Syntax highlighting"

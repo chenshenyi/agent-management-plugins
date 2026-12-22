@@ -2,7 +2,7 @@
   "protocol": 2,
   "name": "lang-gitignore",
   "title": ".gitignore",
-  "description": "Syntax highlighting for .gitignore (data only, runs no code)",
+  "description": "Syntax highlighting for .gitignore",
   "version": "0.3.0",
   "tags": [
     "Syntax highlighting"

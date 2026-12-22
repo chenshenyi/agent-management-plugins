@@ -2,7 +2,7 @@
   "protocol": 2,
   "name": "lang-xml",
   "title": "XML",
-  "description": "Syntax highlighting for XML (data only, runs no code)",
+  "description": "Syntax highlighting for XML",
   "version": "0.3.0",
   "tags": [
     "Syntax highlighting"

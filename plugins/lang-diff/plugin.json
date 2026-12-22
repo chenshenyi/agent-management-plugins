@@ -2,7 +2,7 @@
   "protocol": 2,
   "name": "lang-diff",
   "title": "Diff",
-  "description": "Syntax highlighting for Diff (data only, runs no code)",
+  "description": "Syntax highlighting for Diff",
   "version": "0.3.0",
   "tags": [
     "Syntax highlighting"

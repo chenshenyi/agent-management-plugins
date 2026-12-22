@@ -2,7 +2,7 @@
   "protocol": 2,
   "name": "lang-rust",
   "title": "Rust",
-  "description": "Syntax highlighting for Rust (data only, runs no code)",
+  "description": "Syntax highlighting for Rust",
   "version": "0.2.0",
   "tags": [
     "Syntax highlighting"

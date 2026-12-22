@@ -2,7 +2,7 @@
   "protocol": 2,
   "name": "lang-graphql",
   "title": "GraphQL",
-  "description": "Syntax highlighting for GraphQL (data only, runs no code)",
+  "description": "Syntax highlighting for GraphQL",
   "version": "0.3.0",
   "tags": [
     "Syntax highlighting"

@@ -2,7 +2,7 @@
   "protocol": 2,
   "name": "lang-npmignore",
   "title": ".npmignore",
-  "description": "Syntax highlighting for .npmignore (data only, runs no code)",
+  "description": "Syntax highlighting for .npmignore",
   "version": "0.3.0",
   "tags": [
     "Syntax highlighting"

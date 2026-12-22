@@ -2,7 +2,7 @@
   "protocol": 2,
   "name": "lang-elixir",
   "title": "Elixir",
-  "description": "Syntax highlighting for Elixir (data only, runs no code)",
+  "description": "Syntax highlighting for Elixir",
   "version": "0.3.0",
   "tags": [
     "Syntax highlighting"

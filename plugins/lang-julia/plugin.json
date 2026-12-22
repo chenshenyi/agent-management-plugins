@@ -2,7 +2,7 @@
   "protocol": 2,
   "name": "lang-julia",
   "title": "Julia",
-  "description": "Syntax highlighting for Julia (data only, runs no code)",
+  "description": "Syntax highlighting for Julia",
   "version": "0.3.0",
   "tags": [
     "Syntax highlighting"

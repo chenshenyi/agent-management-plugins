@@ -2,7 +2,7 @@
   "protocol": 2,
   "name": "lang-ruby",
   "title": "Ruby",
-  "description": "Syntax highlighting for Ruby (data only, runs no code)",
+  "description": "Syntax highlighting for Ruby",
   "version": "0.3.0",
   "tags": [
     "Syntax highlighting"

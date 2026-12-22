@@ -2,7 +2,7 @@
   "protocol": 2,
   "name": "lang-yaml",
   "title": "YAML",
-  "description": "Syntax highlighting for YAML (data only, runs no code)",
+  "description": "Syntax highlighting for YAML",
   "version": "0.3.0",
   "tags": [
     "Syntax highlighting"

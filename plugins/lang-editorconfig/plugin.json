@@ -2,7 +2,7 @@
   "protocol": 2,
   "name": "lang-editorconfig",
   "title": ".editorconfig",
-  "description": "Syntax highlighting for .editorconfig (data only, runs no code)",
+  "description": "Syntax highlighting for .editorconfig",
   "version": "0.3.0",
   "tags": [
     "Syntax highlighting"

@@ -2,7 +2,7 @@
   "protocol": 2,
   "name": "lang-erlang",
   "title": "Erlang",
-  "description": "Syntax highlighting for Erlang (data only, runs no code)",
+  "description": "Syntax highlighting for Erlang",
   "version": "0.3.0",
   "tags": [
     "Syntax highlighting"

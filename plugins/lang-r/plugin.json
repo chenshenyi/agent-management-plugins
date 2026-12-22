@@ -2,7 +2,7 @@
   "protocol": 2,
   "name": "lang-r",
   "title": "R",
-  "description": "Syntax highlighting for R (data only, runs no code)",
+  "description": "Syntax highlighting for R",
   "version": "0.3.0",
   "tags": [
     "Syntax highlighting"

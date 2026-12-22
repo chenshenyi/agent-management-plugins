@@ -2,7 +2,7 @@
   "protocol": 2,
   "name": "lang-ocaml",
   "title": "OCaml",
-  "description": "Syntax highlighting for OCaml (data only, runs no code)",
+  "description": "Syntax highlighting for OCaml",
   "version": "0.3.0",
   "tags": [
     "Syntax highlighting"

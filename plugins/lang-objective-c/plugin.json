@@ -2,7 +2,7 @@
   "protocol": 2,
   "name": "lang-objective-c",
   "title": "Objective-C",
-  "description": "Syntax highlighting for Objective-C (data only, runs no code)",
+  "description": "Syntax highlighting for Objective-C",
   "version": "0.3.0",
   "tags": [
     "Syntax highlighting"

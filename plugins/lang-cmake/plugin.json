@@ -2,7 +2,7 @@
   "protocol": 2,
   "name": "lang-cmake",
   "title": "CMake",
-  "description": "Syntax highlighting for CMake (data only, runs no code)",
+  "description": "Syntax highlighting for CMake",
   "version": "0.3.0",
   "tags": [
     "Syntax highlighting"

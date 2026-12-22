@@ -2,7 +2,7 @@
   "protocol": 2,
   "name": "lang-haskell",
   "title": "Haskell",
-  "description": "Syntax highlighting for Haskell (data only, runs no code)",
+  "description": "Syntax highlighting for Haskell",
   "version": "0.3.0",
   "tags": [
     "Syntax highlighting"

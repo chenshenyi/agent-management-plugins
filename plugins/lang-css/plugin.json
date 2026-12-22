@@ -2,7 +2,7 @@
   "protocol": 2,
   "name": "lang-css",
   "title": "CSS",
-  "description": "Syntax highlighting for CSS (data only, runs no code)",
+  "description": "Syntax highlighting for CSS",
   "version": "0.3.0",
   "tags": [
     "Syntax highlighting"
