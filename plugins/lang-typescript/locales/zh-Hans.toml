@@ -1,2 +1,2 @@
-description = "TypeScript 的语法高亮（数据型，不运行任何东西）"
+description = "TypeScript 的语法高亮"
 tags = ["语法高亮"]
