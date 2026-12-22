@@ -1,0 +1,6 @@
+names = ["perl"]
+extensions = ["pl"]
+
+# 沒有自己規則的副檔名借用引擎內建的哪一種
+[like]
+pl = "perl"

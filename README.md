@@ -20,13 +20,13 @@ agent-management plugin install theme-midnight@am-plugins --yes    # 安裝
 | `theme-midnight` | 資料（主題） | 午夜：深藍黑的深色與清爽的淺色 | — |
 | `theme-paper` | 資料（主題） | 紙張：暖色的淺色，深色是咖啡色 | — |
 | `theme-solarized` | 資料（主題） | Solarized | — |
-| `lang-*`（14 個） | 資料（語言） | 語法上色：Rust、Python、JavaScript／TypeScript、C 系、Shell、Go、Swift、HTML／CSS／XML、JSON／TOML／YAML、Markdown、Lean 4、Slint、`.gitignore` 等、其他語言 | —（App 只帶上色引擎，語言從這裡裝） |
+| `lang-*`（59 個） | 資料（語言） | 語法上色，一種語言一個，清單見 `.agent-management/marketplace.json` | —（App 只帶上色引擎，語言從這裡裝） |
 
-主題與語言是不執行任何東西的資料 plugin，安裝只是複製一個檔案。語言 plugin 依賴 App 內建的 `highlight`（上色引擎）；要全部裝起來可以：
+主題與語言是不執行任何東西的資料 plugin，安裝只是複製一個檔案。語言 plugin 依賴 App 內建的 `highlight`（上色引擎）；要全部裝起來，在這個 repo 裡跑：
 
 ```sh
-for name in rust python javascript c shell go swift web config markdown lean slint ignore other; do
-  agent-management plugin install lang-$name@am-plugins --yes
+for name in plugins/lang-*; do
+  agent-management plugin install "$(basename "$name")@am-plugins" --yes
 done
 ```
 

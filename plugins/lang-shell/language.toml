@@ -1,5 +1,5 @@
 names = ["shell", "console", "bash"]
-extensions = ["sh", "bash", "zsh", "fish", "pre-commit", "pre-push", "post-commit", "post-merge", "post-checkout", "commit-msg", "prepare-commit-msg"]
+extensions = ["sh", "bash", "zsh", "pre-commit", "pre-push", "post-commit", "post-merge", "post-checkout", "commit-msg", "prepare-commit-msg"]
 
 # git hook 沒有副檔名
 [like]

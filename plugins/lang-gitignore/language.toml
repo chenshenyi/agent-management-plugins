@@ -1,0 +1,5 @@
+extensions = ["gitignore"]
+
+[[keywords]]
+kind = "comment"
+pattern = '^\s*#.*'

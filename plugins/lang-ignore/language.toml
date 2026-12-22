@@ -1,7 +1,0 @@
-names = ["gitignore", "gitattributes", "editorconfig"]
-extensions = ["gitignore", "gitattributes", "editorconfig", "dockerignore", "npmignore"]
-
-# 只有 # 開頭的註解
-[[keywords]]
-kind = "comment"
-pattern = '^\s*#.*'

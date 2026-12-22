@@ -1,2 +1,0 @@
-names = ["kotlin", "ruby", "perl", "haskell", "elixir", "erlang", "clojure", "csharp", "dockerfile", "makefile"]
-extensions = ["java", "kt", "kts", "rb", "php", "sql", "lua", "cs", "dart", "scala", "ex", "exs", "erl", "hs", "clj", "pl", "r", "zig", "nix", "proto", "diff", "patch", "dockerfile", "makefile", "mk", "cmake", "graphql", "gradle", "nim", "ml", "f90", "jl", "tex"]

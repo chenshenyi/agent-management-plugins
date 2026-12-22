@@ -1,0 +1,5 @@
+extensions = ["gitattributes"]
+
+[[keywords]]
+kind = "comment"
+pattern = '^\s*#.*'

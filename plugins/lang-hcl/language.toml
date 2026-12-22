@@ -1,0 +1,2 @@
+names = ["terraform"]
+extensions = ["hcl", "tf", "tfvars"]

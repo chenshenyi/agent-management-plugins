@@ -1,0 +1,5 @@
+extensions = ["npmignore"]
+
+[[keywords]]
+kind = "comment"
+pattern = '^\s*#.*'

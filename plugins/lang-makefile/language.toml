@@ -1,0 +1,2 @@
+names = ["make"]
+extensions = ["makefile", "mk"]

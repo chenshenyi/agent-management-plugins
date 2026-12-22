@@ -1,0 +1,2 @@
+names = ["c++"]
+extensions = ["cpp", "hpp", "cc", "cxx", "hh"]

@@ -1,0 +1,10 @@
+extensions = ["editorconfig"]
+
+[[keywords]]
+kind = "comment"
+pattern = '^\s*[#;].*'
+
+# 區段：[*.rs]
+[[keywords]]
+kind = "header"
+pattern = '^\s*\[.*\]'

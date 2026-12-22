@@ -1,5 +1,0 @@
-names = ["html"]
-extensions = ["html", "htm", "css", "scss", "sass", "less", "xml", "svg", "xhtml"]
-
-[like]
-svg = "xml"

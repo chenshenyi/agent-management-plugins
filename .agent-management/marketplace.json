@@ -33,34 +33,106 @@
       "description": "Solarized 配色"
     },
     {
-      "name": "lang-rust",
-      "source": "./plugins/lang-rust",
-      "category": "language",
-      "description": "Rust 的語法上色"
-    },
-    {
-      "name": "lang-python",
-      "source": "./plugins/lang-python",
-      "category": "language",
-      "description": "Python 的語法上色"
-    },
-    {
-      "name": "lang-javascript",
-      "source": "./plugins/lang-javascript",
-      "category": "language",
-      "description": "JavaScript／TypeScript 的語法上色"
-    },
-    {
       "name": "lang-c",
       "source": "./plugins/lang-c",
       "category": "language",
-      "description": "C／C++／Objective-C 的語法上色"
+      "description": "C 的語法上色"
     },
     {
-      "name": "lang-shell",
-      "source": "./plugins/lang-shell",
+      "name": "lang-clojure",
+      "source": "./plugins/lang-clojure",
       "category": "language",
-      "description": "Shell 的語法上色"
+      "description": "Clojure 的語法上色"
+    },
+    {
+      "name": "lang-cmake",
+      "source": "./plugins/lang-cmake",
+      "category": "language",
+      "description": "CMake 的語法上色"
+    },
+    {
+      "name": "lang-cpp",
+      "source": "./plugins/lang-cpp",
+      "category": "language",
+      "description": "C++ 的語法上色"
+    },
+    {
+      "name": "lang-csharp",
+      "source": "./plugins/lang-csharp",
+      "category": "language",
+      "description": "C# 的語法上色"
+    },
+    {
+      "name": "lang-css",
+      "source": "./plugins/lang-css",
+      "category": "language",
+      "description": "CSS 的語法上色"
+    },
+    {
+      "name": "lang-dart",
+      "source": "./plugins/lang-dart",
+      "category": "language",
+      "description": "Dart 的語法上色"
+    },
+    {
+      "name": "lang-diff",
+      "source": "./plugins/lang-diff",
+      "category": "language",
+      "description": "Diff 的語法上色"
+    },
+    {
+      "name": "lang-dockerfile",
+      "source": "./plugins/lang-dockerfile",
+      "category": "language",
+      "description": "Dockerfile 的語法上色"
+    },
+    {
+      "name": "lang-dockerignore",
+      "source": "./plugins/lang-dockerignore",
+      "category": "language",
+      "description": ".dockerignore 的語法上色"
+    },
+    {
+      "name": "lang-editorconfig",
+      "source": "./plugins/lang-editorconfig",
+      "category": "language",
+      "description": ".editorconfig 的語法上色"
+    },
+    {
+      "name": "lang-elixir",
+      "source": "./plugins/lang-elixir",
+      "category": "language",
+      "description": "Elixir 的語法上色"
+    },
+    {
+      "name": "lang-erlang",
+      "source": "./plugins/lang-erlang",
+      "category": "language",
+      "description": "Erlang 的語法上色"
+    },
+    {
+      "name": "lang-fish",
+      "source": "./plugins/lang-fish",
+      "category": "language",
+      "description": "Fish 的語法上色"
+    },
+    {
+      "name": "lang-fortran",
+      "source": "./plugins/lang-fortran",
+      "category": "language",
+      "description": "Fortran 的語法上色"
+    },
+    {
+      "name": "lang-gitattributes",
+      "source": "./plugins/lang-gitattributes",
+      "category": "language",
+      "description": ".gitattributes 的語法上色"
+    },
+    {
+      "name": "lang-gitignore",
+      "source": "./plugins/lang-gitignore",
+      "category": "language",
+      "description": ".gitignore 的語法上色"
     },
     {
       "name": "lang-go",
@@ -69,28 +141,76 @@
       "description": "Go 的語法上色"
     },
     {
-      "name": "lang-swift",
-      "source": "./plugins/lang-swift",
+      "name": "lang-graphql",
+      "source": "./plugins/lang-graphql",
       "category": "language",
-      "description": "Swift 的語法上色"
+      "description": "GraphQL 的語法上色"
     },
     {
-      "name": "lang-web",
-      "source": "./plugins/lang-web",
+      "name": "lang-groovy",
+      "source": "./plugins/lang-groovy",
       "category": "language",
-      "description": "HTML／CSS／XML 的語法上色"
+      "description": "Groovy（Gradle） 的語法上色"
     },
     {
-      "name": "lang-config",
-      "source": "./plugins/lang-config",
+      "name": "lang-haskell",
+      "source": "./plugins/lang-haskell",
       "category": "language",
-      "description": "JSON／TOML／YAML 的語法上色"
+      "description": "Haskell 的語法上色"
     },
     {
-      "name": "lang-markdown",
-      "source": "./plugins/lang-markdown",
+      "name": "lang-hcl",
+      "source": "./plugins/lang-hcl",
       "category": "language",
-      "description": "Markdown 的語法上色"
+      "description": "HCL（Terraform） 的語法上色"
+    },
+    {
+      "name": "lang-html",
+      "source": "./plugins/lang-html",
+      "category": "language",
+      "description": "HTML 的語法上色"
+    },
+    {
+      "name": "lang-ini",
+      "source": "./plugins/lang-ini",
+      "category": "language",
+      "description": "INI 的語法上色"
+    },
+    {
+      "name": "lang-java",
+      "source": "./plugins/lang-java",
+      "category": "language",
+      "description": "Java 的語法上色"
+    },
+    {
+      "name": "lang-javascript",
+      "source": "./plugins/lang-javascript",
+      "category": "language",
+      "description": "JavaScript 的語法上色"
+    },
+    {
+      "name": "lang-json",
+      "source": "./plugins/lang-json",
+      "category": "language",
+      "description": "JSON 的語法上色"
+    },
+    {
+      "name": "lang-julia",
+      "source": "./plugins/lang-julia",
+      "category": "language",
+      "description": "Julia 的語法上色"
+    },
+    {
+      "name": "lang-kotlin",
+      "source": "./plugins/lang-kotlin",
+      "category": "language",
+      "description": "Kotlin 的語法上色"
+    },
+    {
+      "name": "lang-latex",
+      "source": "./plugins/lang-latex",
+      "category": "language",
+      "description": "LaTeX 的語法上色"
     },
     {
       "name": "lang-lean",
@@ -99,22 +219,172 @@
       "description": "Lean 4 的語法上色"
     },
     {
+      "name": "lang-less",
+      "source": "./plugins/lang-less",
+      "category": "language",
+      "description": "Less 的語法上色"
+    },
+    {
+      "name": "lang-lua",
+      "source": "./plugins/lang-lua",
+      "category": "language",
+      "description": "Lua 的語法上色"
+    },
+    {
+      "name": "lang-makefile",
+      "source": "./plugins/lang-makefile",
+      "category": "language",
+      "description": "Makefile 的語法上色"
+    },
+    {
+      "name": "lang-markdown",
+      "source": "./plugins/lang-markdown",
+      "category": "language",
+      "description": "Markdown 的語法上色"
+    },
+    {
+      "name": "lang-nim",
+      "source": "./plugins/lang-nim",
+      "category": "language",
+      "description": "Nim 的語法上色"
+    },
+    {
+      "name": "lang-nix",
+      "source": "./plugins/lang-nix",
+      "category": "language",
+      "description": "Nix 的語法上色"
+    },
+    {
+      "name": "lang-npmignore",
+      "source": "./plugins/lang-npmignore",
+      "category": "language",
+      "description": ".npmignore 的語法上色"
+    },
+    {
+      "name": "lang-objective-c",
+      "source": "./plugins/lang-objective-c",
+      "category": "language",
+      "description": "Objective-C 的語法上色"
+    },
+    {
+      "name": "lang-ocaml",
+      "source": "./plugins/lang-ocaml",
+      "category": "language",
+      "description": "OCaml 的語法上色"
+    },
+    {
+      "name": "lang-perl",
+      "source": "./plugins/lang-perl",
+      "category": "language",
+      "description": "Perl 的語法上色"
+    },
+    {
+      "name": "lang-php",
+      "source": "./plugins/lang-php",
+      "category": "language",
+      "description": "PHP 的語法上色"
+    },
+    {
+      "name": "lang-protobuf",
+      "source": "./plugins/lang-protobuf",
+      "category": "language",
+      "description": "Protocol Buffers 的語法上色"
+    },
+    {
+      "name": "lang-python",
+      "source": "./plugins/lang-python",
+      "category": "language",
+      "description": "Python 的語法上色"
+    },
+    {
+      "name": "lang-r",
+      "source": "./plugins/lang-r",
+      "category": "language",
+      "description": "R 的語法上色"
+    },
+    {
+      "name": "lang-ruby",
+      "source": "./plugins/lang-ruby",
+      "category": "language",
+      "description": "Ruby 的語法上色"
+    },
+    {
+      "name": "lang-rust",
+      "source": "./plugins/lang-rust",
+      "category": "language",
+      "description": "Rust 的語法上色"
+    },
+    {
+      "name": "lang-sass",
+      "source": "./plugins/lang-sass",
+      "category": "language",
+      "description": "Sass 的語法上色"
+    },
+    {
+      "name": "lang-scala",
+      "source": "./plugins/lang-scala",
+      "category": "language",
+      "description": "Scala 的語法上色"
+    },
+    {
+      "name": "lang-scss",
+      "source": "./plugins/lang-scss",
+      "category": "language",
+      "description": "SCSS 的語法上色"
+    },
+    {
+      "name": "lang-shell",
+      "source": "./plugins/lang-shell",
+      "category": "language",
+      "description": "Shell 的語法上色"
+    },
+    {
       "name": "lang-slint",
       "source": "./plugins/lang-slint",
       "category": "language",
       "description": "Slint 的語法上色"
     },
     {
-      "name": "lang-ignore",
-      "source": "./plugins/lang-ignore",
+      "name": "lang-sql",
+      "source": "./plugins/lang-sql",
       "category": "language",
-      "description": ".gitignore 等 的語法上色"
+      "description": "SQL 的語法上色"
     },
     {
-      "name": "lang-other",
-      "source": "./plugins/lang-other",
+      "name": "lang-swift",
+      "source": "./plugins/lang-swift",
       "category": "language",
-      "description": "其他語言 的語法上色"
+      "description": "Swift 的語法上色"
+    },
+    {
+      "name": "lang-toml",
+      "source": "./plugins/lang-toml",
+      "category": "language",
+      "description": "TOML 的語法上色"
+    },
+    {
+      "name": "lang-typescript",
+      "source": "./plugins/lang-typescript",
+      "category": "language",
+      "description": "TypeScript 的語法上色"
+    },
+    {
+      "name": "lang-xml",
+      "source": "./plugins/lang-xml",
+      "category": "language",
+      "description": "XML 的語法上色"
+    },
+    {
+      "name": "lang-yaml",
+      "source": "./plugins/lang-yaml",
+      "category": "language",
+      "description": "YAML 的語法上色"
+    },
+    {
+      "name": "lang-zig",
+      "source": "./plugins/lang-zig",
+      "category": "language",
+      "description": "Zig 的語法上色"
     }
   ]
 }

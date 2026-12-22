@@ -1,0 +1,2 @@
+names = ["protobuf"]
+extensions = ["proto"]
