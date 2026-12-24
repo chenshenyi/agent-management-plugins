@@ -1,6 +1,0 @@
-extensions = ["json", "jsonc", "json5", "jsonl", "tfstate"]
-
-# 沒有自己規則的副檔名借用引擎內建的哪一種
-[like]
-jsonl = "json"
-tfstate = "json"

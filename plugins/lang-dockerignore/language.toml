@@ -1,5 +1,0 @@
-extensions = ["dockerignore"]
-
-[[keywords]]
-kind = "comment"
-pattern = '^\s*#.*'
