@@ -1,0 +1,18 @@
+title = "Продуктивність системи"
+description = "ЦП, пам'ять, диск, мережа та акумулятор у рядку стану"
+tags = ["Рядок стану", "Система"]
+
+[messages]
+"Unknown action" = "Невідома дія"
+"{bytes} bytes" = "байтів: {bytes}"
+"CPU: {percent}" = "ЦП: {percent}"
+"Memory: {bytes} / {total} ({percent})" = "Пам'ять: {bytes} / {total} ({percent})"
+"Disk: {free} free of {total}" = "Диск: вільно {free} з {total}"
+"Disk I/O: read {read}/s · write {write}/s" = "Дисковий ввід-вивід: читання {read}/с · запис {write}/с"
+"Network: ↓ {down}/s  ↑ {up}/s" = "Мережа: ↓ {down}/с  ↑ {up}/с"
+"charging" = "заряджається"
+"charged" = "заряджено"
+"plugged in, not charging" = "під'єднано, не заряджається"
+"on battery" = "від акумулятора"
+"Battery: {percent} ({state})" = "Акумулятор: {percent} ({state})"
+"Power draw: {watts} W" = "Споживання: {watts} Вт"

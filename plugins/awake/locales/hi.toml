@@ -1,0 +1,13 @@
+title = "जगाए रखें"
+description = "ज़रूरत होने पर कंप्यूटर को जगाए रखें"
+tags = ["स्टेटस बार", "सिस्टम"]
+
+[messages]
+"Unknown action" = "अज्ञात क्रिया"
+"Could not run caffeinate: {error}" = "caffeinate नहीं चलाया जा सका: {error}"
+"Keep awake: off" = "जगाए रखें: बंद"
+"Keep awake: display on" = "जगाए रखें: डिस्प्ले चालू"
+"Keep awake: display may sleep" = "जगाए रखें: डिस्प्ले सो सकता है"
+"Only works while the window is open. Press the selected one again to follow the system settings." = "केवल विंडो खुली रहते काम करता है। सिस्टम सेटिंग्स का अनुसरण करने के लिए चुने हुए को फिर दबाएँ।"
+"Keep the display on" = "डिस्प्ले चालू रखें"
+"Let the display sleep" = "डिस्प्ले को सोने दें"

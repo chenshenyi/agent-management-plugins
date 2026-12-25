@@ -1,0 +1,18 @@
+title = "أداء النظام"
+description = "المعالج والذاكرة والقرص والشبكة والبطارية في شريط الحالة"
+tags = ["شريط الحالة", "النظام"]
+
+[messages]
+"Unknown action" = "إجراء غير معروف"
+"{bytes} bytes" = "البايتات: {bytes}"
+"CPU: {percent}" = "المعالج: {percent}"
+"Memory: {bytes} / {total} ({percent})" = "الذاكرة: {bytes} / {total} ({percent})"
+"Disk: {free} free of {total}" = "القرص: المتاح {free} من {total}"
+"Disk I/O: read {read}/s · write {write}/s" = "إدخال/إخراج القرص: قراءة {read}/s · كتابة {write}/s"
+"Network: ↓ {down}/s  ↑ {up}/s" = "الشبكة: ↓ {down}/s  ↑ {up}/s"
+"charging" = "قيد الشحن"
+"charged" = "مشحونة"
+"plugged in, not charging" = "موصولة بالكهرباء ولا تُشحن"
+"on battery" = "على البطارية"
+"Battery: {percent} ({state})" = "البطارية: {percent} ({state})"
+"Power draw: {watts} W" = "استهلاك الطاقة: {watts} W"

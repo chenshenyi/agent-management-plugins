@@ -1,0 +1,6 @@
+title = "आगे और पीछे"
+description = "साइडबार कार्ड पर दिखाएँ कि branch अपने upstream से कितने commit अलग है"
+tags = ["बायाँ साइडबार", "git"]
+
+[messages]
+"Unknown action" = "अज्ञात क्रिया"

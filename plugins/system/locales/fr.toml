@@ -1,0 +1,18 @@
+title = "Performances du système"
+description = "Processeur, mémoire, disque, réseau et batterie dans la barre d’état"
+tags = ["Barre d’état", "Système"]
+
+[messages]
+"Unknown action" = "Action inconnue"
+"{bytes} bytes" = "{bytes} octets"
+"CPU: {percent}" = "CPU : {percent}"
+"Memory: {bytes} / {total} ({percent})" = "Mémoire : {bytes} / {total} ({percent})"
+"Disk: {free} free of {total}" = "Disque : {free} libres sur {total}"
+"Disk I/O: read {read}/s · write {write}/s" = "E/S disque : lecture {read}/s · écriture {write}/s"
+"Network: ↓ {down}/s  ↑ {up}/s" = "Réseau : ↓ {down}/s  ↑ {up}/s"
+"charging" = "en charge"
+"charged" = "chargée"
+"plugged in, not charging" = "branchée, pas en charge"
+"on battery" = "sur batterie"
+"Battery: {percent} ({state})" = "Batterie : {percent} ({state})"
+"Power draw: {watts} W" = "Puissance consommée : {watts} W"

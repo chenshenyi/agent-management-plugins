@@ -1,0 +1,18 @@
+title = "Hiệu năng hệ thống"
+description = "CPU, bộ nhớ, ổ đĩa, mạng và pin trên thanh trạng thái"
+tags = ["Thanh trạng thái", "Hệ thống"]
+
+[messages]
+"Unknown action" = "Thao tác không xác định"
+"{bytes} bytes" = "{bytes} byte"
+"CPU: {percent}" = "CPU: {percent}"
+"Memory: {bytes} / {total} ({percent})" = "Bộ nhớ: {bytes} / {total} ({percent})"
+"Disk: {free} free of {total}" = "Ổ đĩa: còn trống {free} trên {total}"
+"Disk I/O: read {read}/s · write {write}/s" = "Ổ đĩa I/O: đọc {read}/s · ghi {write}/s"
+"Network: ↓ {down}/s  ↑ {up}/s" = "Mạng: ↓ {down}/s  ↑ {up}/s"
+"charging" = "đang sạc"
+"charged" = "đã đầy"
+"plugged in, not charging" = "đã cắm nguồn, không sạc"
+"on battery" = "đang dùng pin"
+"Battery: {percent} ({state})" = "Pin: {percent} ({state})"
+"Power draw: {watts} W" = "Công suất tiêu thụ: {watts} W"

@@ -1,0 +1,13 @@
+title = "잠자기 방지"
+description = "필요할 때 컴퓨터가 잠들지 않게 합니다"
+tags = ["상태 표시줄", "시스템"]
+
+[messages]
+"Unknown action" = "알 수 없는 작업"
+"Could not run caffeinate: {error}" = "caffeinate를 실행하지 못했습니다: {error}"
+"Keep awake: off" = "잠자기 방지: 꺼짐"
+"Keep awake: display on" = "잠자기 방지: 디스플레이 켜 둠"
+"Keep awake: display may sleep" = "잠자기 방지: 디스플레이는 꺼질 수 있음"
+"Only works while the window is open. Press the selected one again to follow the system settings." = "창이 열려 있는 동안만 동작합니다. 선택한 것을 다시 누르면 시스템 설정을 따릅니다."
+"Keep the display on" = "디스플레이 켜 두기"
+"Let the display sleep" = "디스플레이 꺼짐 허용"

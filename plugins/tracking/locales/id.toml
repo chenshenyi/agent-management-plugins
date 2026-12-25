@@ -1,0 +1,6 @@
+title = "Di depan dan di belakang"
+description = "Tampilkan di kartu bilah samping berapa commit selisih branch dengan upstream-nya"
+tags = ["Bilah samping kiri", "git"]
+
+[messages]
+"Unknown action" = "Aksi tidak dikenal"

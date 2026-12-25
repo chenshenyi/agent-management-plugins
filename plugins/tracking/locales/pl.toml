@@ -1,0 +1,6 @@
+title = "Przed i za"
+description = "Pokazuj na kartach paska bocznego, o ile commitów gałąź różni się od swojego upstream"
+tags = ["Lewy pasek boczny", "git"]
+
+[messages]
+"Unknown action" = "Nieznana akcja"

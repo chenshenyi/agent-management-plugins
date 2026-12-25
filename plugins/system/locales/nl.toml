@@ -1,0 +1,18 @@
+title = "Systeemprestaties"
+description = "CPU, geheugen, schijf, netwerk en batterij in de statusbalk"
+tags = ["Statusbalk", "Systeem"]
+
+[messages]
+"Unknown action" = "Onbekende actie"
+"{bytes} bytes" = "{bytes} bytes"
+"CPU: {percent}" = "CPU: {percent}"
+"Memory: {bytes} / {total} ({percent})" = "Geheugen: {bytes} / {total} ({percent})"
+"Disk: {free} free of {total}" = "Schijf: {free} vrij van {total}"
+"Disk I/O: read {read}/s · write {write}/s" = "Schijf-I/O: lezen {read}/s · schrijven {write}/s"
+"Network: ↓ {down}/s  ↑ {up}/s" = "Netwerk: ↓ {down}/s  ↑ {up}/s"
+"charging" = "opladen"
+"charged" = "opgeladen"
+"plugged in, not charging" = "aangesloten, laadt niet op"
+"on battery" = "op batterij"
+"Battery: {percent} ({state})" = "Batterij: {percent} ({state})"
+"Power draw: {watts} W" = "Stroomverbruik: {watts} W"

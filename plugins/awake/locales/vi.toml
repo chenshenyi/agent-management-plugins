@@ -1,0 +1,13 @@
+title = "Giữ máy thức"
+description = "Giữ máy tính không ngủ khi bạn cần"
+tags = ["Thanh trạng thái", "Hệ thống"]
+
+[messages]
+"Unknown action" = "Thao tác không xác định"
+"Could not run caffeinate: {error}" = "Không thể chạy caffeinate: {error}"
+"Keep awake: off" = "Giữ máy thức: tắt"
+"Keep awake: display on" = "Giữ máy thức: màn hình luôn bật"
+"Keep awake: display may sleep" = "Giữ máy thức: màn hình có thể ngủ"
+"Only works while the window is open. Press the selected one again to follow the system settings." = "Chỉ có tác dụng khi cửa sổ đang mở. Bấm lại mục đang chọn để theo cài đặt hệ thống."
+"Keep the display on" = "Giữ màn hình luôn bật"
+"Let the display sleep" = "Cho màn hình ngủ"

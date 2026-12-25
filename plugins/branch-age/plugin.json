@@ -4,7 +4,7 @@
   "bin": "branch-age",
   "title": "Last commit",
   "description": "Shows on sidebar cards how long ago the last commit was",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "tags": [
     "Left sidebar",
     "git"
@@ -20,6 +20,5 @@
   "contributes": [
     "card"
   ],
-  "interval": 60,
-  "replaces": "tracking"
+  "interval": 60
 }

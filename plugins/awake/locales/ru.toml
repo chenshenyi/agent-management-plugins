@@ -1,0 +1,13 @@
+title = "Не давать уснуть"
+description = "Не давать компьютеру уснуть, когда это нужно"
+tags = ["Строка состояния", "Системная"]
+
+[messages]
+"Unknown action" = "Неизвестное действие"
+"Could not run caffeinate: {error}" = "Не удалось запустить caffeinate: {error}"
+"Keep awake: off" = "Не давать уснуть: выкл."
+"Keep awake: display on" = "Не давать уснуть: дисплей включён"
+"Keep awake: display may sleep" = "Не давать уснуть: дисплей может гаснуть"
+"Only works while the window is open. Press the selected one again to follow the system settings." = "Работает только при открытом окне. Нажмите выбранный вариант ещё раз, чтобы следовать настройкам системы."
+"Keep the display on" = "Не выключать дисплей"
+"Let the display sleep" = "Разрешить дисплею гаснуть"

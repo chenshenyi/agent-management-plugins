@@ -1,0 +1,18 @@
+title = "システムパフォーマンス"
+description = "ステータスバーに CPU、メモリ、ディスク、ネットワーク、バッテリーを表示"
+tags = ["ステータスバー", "システム"]
+
+[messages]
+"Unknown action" = "不明な操作"
+"{bytes} bytes" = "{bytes} バイト"
+"CPU: {percent}" = "CPU: {percent}"
+"Memory: {bytes} / {total} ({percent})" = "メモリ: {bytes} / {total}（{percent}）"
+"Disk: {free} free of {total}" = "ディスク: {total} 中 {free} 空き"
+"Disk I/O: read {read}/s · write {write}/s" = "ディスク I/O: 読み取り {read}/秒 · 書き込み {write}/秒"
+"Network: ↓ {down}/s  ↑ {up}/s" = "ネットワーク: ↓ {down}/秒  ↑ {up}/秒"
+"charging" = "充電中"
+"charged" = "充電済み"
+"plugged in, not charging" = "電源接続中、充電していません"
+"on battery" = "バッテリー使用中"
+"Battery: {percent} ({state})" = "バッテリー: {percent}（{state}）"
+"Power draw: {watts} W" = "消費電力: {watts} W"

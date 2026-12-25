@@ -1,0 +1,13 @@
+title = "Не присипляти"
+description = "Не давайте комп'ютеру засинати, коли це потрібно"
+tags = ["Рядок стану", "Система"]
+
+[messages]
+"Unknown action" = "Невідома дія"
+"Could not run caffeinate: {error}" = "Не вдалося запустити caffeinate: {error}"
+"Keep awake: off" = "Не присипляти: вимкнено"
+"Keep awake: display on" = "Не присипляти: екран увімкнено"
+"Keep awake: display may sleep" = "Не присипляти: екран може гаснути"
+"Only works while the window is open. Press the selected one again to follow the system settings." = "Працює лише, поки вікно відкрите. Натисніть вибране ще раз, щоб наслідувати системні налаштування."
+"Keep the display on" = "Не вимикати екран"
+"Let the display sleep" = "Дозволити екрану гаснути"

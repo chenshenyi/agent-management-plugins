@@ -1,0 +1,13 @@
+title = "Nie usypiaj"
+description = "Nie pozwalaj komputerowi zasnąć, gdy tego potrzebujesz"
+tags = ["Pasek stanu", "System"]
+
+[messages]
+"Unknown action" = "Nieznana akcja"
+"Could not run caffeinate: {error}" = "Nie udało się uruchomić caffeinate: {error}"
+"Keep awake: off" = "Nie usypiaj: wyłączone"
+"Keep awake: display on" = "Nie usypiaj: ekran włączony"
+"Keep awake: display may sleep" = "Nie usypiaj: ekran może się wygaszać"
+"Only works while the window is open. Press the selected one again to follow the system settings." = "Działa tylko przy otwartym oknie. Naciśnij wybrany ponownie, aby podążać za ustawieniami systemu."
+"Keep the display on" = "Zostaw ekran włączony"
+"Let the display sleep" = "Pozwól wygaszać ekran"

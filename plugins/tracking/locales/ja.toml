@@ -1,0 +1,6 @@
+title = "先行と遅れ"
+description = "ブランチが上流と何コミット違うかをサイドバーのカードに表示します"
+tags = ["左サイドバー", "git"]
+
+[messages]
+"Unknown action" = "不明な操作"

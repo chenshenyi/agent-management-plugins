@@ -1,0 +1,13 @@
+title = "Mantieni attivo"
+description = "Impedisce al computer di andare in stop quando serve"
+tags = ["Barra di stato", "Sistema"]
+
+[messages]
+"Unknown action" = "Azione sconosciuta"
+"Could not run caffeinate: {error}" = "Impossibile eseguire caffeinate: {error}"
+"Keep awake: off" = "Mantieni attivo: disattivato"
+"Keep awake: display on" = "Mantieni attivo: schermo acceso"
+"Keep awake: display may sleep" = "Mantieni attivo: lo schermo può spegnersi"
+"Only works while the window is open. Press the selected one again to follow the system settings." = "Funziona solo mentre la finestra è aperta. Premi di nuovo quello selezionato per seguire le impostazioni di sistema."
+"Keep the display on" = "Tieni acceso lo schermo"
+"Let the display sleep" = "Lascia spegnere lo schermo"

@@ -1,0 +1,6 @@
+title = "Voor en achter"
+description = "Toon op zijbalkkaarten hoeveel commits een branch afwijkt van zijn upstream"
+tags = ["Linkerzijbalk", "git"]
+
+[messages]
+"Unknown action" = "Onbekende actie"

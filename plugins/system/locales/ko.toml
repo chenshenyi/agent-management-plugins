@@ -1,0 +1,18 @@
+title = "시스템 성능"
+description = "상태 표시줄의 CPU, 메모리, 디스크, 네트워크, 배터리"
+tags = ["상태 표시줄", "시스템"]
+
+[messages]
+"Unknown action" = "알 수 없는 작업"
+"{bytes} bytes" = "{bytes}바이트"
+"CPU: {percent}" = "CPU: {percent}"
+"Memory: {bytes} / {total} ({percent})" = "메모리: {bytes} / {total} ({percent})"
+"Disk: {free} free of {total}" = "디스크: 전체 {total} 중 {free} 남음"
+"Disk I/O: read {read}/s · write {write}/s" = "디스크 I/O: 읽기 {read}/s · 쓰기 {write}/s"
+"Network: ↓ {down}/s  ↑ {up}/s" = "네트워크: ↓ {down}/s  ↑ {up}/s"
+"charging" = "충전 중"
+"charged" = "충전 완료"
+"plugged in, not charging" = "전원 연결됨, 충전 안 함"
+"on battery" = "배터리 사용 중"
+"Battery: {percent} ({state})" = "배터리: {percent} ({state})"
+"Power draw: {watts} W" = "전력 소비: {watts} W"

@@ -1,0 +1,6 @@
+title = "Voraus und zurück"
+description = "Auf Seitenleistenkarten anzeigen, um wie viele Commits ein Branch von seinem Upstream abweicht"
+tags = ["Linke Seitenleiste", "git"]
+
+[messages]
+"Unknown action" = "Unbekannte Aktion"

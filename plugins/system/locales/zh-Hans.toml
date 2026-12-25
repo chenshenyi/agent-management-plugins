@@ -1,0 +1,18 @@
+title = "系统性能"
+description = "状态栏的 CPU、内存、磁盘、网络与电池"
+tags = ["状态栏", "系统"]
+
+[messages]
+"Unknown action" = "不认得的动作"
+"{bytes} bytes" = "{bytes} 字节"
+"CPU: {percent}" = "CPU：{percent}"
+"Memory: {bytes} / {total} ({percent})" = "内存：{bytes} / {total}（{percent}）"
+"Disk: {free} free of {total}" = "磁盘：可用 {free} / {total}"
+"Disk I/O: read {read}/s · write {write}/s" = "磁盘读写：读 {read}/s・写 {write}/s"
+"Network: ↓ {down}/s  ↑ {up}/s" = "网络：↓ {down}/s　↑ {up}/s"
+"charging" = "充电中"
+"charged" = "已充满"
+"plugged in, not charging" = "接电源，未充电"
+"on battery" = "使用电池"
+"Battery: {percent} ({state})" = "电池：{percent}（{state}）"
+"Power draw: {watts} W" = "耗电：{watts} W"

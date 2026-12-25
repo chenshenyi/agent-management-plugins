@@ -1,0 +1,6 @@
+title = "앞섬·뒤처짐"
+description = "사이드바 카드에 브랜치가 upstream과 몇 커밋 차이 나는지 표시"
+tags = ["왼쪽 사이드바", "git"]
+
+[messages]
+"Unknown action" = "알 수 없는 작업"

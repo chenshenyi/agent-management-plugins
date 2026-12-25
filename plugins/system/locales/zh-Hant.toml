@@ -1,0 +1,18 @@
+title = "系統效能"
+description = "狀態列的 CPU、記憶體、磁碟、網路與電池"
+tags = ["狀態列", "系統"]
+
+[messages]
+"Unknown action" = "不認得的動作"
+"{bytes} bytes" = "{bytes} 位元組"
+"CPU: {percent}" = "CPU：{percent}"
+"Memory: {bytes} / {total} ({percent})" = "記憶體：{bytes} / {total}（{percent}）"
+"Disk: {free} free of {total}" = "磁碟：可用 {free} / {total}"
+"Disk I/O: read {read}/s · write {write}/s" = "磁碟讀寫：讀 {read}/s・寫 {write}/s"
+"Network: ↓ {down}/s  ↑ {up}/s" = "網路：↓ {down}/s　↑ {up}/s"
+"charging" = "充電中"
+"charged" = "已充滿"
+"plugged in, not charging" = "接電源，未充電"
+"on battery" = "使用電池"
+"Battery: {percent} ({state})" = "電池：{percent}（{state}）"
+"Power draw: {watts} W" = "耗電：{watts} W"

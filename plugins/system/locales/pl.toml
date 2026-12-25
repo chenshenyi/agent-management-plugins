@@ -1,0 +1,18 @@
+title = "Wydajność systemu"
+description = "CPU, pamięć, dysk, sieć i bateria na pasku stanu"
+tags = ["Pasek stanu", "System"]
+
+[messages]
+"Unknown action" = "Nieznana akcja"
+"{bytes} bytes" = "bajty: {bytes}"
+"CPU: {percent}" = "CPU: {percent}"
+"Memory: {bytes} / {total} ({percent})" = "Pamięć: {bytes} / {total} ({percent})"
+"Disk: {free} free of {total}" = "Dysk: wolne {free} z {total}"
+"Disk I/O: read {read}/s · write {write}/s" = "Dysk I/O: odczyt {read}/s · zapis {write}/s"
+"Network: ↓ {down}/s  ↑ {up}/s" = "Sieć: ↓ {down}/s  ↑ {up}/s"
+"charging" = "ładowanie"
+"charged" = "naładowana"
+"plugged in, not charging" = "podłączona, nie ładuje"
+"on battery" = "na baterii"
+"Battery: {percent} ({state})" = "Bateria: {percent} ({state})"
+"Power draw: {watts} W" = "Pobór mocy: {watts} W"

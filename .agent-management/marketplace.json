@@ -10,21 +10,99 @@
   ],
   "plugins": [
     {
+      "name": "awake",
+      "source": "./plugins/awake",
+      "description": "Keep the computer awake when you need it",
+      "locales": {
+        "ar": "إبقاء الحاسوب مستيقظًا عندما تحتاج",
+        "de": "Den Computer bei Bedarf wach halten",
+        "es": "Mantén el equipo activo cuando lo necesites",
+        "fr": "Empêcher la mise en veille de l’ordinateur quand vous en avez besoin",
+        "hi": "ज़रूरत होने पर कंप्यूटर को जगाए रखें",
+        "id": "Jaga komputer tetap terjaga saat Anda membutuhkannya",
+        "it": "Impedisce al computer di andare in stop quando serve",
+        "ja": "必要なときにコンピュータをスリープさせない",
+        "ko": "필요할 때 컴퓨터가 잠들지 않게 합니다",
+        "nl": "Houd de computer wakker wanneer je dat nodig hebt",
+        "pl": "Nie pozwalaj komputerowi zasnąć, gdy tego potrzebujesz",
+        "pt-BR": "Manter o computador ativo quando você precisar",
+        "ru": "Не давать компьютеру уснуть, когда это нужно",
+        "th": "ไม่ให้คอมพิวเตอร์พักเครื่องเมื่อคุณต้องการ",
+        "tr": "Gerektiğinde bilgisayarı uyanık tut",
+        "uk": "Не давайте комп'ютеру засинати, коли це потрібно",
+        "vi": "Giữ máy tính không ngủ khi bạn cần",
+        "zh-Hans": "让电脑在需要时保持清醒",
+        "zh-Hant": "讓電腦在需要時保持清醒"
+      }
+    },
+    {
+      "name": "system",
+      "source": "./plugins/system",
+      "description": "CPU, memory, disk, network and battery in the status bar",
+      "locales": {
+        "ar": "المعالج والذاكرة والقرص والشبكة والبطارية في شريط الحالة",
+        "de": "CPU, Arbeitsspeicher, Festplatte, Netzwerk und Batterie in der Statusleiste",
+        "es": "CPU, memoria, disco, red y batería en la barra de estado",
+        "fr": "Processeur, mémoire, disque, réseau et batterie dans la barre d’état",
+        "hi": "स्टेटस बार में CPU, मेमोरी, डिस्क, नेटवर्क और बैटरी",
+        "id": "CPU, memori, disk, jaringan, dan baterai di bilah status",
+        "it": "CPU, memoria, disco, rete e batteria nella barra di stato",
+        "ja": "ステータスバーに CPU、メモリ、ディスク、ネットワーク、バッテリーを表示",
+        "ko": "상태 표시줄의 CPU, 메모리, 디스크, 네트워크, 배터리",
+        "nl": "CPU, geheugen, schijf, netwerk en batterij in de statusbalk",
+        "pl": "CPU, pamięć, dysk, sieć i bateria na pasku stanu",
+        "pt-BR": "CPU, memória, disco, rede e bateria na barra de status",
+        "ru": "Процессор, память, диск, сеть и аккумулятор в строке состояния",
+        "th": "CPU หน่วยความจำ ดิสก์ เครือข่าย และแบตเตอรี่ในแถบสถานะ",
+        "tr": "Durum çubuğunda CPU, bellek, disk, ağ ve pil",
+        "uk": "ЦП, пам'ять, диск, мережа та акумулятор у рядку стану",
+        "vi": "CPU, bộ nhớ, ổ đĩa, mạng và pin trên thanh trạng thái",
+        "zh-Hans": "状态栏的 CPU、内存、磁盘、网络与电池",
+        "zh-Hant": "狀態列的 CPU、記憶體、磁碟、網路與電池"
+      }
+    },
+    {
+      "name": "tracking",
+      "source": "./plugins/tracking",
+      "description": "Show on sidebar cards how many commits a branch differs from its upstream",
+      "locales": {
+        "ar": "أظهر على بطاقات الشريط الجانبي عدد commit التي يختلف بها الفرع عن upstream",
+        "de": "Auf Seitenleistenkarten anzeigen, um wie viele Commits ein Branch von seinem Upstream abweicht",
+        "es": "Muestra en las tarjetas de la barra lateral en cuántos commits difiere una rama de su upstream",
+        "fr": "Afficher sur les cartes de la barre latérale de combien de commits une branche diffère de son upstream",
+        "hi": "साइडबार कार्ड पर दिखाएँ कि branch अपने upstream से कितने commit अलग है",
+        "id": "Tampilkan di kartu bilah samping berapa commit selisih branch dengan upstream-nya",
+        "it": "Mostra sulle schede della barra laterale di quanti commit un branch differisce dal suo upstream",
+        "ja": "ブランチが上流と何コミット違うかをサイドバーのカードに表示します",
+        "ko": "사이드바 카드에 브랜치가 upstream과 몇 커밋 차이 나는지 표시",
+        "nl": "Toon op zijbalkkaarten hoeveel commits een branch afwijkt van zijn upstream",
+        "pl": "Pokazuj na kartach paska bocznego, o ile commitów gałąź różni się od swojego upstream",
+        "pt-BR": "Mostre nos cartões da barra lateral quantos commits uma branch difere do upstream",
+        "ru": "Показывать на карточках боковой панели, на сколько коммитов ветка расходится с upstream",
+        "th": "แสดงบนการ์ดแถบข้างว่าบรานช์ต่างจาก upstream กี่คอมมิต",
+        "tr": "Kenar çubuğu kartlarında bir branch'in upstream'inden kaç commit farklı olduğunu göster",
+        "uk": "Показувати на картках бічної панелі, на скільки комітів гілка відрізняється від свого upstream",
+        "vi": "Hiện trên thẻ ở thanh bên số commit mà nhánh lệch so với upstream",
+        "zh-Hans": "侧边栏卡片显示分支跟上游差几个 commit",
+        "zh-Hant": "側欄卡片顯示分支跟上游差幾個 commit"
+      }
+    },
+    {
       "name": "coffee",
       "source": "./plugins/coffee",
-      "description": "Keeps the screen on for an hour (replaces the built-in stay awake)",
+      "description": "Keeps the screen on for an hour",
       "locales": {
-        "zh-Hant": "讓螢幕亮一小時（取代內建的不休眠）",
-        "zh-Hans": "让屏幕亮一小时（替换内建的不休眠）"
+        "zh-Hant": "讓螢幕亮一小時",
+        "zh-Hans": "让屏幕亮一小时"
       }
     },
     {
       "name": "branch-age",
       "source": "./plugins/branch-age",
-      "description": "Shows how long ago the last commit was on cards (replaces ahead and behind)",
+      "description": "Shows how long ago the last commit was on cards",
       "locales": {
-        "zh-Hant": "卡片顯示最後 commit 多久前（取代領先與落後）",
-        "zh-Hans": "卡片显示最后 commit 多久前（替换领先与落后）"
+        "zh-Hant": "卡片顯示最後 commit 多久前",
+        "zh-Hans": "卡片显示最后 commit 多久前"
       }
     }
   ]

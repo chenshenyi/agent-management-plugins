@@ -1,0 +1,13 @@
+title = "Uyanık tut"
+description = "Gerektiğinde bilgisayarı uyanık tut"
+tags = ["Durum çubuğu", "Sistem"]
+
+[messages]
+"Unknown action" = "Bilinmeyen eylem"
+"Could not run caffeinate: {error}" = "caffeinate çalıştırılamadı: {error}"
+"Keep awake: off" = "Uyanık tut: kapalı"
+"Keep awake: display on" = "Uyanık tut: ekran açık"
+"Keep awake: display may sleep" = "Uyanık tut: ekran uyuyabilir"
+"Only works while the window is open. Press the selected one again to follow the system settings." = "Yalnızca pencere açıkken çalışır. Sistem ayarlarını izlemek için seçili olana yeniden basın."
+"Keep the display on" = "Ekranı açık tut"
+"Let the display sleep" = "Ekranın uyumasına izin ver"

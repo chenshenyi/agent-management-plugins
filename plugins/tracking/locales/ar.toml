@@ -1,0 +1,6 @@
+title = "متقدم ومتأخر"
+description = "أظهر على بطاقات الشريط الجانبي عدد commit التي يختلف بها الفرع عن upstream"
+tags = ["الشريط الجانبي الأيسر", "git"]
+
+[messages]
+"Unknown action" = "إجراء غير معروف"

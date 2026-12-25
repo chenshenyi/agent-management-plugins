@@ -1,0 +1,18 @@
+title = "Sistem performansı"
+description = "Durum çubuğunda CPU, bellek, disk, ağ ve pil"
+tags = ["Durum çubuğu", "Sistem"]
+
+[messages]
+"Unknown action" = "Bilinmeyen eylem"
+"{bytes} bytes" = "{bytes} bayt"
+"CPU: {percent}" = "CPU: {percent}"
+"Memory: {bytes} / {total} ({percent})" = "Bellek: {bytes} / {total} ({percent})"
+"Disk: {free} free of {total}" = "Disk: {total} içinde {free} boş"
+"Disk I/O: read {read}/s · write {write}/s" = "Disk G/Ç: okuma {read}/s · yazma {write}/s"
+"Network: ↓ {down}/s  ↑ {up}/s" = "Ağ: ↓ {down}/s  ↑ {up}/s"
+"charging" = "şarj oluyor"
+"charged" = "şarj edildi"
+"plugged in, not charging" = "prize takılı, şarj olmuyor"
+"on battery" = "pilde"
+"Battery: {percent} ({state})" = "Pil: {percent} ({state})"
+"Power draw: {watts} W" = "Güç tüketimi: {watts} W"

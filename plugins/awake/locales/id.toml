@@ -1,0 +1,13 @@
+title = "Tetap terjaga"
+description = "Jaga komputer tetap terjaga saat Anda membutuhkannya"
+tags = ["Bilah status", "Sistem"]
+
+[messages]
+"Unknown action" = "Aksi tidak dikenal"
+"Could not run caffeinate: {error}" = "Tidak bisa menjalankan caffeinate: {error}"
+"Keep awake: off" = "Tetap terjaga: mati"
+"Keep awake: display on" = "Tetap terjaga: layar menyala"
+"Keep awake: display may sleep" = "Tetap terjaga: layar boleh tidur"
+"Only works while the window is open. Press the selected one again to follow the system settings." = "Hanya berlaku selama jendela terbuka. Tekan lagi pilihan yang aktif untuk mengikuti pengaturan sistem."
+"Keep the display on" = "Biarkan layar menyala"
+"Let the display sleep" = "Biarkan layar tidur"

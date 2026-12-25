@@ -1,0 +1,13 @@
+title = "ไม่ให้พักเครื่อง"
+description = "ไม่ให้คอมพิวเตอร์พักเครื่องเมื่อคุณต้องการ"
+tags = ["แถบสถานะ", "ระบบ"]
+
+[messages]
+"Unknown action" = "ไม่รู้จักการกระทำ"
+"Could not run caffeinate: {error}" = "รัน caffeinate ไม่ได้: {error}"
+"Keep awake: off" = "ไม่ให้พักเครื่อง: ปิด"
+"Keep awake: display on" = "ไม่ให้พักเครื่อง: จอเปิด"
+"Keep awake: display may sleep" = "ไม่ให้พักเครื่อง: จอดับได้"
+"Only works while the window is open. Press the selected one again to follow the system settings." = "ใช้ได้เฉพาะขณะหน้าต่างเปิดอยู่ กดตัวที่เลือกอีกครั้งเพื่อตามการตั้งค่าระบบ"
+"Keep the display on" = "เปิดจอไว้"
+"Let the display sleep" = "ให้จอดับได้"

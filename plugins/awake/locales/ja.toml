@@ -1,0 +1,13 @@
+title = "スリープ防止"
+description = "必要なときにコンピュータをスリープさせない"
+tags = ["ステータスバー", "システム"]
+
+[messages]
+"Unknown action" = "不明な操作"
+"Could not run caffeinate: {error}" = "caffeinate を実行できませんでした: {error}"
+"Keep awake: off" = "スリープ防止: オフ"
+"Keep awake: display on" = "スリープ防止: ディスプレイは常時オン"
+"Keep awake: display may sleep" = "スリープ防止: ディスプレイのスリープは許可"
+"Only works while the window is open. Press the selected one again to follow the system settings." = "ウィンドウを開いている間のみ有効です。選択中のものをもう一度押すと、システム設定に従います。"
+"Keep the display on" = "ディスプレイを常時オンにする"
+"Let the display sleep" = "ディスプレイのスリープを許可"

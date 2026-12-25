@@ -1,0 +1,18 @@
+title = "Производительность системы"
+description = "Процессор, память, диск, сеть и аккумулятор в строке состояния"
+tags = ["Строка состояния", "Системная"]
+
+[messages]
+"Unknown action" = "Неизвестное действие"
+"{bytes} bytes" = "{bytes} байт"
+"CPU: {percent}" = "ЦП: {percent}"
+"Memory: {bytes} / {total} ({percent})" = "Память: {bytes} / {total} ({percent})"
+"Disk: {free} free of {total}" = "Диск: свободно {free} из {total}"
+"Disk I/O: read {read}/s · write {write}/s" = "Диск I/O: чтение {read}/с · запись {write}/с"
+"Network: ↓ {down}/s  ↑ {up}/s" = "Сеть: ↓ {down}/с  ↑ {up}/с"
+"charging" = "заряжается"
+"charged" = "заряжен"
+"plugged in, not charging" = "подключён к сети, не заряжается"
+"on battery" = "от аккумулятора"
+"Battery: {percent} ({state})" = "Аккумулятор: {percent} ({state})"
+"Power draw: {watts} W" = "Потребляемая мощность: {watts} Вт"

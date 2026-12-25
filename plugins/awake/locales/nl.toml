@@ -1,0 +1,13 @@
+title = "Wakker houden"
+description = "Houd de computer wakker wanneer je dat nodig hebt"
+tags = ["Statusbalk", "Systeem"]
+
+[messages]
+"Unknown action" = "Onbekende actie"
+"Could not run caffeinate: {error}" = "Kon caffeinate niet uitvoeren: {error}"
+"Keep awake: off" = "Wakker houden: uit"
+"Keep awake: display on" = "Wakker houden: scherm aan"
+"Keep awake: display may sleep" = "Wakker houden: scherm mag uit"
+"Only works while the window is open. Press the selected one again to follow the system settings." = "Werkt alleen terwijl het venster open is. Druk nogmaals op de geselecteerde om de systeeminstellingen te volgen."
+"Keep the display on" = "Scherm aan houden"
+"Let the display sleep" = "Het scherm laten slapen"

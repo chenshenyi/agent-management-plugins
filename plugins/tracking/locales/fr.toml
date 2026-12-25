@@ -1,0 +1,6 @@
+title = "En avance et en retard"
+description = "Afficher sur les cartes de la barre latérale de combien de commits une branche diffère de son upstream"
+tags = ["Barre latérale gauche", "git"]
+
+[messages]
+"Unknown action" = "Action inconnue"

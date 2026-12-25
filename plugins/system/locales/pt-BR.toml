@@ -1,0 +1,18 @@
+title = "Desempenho do sistema"
+description = "CPU, memória, disco, rede e bateria na barra de status"
+tags = ["Barra de status", "Sistema"]
+
+[messages]
+"Unknown action" = "Ação desconhecida"
+"{bytes} bytes" = "{bytes} bytes"
+"CPU: {percent}" = "CPU: {percent}"
+"Memory: {bytes} / {total} ({percent})" = "Memória: {bytes} / {total} ({percent})"
+"Disk: {free} free of {total}" = "Disco: {free} livres de {total}"
+"Disk I/O: read {read}/s · write {write}/s" = "E/S de disco: leitura {read}/s · gravação {write}/s"
+"Network: ↓ {down}/s  ↑ {up}/s" = "Rede: ↓ {down}/s  ↑ {up}/s"
+"charging" = "carregando"
+"charged" = "carregado"
+"plugged in, not charging" = "conectado à energia, sem carregar"
+"on battery" = "na bateria"
+"Battery: {percent} ({state})" = "Bateria: {percent} ({state})"
+"Power draw: {watts} W" = "Consumo de energia: {watts} W"

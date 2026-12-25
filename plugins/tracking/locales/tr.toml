@@ -1,0 +1,6 @@
+title = "İleride ve geride"
+description = "Kenar çubuğu kartlarında bir branch'in upstream'inden kaç commit farklı olduğunu göster"
+tags = ["Sol kenar çubuğu", "git"]
+
+[messages]
+"Unknown action" = "Bilinmeyen eylem"

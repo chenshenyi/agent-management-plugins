@@ -1,0 +1,18 @@
+title = "सिस्टम प्रदर्शन"
+description = "स्टेटस बार में CPU, मेमोरी, डिस्क, नेटवर्क और बैटरी"
+tags = ["स्टेटस बार", "सिस्टम"]
+
+[messages]
+"Unknown action" = "अज्ञात क्रिया"
+"{bytes} bytes" = "{bytes} बाइट"
+"CPU: {percent}" = "CPU: {percent}"
+"Memory: {bytes} / {total} ({percent})" = "मेमोरी: {bytes} / {total} ({percent})"
+"Disk: {free} free of {total}" = "डिस्क: {total} में से {free} खाली"
+"Disk I/O: read {read}/s · write {write}/s" = "डिस्क I/O: पढ़ना {read}/s · लिखना {write}/s"
+"Network: ↓ {down}/s  ↑ {up}/s" = "नेटवर्क: ↓ {down}/s  ↑ {up}/s"
+"charging" = "चार्ज हो रही है"
+"charged" = "पूरी चार्ज"
+"plugged in, not charging" = "प्लग लगा है, चार्ज नहीं हो रही"
+"on battery" = "बैटरी पर"
+"Battery: {percent} ({state})" = "बैटरी: {percent} ({state})"
+"Power draw: {watts} W" = "बिजली खपत: {watts} W"

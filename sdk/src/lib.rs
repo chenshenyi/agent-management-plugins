@@ -8,7 +8,7 @@ use std::process::ExitCode;
 
 use serde::{Deserialize, Serialize};
 
-#[derive(Debug, Deserialize)]
+#[derive(Debug, Default, Clone, Deserialize)]
 pub struct Request {
     pub protocol: u32,
     /// 常駐連線才有：回答要帶同一個編號（`run_persistent` 幫你帶）
@@ -43,7 +43,7 @@ impl Request {
     }
 }
 
-#[derive(Debug, Deserialize)]
+#[derive(Debug, Clone, Deserialize)]
 pub struct Target {
     pub path: PathBuf,
     pub branch: String,
@@ -131,6 +131,7 @@ pub fn run_persistent(mut handle: impl FnMut(Request) -> Response) -> ExitCode {
         if let (Some(object), Some(id)) = (answer.as_object_mut(), id) {
             object.insert("id".to_owned(), id.into());
         }
+        // `writeln!` 寫完整行才放掉 stdout 的鎖
         if writeln!(out, "{answer}").and_then(|()| out.flush()).is_err() {
             return ExitCode::FAILURE;
         }
@@ -138,8 +139,8 @@ pub fn run_persistent(mut handle: impl FnMut(Request) -> Response) -> ExitCode {
     ExitCode::SUCCESS
 }
 
-/// 主動推一個更新給畫面：`method` 是 `statusbar`、`card`、`tab` 或 `filter`。只能在 `run_persistent` 的處理函式之外、
-/// 或另一條執行緒呼叫，免得跟回答的那一行擠在一起
+/// 主動推一個更新給畫面：`method` 是 `statusbar`、`card`、`tab` 或 `filter`。哪一條執行緒都能呼叫：
+/// 寫整行時鎖著 stdout，不會跟回答的那一行擠在一起
 pub fn push(method: &str, response: &Response) -> io::Result<()> {
     let Ok(mut value) = serde_json::to_value(response) else {
         return Err(io::Error::other("the answer cannot be turned into JSON"));

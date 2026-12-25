@@ -1,0 +1,6 @@
+title = "Đi trước và đi sau"
+description = "Hiện trên thẻ ở thanh bên số commit mà nhánh lệch so với upstream"
+tags = ["Thanh bên trái", "git"]
+
+[messages]
+"Unknown action" = "Thao tác không xác định"

@@ -1,0 +1,18 @@
+title = "Performa sistem"
+description = "CPU, memori, disk, jaringan, dan baterai di bilah status"
+tags = ["Bilah status", "Sistem"]
+
+[messages]
+"Unknown action" = "Aksi tidak dikenal"
+"{bytes} bytes" = "{bytes} byte"
+"CPU: {percent}" = "CPU: {percent}"
+"Memory: {bytes} / {total} ({percent})" = "Memori: {bytes} / {total} ({percent})"
+"Disk: {free} free of {total}" = "Disk: {free} kosong dari {total}"
+"Disk I/O: read {read}/s · write {write}/s" = "I/O disk: baca {read}/s · tulis {write}/s"
+"Network: ↓ {down}/s  ↑ {up}/s" = "Jaringan: ↓ {down}/s  ↑ {up}/s"
+"charging" = "mengisi daya"
+"charged" = "penuh"
+"plugged in, not charging" = "tercolok, tidak mengisi daya"
+"on battery" = "memakai baterai"
+"Battery: {percent} ({state})" = "Baterai: {percent} ({state})"
+"Power draw: {watts} W" = "Konsumsi daya: {watts} W"

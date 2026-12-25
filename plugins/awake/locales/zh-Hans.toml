@@ -1,0 +1,13 @@
+title = "不休眠"
+description = "让电脑在需要时保持清醒"
+tags = ["状态栏", "系统"]
+
+[messages]
+"Unknown action" = "不认得的动作"
+"Could not run caffeinate: {error}" = "运行 caffeinate 失败：{error}"
+"Keep awake: off" = "不休眠：关"
+"Keep awake: display on" = "不休眠：屏幕亮"
+"Keep awake: display may sleep" = "不休眠：屏幕可关"
+"Only works while the window is open. Press the selected one again to follow the system settings." = "只在窗口开着时有效；再按一次选中的就恢复照系统设置。"
+"Keep the display on" = "屏幕保持亮"
+"Let the display sleep" = "屏幕可关闭"

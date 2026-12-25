@@ -1,0 +1,18 @@
+title = "Systemleistung"
+description = "CPU, Arbeitsspeicher, Festplatte, Netzwerk und Batterie in der Statusleiste"
+tags = ["Statusleiste", "System"]
+
+[messages]
+"Unknown action" = "Unbekannte Aktion"
+"{bytes} bytes" = "{bytes} Bytes"
+"CPU: {percent}" = "CPU: {percent}"
+"Memory: {bytes} / {total} ({percent})" = "Arbeitsspeicher: {bytes} / {total} ({percent})"
+"Disk: {free} free of {total}" = "Festplatte: {free} frei von {total}"
+"Disk I/O: read {read}/s · write {write}/s" = "Festplatten-E/A: Lesen {read}/s · Schreiben {write}/s"
+"Network: ↓ {down}/s  ↑ {up}/s" = "Netzwerk: ↓ {down}/s  ↑ {up}/s"
+"charging" = "wird geladen"
+"charged" = "geladen"
+"plugged in, not charging" = "angeschlossen, lädt nicht"
+"on battery" = "im Batteriebetrieb"
+"Battery: {percent} ({state})" = "Batterie: {percent} ({state})"
+"Power draw: {watts} W" = "Leistungsaufnahme: {watts} W"

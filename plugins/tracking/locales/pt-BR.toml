@@ -1,0 +1,6 @@
+title = "À frente e atrás"
+description = "Mostre nos cartões da barra lateral quantos commits uma branch difere do upstream"
+tags = ["Barra lateral esquerda", "git"]
+
+[messages]
+"Unknown action" = "Ação desconhecida"

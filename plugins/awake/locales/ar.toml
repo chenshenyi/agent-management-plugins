@@ -1,0 +1,13 @@
+title = "منع السكون"
+description = "إبقاء الحاسوب مستيقظًا عندما تحتاج"
+tags = ["شريط الحالة", "النظام"]
+
+[messages]
+"Unknown action" = "إجراء غير معروف"
+"Could not run caffeinate: {error}" = "تعذّر تشغيل caffeinate: ‏{error}"
+"Keep awake: off" = "منع السكون: متوقف"
+"Keep awake: display on" = "منع السكون: الشاشة مضاءة"
+"Keep awake: display may sleep" = "منع السكون: يمكن للشاشة أن تنام"
+"Only works while the window is open. Press the selected one again to follow the system settings." = "يعمل فقط أثناء فتح النافذة. اضغط المحدد مجددًا لاتباع إعدادات النظام."
+"Keep the display on" = "إبقاء الشاشة مضاءة"
+"Let the display sleep" = "السماح للشاشة بالنوم"

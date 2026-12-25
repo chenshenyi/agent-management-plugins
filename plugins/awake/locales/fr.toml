@@ -1,0 +1,13 @@
+title = "Maintien en éveil"
+description = "Empêcher la mise en veille de l’ordinateur quand vous en avez besoin"
+tags = ["Barre d’état", "Système"]
+
+[messages]
+"Unknown action" = "Action inconnue"
+"Could not run caffeinate: {error}" = "Impossible d’exécuter caffeinate : {error}"
+"Keep awake: off" = "Maintien en éveil : désactivé"
+"Keep awake: display on" = "Maintien en éveil : écran allumé"
+"Keep awake: display may sleep" = "Maintien en éveil : l’écran peut s’éteindre"
+"Only works while the window is open. Press the selected one again to follow the system settings." = "Ne fonctionne que tant que la fenêtre est ouverte. Appuyez de nouveau sur l’option sélectionnée pour suivre les réglages du système."
+"Keep the display on" = "Garder l’écran allumé"
+"Let the display sleep" = "Laisser l’écran s’éteindre"

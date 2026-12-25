@@ -4,7 +4,7 @@
   "bin": "coffee",
   "title": "Coffee",
   "description": "Keeps the screen on for an hour, without this app having to stay open",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "tags": [
     "Status bar",
     "System"
@@ -22,6 +22,5 @@
   "contributes": [
     "statusbar"
   ],
-  "interval": 30,
-  "replaces": "awake"
+  "interval": 30
 }

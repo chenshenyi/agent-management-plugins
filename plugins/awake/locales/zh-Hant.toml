@@ -1,0 +1,13 @@
+title = "不休眠"
+description = "讓電腦在需要時保持清醒"
+tags = ["狀態列", "系統"]
+
+[messages]
+"Unknown action" = "不認得的動作"
+"Could not run caffeinate: {error}" = "執行 caffeinate 失敗：{error}"
+"Keep awake: off" = "不休眠：關"
+"Keep awake: display on" = "不休眠：螢幕亮"
+"Keep awake: display may sleep" = "不休眠：螢幕可關"
+"Only works while the window is open. Press the selected one again to follow the system settings." = "只在視窗開著時有效；再按一次選中的就恢復照系統設定。"
+"Keep the display on" = "螢幕保持亮"
+"Let the display sleep" = "螢幕可關閉"

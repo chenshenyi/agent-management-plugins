@@ -1,0 +1,6 @@
+title = "领先与落后"
+description = "侧边栏卡片显示分支跟上游差几个 commit"
+tags = ["左侧边栏", "git"]
+
+[messages]
+"Unknown action" = "不认得的动作"

@@ -1,0 +1,18 @@
+title = "Prestazioni del sistema"
+description = "CPU, memoria, disco, rete e batteria nella barra di stato"
+tags = ["Barra di stato", "Sistema"]
+
+[messages]
+"Unknown action" = "Azione sconosciuta"
+"{bytes} bytes" = "{bytes} byte"
+"CPU: {percent}" = "CPU: {percent}"
+"Memory: {bytes} / {total} ({percent})" = "Memoria: {bytes} / {total} ({percent})"
+"Disk: {free} free of {total}" = "Disco: {free} liberi su {total}"
+"Disk I/O: read {read}/s · write {write}/s" = "I/O del disco: lettura {read}/s · scrittura {write}/s"
+"Network: ↓ {down}/s  ↑ {up}/s" = "Rete: ↓ {down}/s  ↑ {up}/s"
+"charging" = "in carica"
+"charged" = "carica"
+"plugged in, not charging" = "collegato, non in carica"
+"on battery" = "a batteria"
+"Battery: {percent} ({state})" = "Batteria: {percent} ({state})"
+"Power draw: {watts} W" = "Consumo elettrico: {watts} W"

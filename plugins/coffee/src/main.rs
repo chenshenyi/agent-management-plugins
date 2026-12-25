@@ -56,7 +56,8 @@ fn handle(request: Request) -> Response {
         return Response { message, ..Response::default() };
     }
     let on = running(data).is_some();
-    let (text, id, title) = if on { ("Coffee: on", "off", "Stop") } else { ("Coffee: off", "on", "Keep on for an hour") };
+    let (text, id, title) =
+        if on { ("Coffee: on", "off", "Stop") } else { ("Coffee: off", "on", "Keep on for an hour") };
     Response {
         text: request.tr(text),
         lines: vec![request.tr("Keeps the screen on with caffeinate")],

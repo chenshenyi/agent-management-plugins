@@ -1,0 +1,13 @@
+title = "Wach halten"
+description = "Den Computer bei Bedarf wach halten"
+tags = ["Statusleiste", "System"]
+
+[messages]
+"Unknown action" = "Unbekannte Aktion"
+"Could not run caffeinate: {error}" = "caffeinate konnte nicht ausgeführt werden: {error}"
+"Keep awake: off" = "Wach halten: aus"
+"Keep awake: display on" = "Wach halten: Display an"
+"Keep awake: display may sleep" = "Wach halten: Display darf ausgehen"
+"Only works while the window is open. Press the selected one again to follow the system settings." = "Funktioniert nur bei geöffnetem Fenster. Drücken Sie die ausgewählte Option erneut, um den Systemeinstellungen zu folgen."
+"Keep the display on" = "Display eingeschaltet lassen"
+"Let the display sleep" = "Display ausgehen lassen"

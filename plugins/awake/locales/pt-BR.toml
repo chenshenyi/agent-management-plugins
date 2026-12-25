@@ -1,0 +1,13 @@
+title = "Manter ativo"
+description = "Manter o computador ativo quando você precisar"
+tags = ["Barra de status", "Sistema"]
+
+[messages]
+"Unknown action" = "Ação desconhecida"
+"Could not run caffeinate: {error}" = "Não foi possível executar caffeinate: {error}"
+"Keep awake: off" = "Manter ativo: desligado"
+"Keep awake: display on" = "Manter ativo: tela ligada"
+"Keep awake: display may sleep" = "Manter ativo: a tela pode dormir"
+"Only works while the window is open. Press the selected one again to follow the system settings." = "Só funciona enquanto a janela está aberta. Clique no selecionado de novo para seguir os ajustes do sistema."
+"Keep the display on" = "Manter a tela ligada"
+"Let the display sleep" = "Deixar a tela dormir"

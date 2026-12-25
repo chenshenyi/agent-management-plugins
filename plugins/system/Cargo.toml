@@ -1,0 +1,18 @@
+[package]
+name = "system"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+am-plugin-sdk = { path = "../../sdk" }
+# Mach、網路介面
+libc = "0.2.191"
+# Mach
+mach2 = "0.7.0"
+# IORegistry 的型別
+objc2-core-foundation = "0.3.2"
+# 磁碟容量
+objc2-foundation = "0.3.2"
+# 電池、耗電、磁碟讀寫
+objc2-io-kit = "0.3.2"

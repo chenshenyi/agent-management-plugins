@@ -1,0 +1,13 @@
+title = "Mantener activo"
+description = "Mantén el equipo activo cuando lo necesites"
+tags = ["Barra de estado", "Sistema"]
+
+[messages]
+"Unknown action" = "Acción desconocida"
+"Could not run caffeinate: {error}" = "No se pudo ejecutar caffeinate: {error}"
+"Keep awake: off" = "Mantener activo: desactivado"
+"Keep awake: display on" = "Mantener activo: pantalla encendida"
+"Keep awake: display may sleep" = "Mantener activo: la pantalla puede apagarse"
+"Only works while the window is open. Press the selected one again to follow the system settings." = "Solo funciona mientras la ventana está abierta. Pulsa de nuevo el seleccionado para seguir los ajustes del sistema."
+"Keep the display on" = "Mantener la pantalla encendida"
+"Let the display sleep" = "Dejar que la pantalla se apague"

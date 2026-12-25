@@ -1,0 +1,18 @@
+title = "ประสิทธิภาพระบบ"
+description = "CPU หน่วยความจำ ดิสก์ เครือข่าย และแบตเตอรี่ในแถบสถานะ"
+tags = ["แถบสถานะ", "ระบบ"]
+
+[messages]
+"Unknown action" = "ไม่รู้จักการกระทำ"
+"{bytes} bytes" = "{bytes} ไบต์"
+"CPU: {percent}" = "CPU: {percent}"
+"Memory: {bytes} / {total} ({percent})" = "หน่วยความจำ: {bytes} / {total} ({percent})"
+"Disk: {free} free of {total}" = "ดิสก์: ว่าง {free} จาก {total}"
+"Disk I/O: read {read}/s · write {write}/s" = "ดิสก์ I/O: อ่าน {read}/วินาที · เขียน {write}/วินาที"
+"Network: ↓ {down}/s  ↑ {up}/s" = "เครือข่าย: ↓ {down}/วินาที  ↑ {up}/วินาที"
+"charging" = "กำลังชาร์จ"
+"charged" = "ชาร์จเต็มแล้ว"
+"plugged in, not charging" = "เสียบปลั๊กอยู่ ไม่ได้ชาร์จ"
+"on battery" = "ใช้แบตเตอรี่"
+"Battery: {percent} ({state})" = "แบตเตอรี่: {percent} ({state})"
+"Power draw: {watts} W" = "การใช้ไฟ: {watts} W"
