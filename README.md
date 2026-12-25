@@ -15,6 +15,9 @@
 
 ## 寫一個
 
+用 Claude Code 開這個 repo，說「幫我做一個…的 extension」，它會照 [`create-extension`](.claude/skills/create-extension/SKILL.md) 這份 skill 做：判斷做不做得到、建檔、測試、在沙箱裡試裝。
+自己寫也可以照著那一份。
+
 - `sdk/`：請求與回答的型別，`run`（協定 2，問一次開一次）與 `run_persistent`、`push`（協定 3，一直開著、可以主動推更新）。
 - 每個 extension 一個資料夾：`plugin.json`、`Cargo.toml`、`src/`、`locales/<代號>.toml`；加進 `Cargo.toml` 的 `members` 與 `.agent-management/marketplace.json`。
 - 協定、權限與欄位見 App 的 `docs/extensions.md`。`cargo test` 跑測試。
