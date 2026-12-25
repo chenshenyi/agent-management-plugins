@@ -108,10 +108,10 @@
     {
       "name": "http-client",
       "source": "./plugins/http-client",
-      "description": "Lists the requests in .http files and sends the one you click",
+      "description": "Sends the request you click in .http files: HTTP, SSE, WebSocket, TCP and GraphQL",
       "locales": {
-        "zh-Hant": "列出 .http 檔的請求，點哪一個就送哪一個",
-        "zh-Hans": "列出 .http 文件的请求，点哪个就发送哪个"
+        "zh-Hant": "送出 .http 檔的請求：HTTP、SSE、WebSocket、TCP、GraphQL",
+        "zh-Hans": "发送 .http 文件的请求：HTTP、SSE、WebSocket、TCP、GraphQL"
       }
     }
   ]

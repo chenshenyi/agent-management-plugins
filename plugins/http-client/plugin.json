@@ -3,8 +3,8 @@
   "name": "http-client",
   "bin": "http-client",
   "title": "HTTP requests",
-  "description": "Lists the requests in the .http files of the folder and sends the one you click",
-  "version": "0.1.0",
+  "description": "Sends the request you click in .http files: HTTP, SSE, WebSocket, TCP and GraphQL",
+  "version": "0.2.0",
   "tags": [
     "Right sidebar",
     "HTTP"

@@ -5,8 +5,9 @@ use std::path::Path;
 
 use am_plugin_sdk::{Action, Request, Response, Row};
 
-use crate::parse::Refusal;
-use crate::send::{Body, Failure, TIMEOUT};
+use crate::decode;
+use crate::net::{Failure, Note, Phase};
+use crate::prepare::{Refusal, Transport};
 use crate::tab::{Job, Jobs, Listing};
 
 /// 給人看的位置：查詢字串與帳密常常是金鑰
@@ -53,102 +54,127 @@ pub fn refusal(request: &Request, why: &Refusal) -> String {
         Refusal::TooLarge => {
             request.tr("Not sent: the requests in this folder are too large to expand")
         }
+        Refusal::Body(what) => request
+            .tr("Not sent: the body is not valid {what}")
+            .replace("{what}", what),
+        Refusal::Unsupported(what) => request
+            .tr("Not sent: not supported: {what}")
+            .replace("{what}", what),
         Refusal::Address(url) => request
-            .tr("Not sent: not an http or https address: {url}")
+            .tr("Not sent: not a usable address: {url}")
             .replace("{url}", &place(url)),
     }
 }
 
+fn note(request: &Request, note: &Note) -> String {
+    match note {
+        Note::Redirect(location) => request
+            .tr("Redirect not followed: {location}")
+            .replace("{location}", location),
+        Note::Empty => request.tr("Empty response"),
+        Note::Cut => request.tr("Only the beginning is shown"),
+        Note::Compressed(name, wire, read) => request
+            .tr("{name}: {wire} bytes sent over the network, {read} bytes opened")
+            .replace("{name}", name)
+            .replace("{wire}", &wire.to_string())
+            .replace("{read}", &read.to_string()),
+        Note::BadEncoding(name) => request
+            .tr("Could not open the compressed body: {name}")
+            .replace("{name}", name),
+        Note::Broken(problem) => request
+            .tr("The response broke off: {problem}")
+            .replace("{problem}", problem),
+        Note::GraphqlErrors(errors) => request
+            .tr("GraphQL errors: {errors}")
+            .replace("{errors}", errors),
+        Note::Closed(why) => format!("{} {why}", request.tr("Closed by the server"))
+            .trim_end()
+            .to_owned(),
+        Note::Stopped => request.tr("Stopped"),
+        Note::TimeLimit => request.tr("Stopped: connections are kept for 10 minutes at most"),
+        Note::Idle => request.tr("Closed: nothing came for 30 s"),
+    }
+}
+
 fn result_card(request: &Request, id: &str, job: &Job) -> Row {
+    let progress = job.progress();
+    let running = job.running();
     let place = if job.environment.is_empty() {
         job.place.clone()
     } else {
         format!("{} · {}", job.environment, job.place)
+    };
+    let meta = if progress.kind.is_empty() {
+        place
+    } else {
+        format!("{place}\n{}", progress.kind)
     };
     let mut card = Row {
         id: format!("result|{id}"),
         depth: 1,
         card: true,
         label: job.method.clone(),
-        meta: place,
+        meta,
+        text: progress.status.clone(),
+        tone: if progress.tone.is_empty() {
+            "muted".to_owned()
+        } else {
+            progress.tone.to_owned()
+        },
         ..Row::default()
     };
-    let close = || {
-        vec![Action {
-            id: "close".to_owned(),
-            title: request.tr("Close"),
-            ..Action::default()
-        }]
-    };
-    match &job.done {
-        None => {
-            card.spin = true;
-            card.icon = "spinner".to_owned();
-            card.status = request.tr("Sending…");
-            card.tone = "muted".to_owned();
-        }
-        Some(Err(failure)) => {
+    if job.transport != Transport::Http && card.text == "Connected" {
+        card.text = request.tr("Connected");
+    }
+    if let Some(elapsed) = progress.elapsed {
+        card.detail = format!("{} ms", elapsed.as_millis());
+    }
+    let mut notes = Vec::new();
+    if running {
+        card.spin = true;
+        card.icon = "spinner".to_owned();
+        notes.push(match progress.phase {
+            Phase::Open => request
+                .tr("Open: {count} messages received")
+                .replace("{count}", &progress.log.received.to_string()),
+            _ if job.transport == Transport::Http => request.tr("Sending…"),
+            _ => request.tr("Connecting…"),
+        });
+    }
+    if let Some(failure) = &progress.failure {
+        if card.text.is_empty() {
             card.text = request.tr("No response");
-            card.tone = "danger".to_owned();
-            card.status = match failure {
-                Failure::TimedOut => request
-                    .tr("Timed out after {seconds} s")
-                    .replace("{seconds}", &TIMEOUT.as_secs().to_string()),
-                Failure::Other(problem) => problem.clone(),
-            };
-            card.buttons = close();
         }
-        Some(Ok(answer)) => {
-            card.text = format!("{} {}", answer.status, answer.reason)
-                .trim_end()
-                .to_owned();
-            card.detail = format!("{} ms", answer.elapsed.as_millis());
-            card.tone = match answer.status {
-                200..300 => "success",
-                300..400 => "warning",
-                400.. => "danger",
-                _ => "muted",
-            }
-            .to_owned();
-            if !answer.kind.is_empty() {
-                card.meta = format!("{}\n{}", card.meta, answer.kind);
-            }
-            let mut notes = Vec::new();
-            if !answer.location.is_empty() {
-                notes.push(
-                    request
-                        .tr("Redirect not followed: {location}")
-                        .replace("{location}", &answer.location),
-                );
-            }
-            match &answer.body {
-                Body::Empty => notes.push(request.tr("Empty response")),
-                Body::Binary(bytes) => {
-                    notes.push(
-                        request
-                            .tr("Binary data, {bytes} bytes read")
-                            .replace("{bytes}", &bytes.to_string()),
-                    );
-                }
-                Body::Text(text, cut) => {
-                    card.body.clone_from(text);
-                    if *cut {
-                        notes.push(request.tr("Only the beginning is shown"));
-                    }
-                }
-            }
-            if let Some(problem) = &answer.broken {
-                card.tone = "danger".to_owned();
-                notes.push(
-                    request
-                        .tr("The response broke off: {problem}")
-                        .replace("{problem}", problem),
-                );
-            }
-            card.status = notes.join("\n");
-            card.buttons = close();
+        card.tone = "danger".to_owned();
+        notes.push(match failure {
+            Failure::TimedOut(seconds) => request
+                .tr("Timed out after {seconds} s")
+                .replace("{seconds}", &seconds.to_string()),
+            Failure::Other(problem) => problem.clone(),
+        });
+    }
+    notes.extend(progress.notes.iter().map(|one| note(request, one)));
+    if progress.log.entries.is_empty() {
+        card.body.clone_from(&progress.body);
+    } else {
+        let all: Vec<&str> = progress.log.entries.iter().map(String::as_str).collect();
+        let (shown, cut) = decode::tail(&all.join("\n"));
+        card.body = shown;
+        if cut || progress.log.dropped {
+            notes.push(request.tr("Only the latest messages are shown"));
         }
     }
+    card.status = notes.join("\n");
+    let (action, title) = if running {
+        ("stop", "Stop")
+    } else {
+        ("close", "Close")
+    };
+    card.buttons = vec![Action {
+        id: action.to_owned(),
+        title: request.tr(title),
+        ..Action::default()
+    }];
     card
 }
 
@@ -201,7 +227,7 @@ pub fn draw(request: &Request, directory: &Path, listing: &Listing, jobs: &Jobs)
             });
         }
         let job = jobs.get(&(directory.to_path_buf(), entry.id.clone()));
-        let sending = job.is_some_and(Job::sending);
+        let sending = job.is_some_and(Job::running);
         response.rows.push(Row {
             id: entry.id.clone(),
             // 顯示代換前的寫法，金鑰不會出現在清單上
@@ -231,7 +257,16 @@ pub fn draw(request: &Request, directory: &Path, listing: &Listing, jobs: &Jobs)
     }
     response.pending = jobs
         .iter()
-        .any(|((at, _), job)| at == directory && job.sending());
+        .any(|((at, _), job)| at == directory && job.running());
+    response.placeholder = jobs
+        .iter()
+        .find(|((at, _), job)| at == directory && job.accepts_messages())
+        .map(|(_, job)| {
+            request
+                .tr("Message to {place}")
+                .replace("{place}", &job.place)
+        })
+        .unwrap_or_default();
     response
 }
 

@@ -1,13 +1,21 @@
 [package]
 name = "http-client"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 publish = false
 
 [dependencies]
 am-plugin-sdk = { path = "../../sdk" }
 base64 = "0.23"
+brotli-decompressor = "6"
+ciborium = "0.2"
+encoding_rs = "0.8"
+flate2 = "1"
+rmpv = "1"
 rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+ruzstd = "0.9"
 serde_json = { version = "1", features = ["arbitrary_precision", "preserve_order"] }
-# 不用預設的 aws-lc（要另外的建置工具）；根憑證內建，不必讀系統的鑰匙圈
-ureq = { version = "3", default-features = false, features = ["gzip", "rustls-no-provider", "rustls-webpki-roots"] }
+tungstenite = { version = "0.30", default-features = false, features = ["handshake"] }
+# 不用預設的 aws-lc（要另外的建置工具）；根憑證內建，不必讀系統的鑰匙圈。解壓自己做（要看得到壓縮前後的大小）
+ureq = { version = "3", default-features = false, features = ["rustls-no-provider", "rustls-webpki-roots"] }
+webpki-roots = "1"

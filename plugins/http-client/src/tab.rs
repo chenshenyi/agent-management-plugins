@@ -4,20 +4,25 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::hash::{DefaultHasher, Hash as _, Hasher as _};
 use std::path::{Path, PathBuf};
-use std::sync::mpsc::{self, Receiver, TryRecvError};
-use std::thread;
-use std::time::Duration;
+use std::sync::Arc;
+use std::thread::{self, JoinHandle};
+use std::time::{Duration, Instant};
 
 use am_plugin_sdk::{Open, Request, Response};
 
 use crate::environment::Sources;
-use crate::parse::{self, Ready, Refusal};
+use crate::net::{self, Phase, Progress, Session};
+use crate::parse;
+use crate::prepare::{self, Ready, Refusal, Transport};
 use crate::scan::{self, Found};
-use crate::send::{self, Answer, Failure};
 use crate::view::{self, place, refusal};
 
 /// 點了之後先等一下：回得快的直接顯示，不必閃一次「送出中」
 const FIRST_WAIT: Duration = Duration::from_millis(500);
+/// 同時開著的連線最多幾條
+const RUNNING: usize = 8;
+/// 等回應時清單多久重掃一次
+const STALE: Duration = Duration::from_secs(2);
 /// 選的環境記在哪（`data` 底下）：資料夾 → 名稱
 const CHOSEN: &str = "environments.json";
 /// 整份清單代換好的請求最多占多少：每個請求各自有上限，加起來沒有
@@ -38,12 +43,14 @@ pub struct Listing {
     pub environments: BTreeSet<String>,
     pub chosen: String,
     pub partial: bool,
+    read: Option<Instant>,
 }
 
 /// 送出去的一個請求
 pub struct Job {
-    waiting: Receiver<Result<Answer, Failure>>,
-    pub done: Option<Result<Answer, Failure>>,
+    session: Arc<Session>,
+    thread: JoinHandle<()>,
+    pub transport: Transport,
     pub method: String,
     /// 結果上顯示的位置（不含查詢字串與帳密）
     pub place: String,
@@ -51,32 +58,30 @@ pub struct Job {
     pub environment: String,
 }
 
-/// （資料夾, 請求列的編號）→ 送出的結果
-pub type Jobs = BTreeMap<(PathBuf, String), Job>;
-
 impl Job {
-    pub fn sending(&self) -> bool {
-        self.done.is_none()
+    pub fn progress(&self) -> Progress {
+        self.session.snapshot()
     }
 
-    fn take(&mut self, outcome: Result<Result<Answer, Failure>, TryRecvError>) {
-        match outcome {
-            Ok(found) => self.done = Some(found),
-            // 那條執行緒掛了：不能一直停在送出中
-            Err(TryRecvError::Disconnected) => {
-                self.done = Some(Err(Failure::Other("internal error".to_owned())))
-            }
-            Err(TryRecvError::Empty) => {}
-        }
+    pub fn running(&self) -> bool {
+        // 那條執行緒掛了的話不能一直停在送出中
+        self.session.phase() != Phase::Done && !self.thread.is_finished()
     }
 
-    fn check(&mut self) {
-        if self.done.is_none() {
-            let outcome = self.waiting.try_recv();
-            self.take(outcome);
-        }
+    /// 開著、可以打字送訊息的 socket
+    pub fn accepts_messages(&self) -> bool {
+        self.transport != Transport::Http && self.running() && self.session.phase() == Phase::Open
     }
 }
+
+impl Drop for Job {
+    fn drop(&mut self) {
+        self.session.control.stop();
+    }
+}
+
+/// （資料夾, 請求列的編號）→ 送出的結果
+pub type Jobs = BTreeMap<(PathBuf, String), Job>;
 
 #[derive(Default)]
 pub struct Tab {
@@ -131,7 +136,7 @@ fn load(data: &Path, directory: &Path) -> Listing {
                     Err(Refusal::BrokenEnvironment(file.display().to_string()))
                 }
                 _ if expanded > EXPANDED => Err(Refusal::TooLarge),
-                _ => parse::resolve(request, &found.file.variables, &variables),
+                _ => prepare::resolve(request, &found.file.variables, &variables),
             };
             if let Ok(one) = &ready {
                 expanded += one.size();
@@ -167,6 +172,7 @@ fn load(data: &Path, directory: &Path) -> Listing {
         environments,
         chosen,
         partial,
+        read: Some(Instant::now()),
     }
 }
 
@@ -189,27 +195,57 @@ impl Tab {
         };
         let key = (directory.to_path_buf(), entry.id.clone());
         // 上一次還沒回來：不重複送
-        if self.jobs.get(&key).is_some_and(Job::sending) {
+        if self.jobs.get(&key).is_some_and(Job::running) {
             return String::new();
         }
-        let (sender, waiting) = mpsc::channel();
-        let (method, place) = (ready.method.clone(), place(&ready.url));
-        // 接收端關閉代表結果不要了
-        thread::spawn(move || drop(sender.send(send::send(&ready))));
-        let mut job = Job {
-            waiting,
-            done: None,
+        if self.jobs.values().filter(|one| one.running()).count() >= RUNNING {
+            return request.tr("Too many requests are still running. Stop one first");
+        }
+        let socket = |transport| transport != Transport::Http;
+        // 打字送的訊息只有一個去處
+        if socket(ready.transport)
+            && self
+                .jobs
+                .iter()
+                .any(|((at, _), one)| at == directory && socket(one.transport) && one.running())
+        {
+            return request.tr("Stop the open connection first");
+        }
+        let (transport, method, place) = (ready.transport, ready.method.clone(), place(&ready.url));
+        let (session, thread) = net::start(ready);
+        let job = Job {
+            session,
+            thread,
+            transport,
             method,
             place,
             environment: listing.chosen.clone(),
         };
-        match job.waiting.recv_timeout(FIRST_WAIT) {
-            Ok(found) => job.done = Some(found),
-            Err(mpsc::RecvTimeoutError::Disconnected) => job.take(Err(TryRecvError::Disconnected)),
-            Err(mpsc::RecvTimeoutError::Timeout) => {}
+        let began = Instant::now();
+        while job.session.phase() == Phase::Connecting
+            && !job.thread.is_finished()
+            && began.elapsed() < FIRST_WAIT
+        {
+            thread::sleep(Duration::from_millis(5));
         }
         self.jobs.insert(key, job);
         String::new()
+    }
+
+    /// 在輸入框按 Enter：只送到已經開著的 socket，絕不順便連線
+    fn submit(&self, request: &Request, directory: &Path) -> String {
+        let Some(text) = request.input.as_deref().filter(|one| !one.is_empty()) else {
+            return String::new();
+        };
+        let open = self
+            .jobs
+            .iter()
+            .find(|((at, _), one)| at == directory && one.accepts_messages());
+        match open {
+            Some((_, job)) if job.session.queue(text.to_owned()) => String::new(),
+            Some(_) => request.tr("The message was not sent: too many are waiting"),
+            None => request.tr("The message was not sent: no connection is open"),
+        }
     }
 
     pub fn handle(&mut self, request: &Request) -> Response {
@@ -219,9 +255,6 @@ impl Tab {
         let Some(directory) = request.directory.as_deref() else {
             return Response::default();
         };
-        for job in self.jobs.values_mut() {
-            job.check();
-        }
         let action = request.action.as_deref();
         let item = request.item.as_deref();
         if let Some(name) = action.and_then(|one| one.strip_prefix("env:")) {
@@ -232,19 +265,38 @@ impl Tab {
                 drop(fs::write(request.data.join(CHOSEN), text));
             }
         }
-        if action == Some("close")
-            && let Some(id) = item.and_then(|one| one.strip_prefix("result|"))
-        {
-            self.jobs.remove(&(directory.to_path_buf(), id.to_owned()));
+        if let Some(id) = item.and_then(|one| one.strip_prefix("result|")) {
+            let key = (directory.to_path_buf(), id.to_owned());
+            match action {
+                // 停止留著紀錄，關閉整個拿掉
+                Some("stop") => {
+                    if let Some(job) = self.jobs.get(&key) {
+                        job.session.control.stop();
+                        let began = Instant::now();
+                        while job.running() && began.elapsed() < FIRST_WAIT {
+                            thread::sleep(Duration::from_millis(5));
+                        }
+                    }
+                }
+                Some("close") => drop(self.jobs.remove(&key)),
+                _ => {}
+            }
         }
         // 主程式等結果時每 150 ms 問一次：那時不重掃
         let waiting = self
             .jobs
             .iter()
-            .any(|((at, _), job)| at == directory && job.sending());
+            .any(|((at, _), job)| at == directory && job.running());
         let cached = self.listings.remove(directory);
         let listing = match cached {
-            Some(listing) if waiting && action.is_none() && item.is_none() => listing,
+            Some(listing)
+                if waiting
+                    && action.is_none()
+                    && item.is_none()
+                    && listing.read.is_some_and(|at| at.elapsed() < STALE) =>
+            {
+                listing
+            }
             _ => load(&request.data, directory),
         };
         let mut message = String::new();
@@ -272,6 +324,7 @@ impl Tab {
                         })
                     });
             }
+            (Some("submit"), _) => message = self.submit(request, directory),
             _ => {}
         }
         if action.is_some() || item.is_some() {
@@ -499,5 +552,55 @@ mod tests {
         assert!(ask(&mut tab, &other, None, None).message.is_empty());
         drop(fs::remove_dir_all(&root));
         drop(fs::remove_dir_all(&other));
+    }
+
+    #[test]
+    fn typed_text_only_goes_to_an_open_socket() {
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let port = listener.local_addr().unwrap().port();
+        let (seen, lines) = std::sync::mpsc::channel();
+        thread::spawn(move || {
+            for stream in listener.incoming().flatten() {
+                use std::io::BufRead as _;
+                for line in std::io::BufReader::new(stream)
+                    .lines()
+                    .map_while(Result::ok)
+                {
+                    let _ = seen.send(line);
+                }
+                let _ = seen.send("(closed)".to_owned());
+            }
+        });
+        let root = folder("socket", &[("a.http", &format!("TCP 127.0.0.1:{port}\n"))]);
+        let mut tab = Tab::default();
+        let type_in = |tab: &mut Tab, text: &str| {
+            tab.handle(&Request {
+                protocol: 3,
+                id: Some(1),
+                method: "tab".to_owned(),
+                data: root.join("data"),
+                action: Some("submit".to_owned()),
+                targets: Vec::new(),
+                directory: Some(root.join("repo")),
+                input: Some(text.to_owned()),
+                item: None,
+                locale: "en".to_owned(),
+                messages: BTreeMap::new(),
+            })
+        };
+        // 還沒點：打字不會順便連線
+        let early = type_in(&mut tab, "early");
+        assert!(early.placeholder.is_empty() && !early.message.is_empty());
+        let id = requests(&early)[0].id.clone();
+        let open = ask(&mut tab, &root, None, Some(&id));
+        assert!(open.pending && !open.placeholder.is_empty(), "{open:?}");
+        type_in(&mut tab, "PING");
+        let wait = Duration::from_secs(5);
+        assert_eq!(lines.recv_timeout(wait).unwrap(), "PING");
+        let card = cards(&open)[0].id.clone();
+        let stopped = ask(&mut tab, &root, Some("stop"), Some(&card));
+        assert!(!stopped.pending && stopped.placeholder.is_empty());
+        assert_eq!(lines.recv_timeout(wait).unwrap(), "(closed)");
+        drop(fs::remove_dir_all(&root));
     }
 }

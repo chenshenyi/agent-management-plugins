@@ -1,10 +1,12 @@
 //! 右側欄分頁：列出資料夾裡 `.http` 檔的請求，使用者點了哪一個才送哪一個。
 //! 常駐（協定 3）：請求在另一條執行緒送，還沒回來就回 `pending`，主程式稍後再問。
 
+mod decode;
 mod environment;
+mod net;
 mod parse;
+mod prepare;
 mod scan;
-mod send;
 #[cfg(test)]
 mod server;
 mod tab;
