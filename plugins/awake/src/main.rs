@@ -119,6 +119,7 @@ impl Awake {
             id: if current == Some(mode) { "off" } else { mode.id() }.to_owned(),
             title: request.tr(title),
             checked: current == Some(mode),
+            ..Action::default()
         };
         let text = match current {
             None => "Keep awake: off",

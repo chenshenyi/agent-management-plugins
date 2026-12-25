@@ -61,7 +61,7 @@ fn handle(request: Request) -> Response {
     Response {
         text: request.tr(text),
         lines: vec![request.tr("Keeps the screen on with caffeinate")],
-        actions: vec![Action { id: id.to_owned(), title: request.tr(title), checked: false }],
+        actions: vec![Action { id: id.to_owned(), title: request.tr(title), ..Action::default() }],
         ..Response::default()
     }
 }

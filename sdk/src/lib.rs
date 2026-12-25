@@ -65,6 +65,12 @@ pub struct Response {
     pub open: Option<Open>,
     /// 側欄篩選：符合的路徑（`targets` 的子集）
     pub matches: Vec<PathBuf>,
+    /// 分頁：輸入框下面的篩選標籤（`section` 相同的一行，`checked` 是開著的）
+    pub filters: Vec<Action>,
+    /// 分頁：`lines` 那一行右邊的圖示按鈕
+    pub corner: Vec<Action>,
+    /// 分頁：還沒做完，主程式稍後再問一次
+    pub pending: bool,
 }
 
 #[derive(Debug, Default, Serialize)]
@@ -73,6 +79,20 @@ pub struct Row {
     pub text: String,
     pub detail: String,
     pub depth: u32,
+    /// 最前面的小圖示（`spinner`、`file`…）；`spin` 時轉圈
+    pub icon: String,
+    pub spin: bool,
+    /// 語意色：`success`、`accent`、`danger`、`warning`、`muted`
+    pub tone: String,
+    pub strong: bool,
+    /// 列尾的小圖示按鈕；卡片上是文字按鈕
+    pub buttons: Vec<Action>,
+    /// 畫成卡片：`label` 左上角、`detail` 右上角、`text` 標題、`meta` 細節、`body` 內容、`status` 最下面一行
+    pub card: bool,
+    pub label: String,
+    pub meta: String,
+    pub body: String,
+    pub status: String,
 }
 
 #[derive(Debug, Serialize)]
@@ -82,13 +102,16 @@ pub struct Open {
     pub line: u32,
 }
 
-#[derive(Debug, Serialize)]
+#[derive(Debug, Default, Serialize)]
 pub struct Action {
     pub id: String,
     pub title: String,
     /// 目前選中的那一項
-    #[serde(default)]
     pub checked: bool,
+    /// 篩選標籤的分組
+    pub section: String,
+    /// 圖示按鈕的圖示名稱（`file`、`refresh`…）
+    pub icon: String,
 }
 
 #[derive(Debug, Serialize)]

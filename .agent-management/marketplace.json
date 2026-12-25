@@ -104,6 +104,15 @@
         "zh-Hant": "卡片顯示最後 commit 多久前",
         "zh-Hans": "卡片显示最后 commit 多久前"
       }
+    },
+    {
+      "name": "http-client",
+      "source": "./plugins/http-client",
+      "description": "Lists the requests in .http files and sends the one you click",
+      "locales": {
+        "zh-Hant": "列出 .http 檔的請求，點哪一個就送哪一個",
+        "zh-Hans": "列出 .http 文件的请求，点哪个就发送哪个"
+      }
     }
   ]
 }

@@ -1,0 +1,13 @@
+[package]
+name = "http-client"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+am-plugin-sdk = { path = "../../sdk" }
+base64 = "0.23"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+serde_json = { version = "1", features = ["arbitrary_precision", "preserve_order"] }
+# 不用預設的 aws-lc（要另外的建置工具）；根憑證內建，不必讀系統的鑰匙圈
+ureq = { version = "3", default-features = false, features = ["gzip", "rustls-no-provider", "rustls-webpki-roots"] }

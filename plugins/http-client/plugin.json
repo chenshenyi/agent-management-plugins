@@ -1,0 +1,23 @@
+{
+  "protocol": 3,
+  "name": "http-client",
+  "bin": "http-client",
+  "title": "HTTP requests",
+  "description": "Lists the requests in the .http files of the folder and sends the one you click",
+  "version": "0.1.0",
+  "tags": [
+    "Right sidebar",
+    "HTTP"
+  ],
+  "locales": {
+    "zh-Hant": "locales/zh-Hant.toml",
+    "zh-Hans": "locales/zh-Hans.toml"
+  },
+  "permissions": [
+    "read:workspace",
+    "network"
+  ],
+  "contributes": [
+    "tab"
+  ]
+}
