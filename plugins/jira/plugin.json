@@ -1,0 +1,12 @@
+{
+  "protocol": 3,
+  "name": "jira",
+  "bin": "jira",
+  "title": "Jira",
+  "description": "Find Jira issues, read all their fields and change their status",
+  "version": "0.1.0",
+  "tags": ["Right sidebar", "Jira"],
+  "locales": { "zh-Hant": "locales/zh-Hant.toml", "zh-Hans": "locales/zh-Hans.toml" },
+  "permissions": ["network", "read:workspace"],
+  "contributes": ["tab"]
+}

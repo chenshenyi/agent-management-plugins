@@ -71,6 +71,40 @@ pub struct Response {
     pub corner: Vec<Action>,
     /// 分頁：還沒做完，主程式稍後再問一次
     pub pending: bool,
+    /// 分頁：主輸入框之外的欄位；打字送 `set:<id>`＋`input`，Enter 送 `submit:<id>`＋`input`
+    pub fields: Vec<Field>,
+    /// 分頁：欄位下面並排的按鈕，第一個是主要的
+    pub commands: Vec<Action>,
+    /// 分頁：不常用的動作，收在一顆「⋯」裡
+    pub more: Vec<Action>,
+    /// 分頁：請使用者從清單挑一個；挑了送 `action`＋`item`＋`input`（挑的 `id`）
+    pub choose: Option<Choose>,
+}
+
+#[derive(Debug, Default, Serialize)]
+pub struct Field {
+    pub id: String,
+    pub placeholder: String,
+    /// 第一次打開分頁時放進輸入框的字
+    pub value: String,
+    /// 不是輸入框，只是一段說明（`placeholder`）
+    pub note: bool,
+}
+
+#[derive(Debug, Default, Clone, PartialEq, Eq, Serialize)]
+pub struct Choose {
+    pub title: String,
+    pub options: Vec<Choice>,
+    pub action: String,
+    pub item: String,
+}
+
+#[derive(Debug, Default, Clone, PartialEq, Eq, Serialize)]
+pub struct Choice {
+    pub id: String,
+    pub text: String,
+    /// 下面的小字
+    pub detail: String,
 }
 
 #[derive(Debug, Default, Serialize)]
@@ -87,6 +121,8 @@ pub struct Row {
     pub strong: bool,
     /// 列尾的小圖示按鈕；卡片上是文字按鈕
     pub buttons: Vec<Action>,
+    /// 右鍵選單
+    pub menu: Vec<Action>,
     /// 畫成卡片：`label` 左上角、`detail` 右上角、`text` 標題、`meta` 細節、`body` 內容、`status` 最下面一行
     pub card: bool,
     pub label: String,

@@ -8,6 +8,7 @@
 | `system` | 狀態列：CPU、記憶體、磁碟、網路、電池 | 讀磁碟可用空間（不給也能用，只是不算系統可以清掉的部分） |
 | `tracking` | 側欄卡片：分支跟上游差幾個 commit | 讀匯入的資料夾、執行 `git` |
 | `http-client` | 右側欄分頁：送出 `.http`／`.rest` 檔的請求（HTTP、SSE、WebSocket、TCP、GraphQL），點了才送。用法見 [它的說明](plugins/http-client/README.md) | 讀匯入的資料夾、連網路 |
+| `jira` | 右側欄分頁：列出、搜尋 Jira 單，看每個欄位與留言，改狀態。用法見 [它的說明](plugins/jira/README.md) | 連網路、讀匯入的資料夾（看分支名稱裡的單號，不給也能用） |
 | `coffee` | 狀態列：讓螢幕亮一小時，不必讓 App 一直開著 | 執行 `caffeinate`、`pgrep`、`kill`，停其他程式 |
 | `branch-age` | 側欄卡片：最後一次 commit 多久前 | 讀匯入的資料夾、執行 `git` |
 

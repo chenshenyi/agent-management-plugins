@@ -113,6 +113,15 @@
         "zh-Hant": "送出 .http 檔的請求：HTTP、SSE、WebSocket、TCP、GraphQL",
         "zh-Hans": "发送 .http 文件的请求：HTTP、SSE、WebSocket、TCP、GraphQL"
       }
+    },
+    {
+      "name": "jira",
+      "source": "./plugins/jira",
+      "description": "Find Jira issues, read all their fields and change their status",
+      "locales": {
+        "zh-Hant": "找 Jira 單、看每個欄位、改狀態",
+        "zh-Hans": "查找 Jira 单、查看每个字段、修改状态"
+      }
     }
   ]
 }
