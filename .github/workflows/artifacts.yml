@@ -1,0 +1,94 @@
+# 版本改了的 extension：建兩種架構的執行檔、發到 Releases，再把網址與雜湊寫回 plugin.json（開 PR）。
+# 不加 .cargo/ 或 rust-toolchain 檔：App 不安裝帶有它們的市集，Rust 版本寫在這裡。
+# 第三方 action 釘 commit SHA，後面註解是版本。
+name: Artifacts
+
+on:
+  push:
+    branches: [main]
+    paths: ["plugins/**", "sdk/**", "Cargo.toml", "Cargo.lock", ".github/**"]
+  workflow_dispatch:
+
+concurrency:
+  group: artifacts
+
+permissions:
+  contents: read
+
+env:
+  RUST_VERSION: "1.100.0"
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      names: ${{ steps.plan.outputs.names }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - id: plan
+        run: echo "names=$(python3 .github/scripts/artifacts.py plan)" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: plan
+    if: needs.plan.outputs.names != '[]'
+    runs-on: macos-latest
+    timeout-minutes: 60
+    env:
+      NAMES: ${{ needs.plan.outputs.names }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: |
+          rustup toolchain install "$RUST_VERSION" --profile minimal --target aarch64-apple-darwin --target x86_64-apple-darwin
+          rustup default "$RUST_VERSION"
+      - run: |
+          for target in aarch64-apple-darwin x86_64-apple-darwin; do
+            python3 .github/scripts/artifacts.py build "$target" built $(echo "$NAMES" | jq -r '.[]')
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: built
+          path: built/
+          if-no-files-found: error
+
+  publish:
+    needs: [plan, build]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      NAMES: ${{ needs.plan.outputs.names }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: built
+          path: built
+      # 發過的檔案不覆蓋（已經寫進某個 plugin.json 的雜湊會失效）：有的就改用發過的那一份
+      - run: |
+          for name in $(echo "$NAMES" | jq -r '.[]'); do
+            version=$(jq -r .version "plugins/$name/plugin.json")
+            tag="$name-v$version"
+            gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --title "$name $version" --notes "Prebuilt $name $version" --target "$GITHUB_SHA"
+            published=$(gh release view "$tag" --json assets -q '.assets[].name')
+            for file in built/"$name-$version"-*; do
+              asset=$(basename "$file")
+              if echo "$published" | grep -qx "$asset"; then
+                gh release download "$tag" --pattern "$asset" --output "$file" --clobber
+              else
+                gh release upload "$tag" "$file"
+              fi
+            done
+          done
+          python3 .github/scripts/artifacts.py record built "$GITHUB_REPOSITORY" $(echo "$NAMES" | jq -r '.[]')
+      # repo 沒開「允許 Actions 開 PR」時開不了：分支推上去，印出連結讓人開
+      - run: |
+          branch="artifacts/$GITHUB_RUN_ID"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git commit -am "Record prebuilt artifacts"
+          git push origin "$branch"
+          gh pr create --base main --head "$branch" --title "Record prebuilt artifacts" --body "Download addresses and checksums of the files built from $GITHUB_SHA." ||
+            echo "::warning::Open the pull request: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch?expand=1"

@@ -1,6 +1,6 @@
 # agent-management-plugins
 
-[Agent Management](https://github.com/chenshenyi/agent-management) 的 extension 市集。在 App 的「設定 → 核心 extension → 可安裝」安裝；都在 macOS 沙箱裡建置與執行，只有你同意的權限。
+[Agent Management](https://github.com/chenshenyi/agent-management) 的 extension 市集。在 App 的「設定 → 核心 extension → 可安裝」安裝；有預建執行檔的直接下載安裝，不需要 Rust；沒有的在 macOS 沙箱裡建置。執行一律在沙箱裡，只有你同意的權限。
 
 | 名稱 | 做什麼 | 權限 |
 |---|---|---|
@@ -21,4 +21,6 @@
 
 - `sdk/`：請求與回答的型別，`run`（協定 2，問一次開一次）與 `run_persistent`、`push`（協定 3，一直開著、可以主動推更新）。
 - 每個 extension 一個資料夾：`plugin.json`、`Cargo.toml`、`src/`、`locales/<代號>.toml`；加進 `Cargo.toml` 的 `members` 與 `.agent-management/marketplace.json`。
+- 預建執行檔：升版推到 `main` 後，[Artifacts workflow](.github/workflows/artifacts.yml) 建兩種架構、發到 Releases，再開 PR 把網址與雜湊寫進 `plugin.json` 的 `artifacts`（不要手改）。
+  PR 合併前，新版照舊從原始碼建置。repo 沒允許 Actions 開 PR 時，workflow 只推分支並在執行紀錄印出開 PR 的連結。
 - 協定、權限與欄位見 App 的 `docs/extensions.md`。`cargo test` 跑測試。

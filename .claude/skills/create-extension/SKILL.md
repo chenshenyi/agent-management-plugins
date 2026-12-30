@@ -210,6 +210,7 @@ am-plugin-sdk = { git = "https://github.com/chenshenyi/agent-management-plugins"
 
 做完告訴使用者：在 App 的「設定 → 核心 extension → 可安裝」按重新整理、安裝、勾哪些權限、為什麼需要，以及你試過什麼、哪些沒試（例如畫面）。
 改了內容要升 `plugin.json` 與 `Cargo.toml` 的 `version`；使用者在它的頁面「⋯ → 重新安裝」才會換成新版。
+`plugin.json` 的 `artifacts`（預建執行檔的網址與雜湊）由 CI 寫入，不要手寫；它的版本跟 `version` 不同時，安裝會改從原始碼建置。
 推送前先問使用者，除非使用者已經說好。
 
 ## 裝不起來、沒有顯示
