@@ -1,0 +1,53 @@
+{
+  "protocol": 6,
+  "name": "bookmarks",
+  "bin": "bookmarks",
+  "title": "Bookmarks",
+  "description": "Web pages saved for each folder; folders inside it see them too. Opens them in the built-in web page, or in your browser when that extension is removed",
+  "version": "0.1.0",
+  "tags": [
+    "Right sidebar",
+    "Web"
+  ],
+  "locales": {
+    "ar": "locales/ar.toml",
+    "de": "locales/de.toml",
+    "es": "locales/es.toml",
+    "fr": "locales/fr.toml",
+    "hi": "locales/hi.toml",
+    "id": "locales/id.toml",
+    "it": "locales/it.toml",
+    "ja": "locales/ja.toml",
+    "ko": "locales/ko.toml",
+    "nl": "locales/nl.toml",
+    "pl": "locales/pl.toml",
+    "pt-BR": "locales/pt-BR.toml",
+    "ru": "locales/ru.toml",
+    "th": "locales/th.toml",
+    "tr": "locales/tr.toml",
+    "uk": "locales/uk.toml",
+    "vi": "locales/vi.toml",
+    "zh-Hans": "locales/zh-Hans.toml",
+    "zh-Hant": "locales/zh-Hant.toml"
+  },
+  "permissions": [
+    "open:url",
+    "clipboard"
+  ],
+  "contributes": [
+    "tab"
+  ],
+  "commands": [
+    "bookmark"
+  ],
+  "refers": [
+    "bookmark"
+  ],
+  "web_actions": [
+    {
+      "id": "add",
+      "title": "Bookmark this page in its folder",
+      "icon": "bookmark"
+    }
+  ]
+}

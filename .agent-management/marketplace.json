@@ -36,6 +36,32 @@
       }
     },
     {
+      "name": "bookmarks",
+      "source": "./plugins/bookmarks",
+      "description": "Web pages saved for each folder; folders inside it see them too. Opens them in the built-in web page, or in your browser when that extension is removed",
+      "locales": {
+        "ar": "صفحات ويب محفوظة لكل مجلد؛ وتراها المجلدات التي بداخله أيضًا. تفتحها في صفحة الويب المدمجة، أو في متصفحك عند إزالة تلك الإضافة",
+        "de": "Für jeden Ordner gespeicherte Webseiten; darin liegende Ordner sehen sie auch. Öffnet sie in der integrierten Webseite oder, wenn diese Erweiterung entfernt ist, in Ihrem Browser",
+        "es": "Páginas web guardadas para cada carpeta; las carpetas que contiene también las ven. Las abre en la página web integrada, o en tu navegador si se elimina esa extensión",
+        "fr": "Pages web enregistrées pour chaque dossier ; les dossiers qu’il contient les voient aussi. Les ouvre dans la page web intégrée, ou dans votre navigateur quand cette extension est retirée",
+        "hi": "हर फ़ोल्डर के लिए सहेजे वेब पेज; उसके अंदर के फ़ोल्डर भी उन्हें देखते हैं। उन्हें बिल्ट-इन वेब पेज में खोलता है, या वह एक्सटेंशन हटा हो तो आपके ब्राउज़र में",
+        "id": "Halaman web yang disimpan untuk tiap folder; folder di dalamnya juga melihatnya. Dibuka di halaman web bawaan, atau di browser Anda jika ekstensi itu dihapus",
+        "it": "Pagine web salvate per ogni cartella; le vedono anche le cartelle al suo interno. Le apre nella pagina web integrata, o nel tuo browser quando quell'estensione è rimossa",
+        "ja": "フォルダごとに保存するウェブページ。中のフォルダからも見えます。内蔵ウェブページで開き、その拡張機能を削除した場合はブラウザで開きます",
+        "ko": "폴더마다 저장한 웹 페이지. 하위 폴더에서도 볼 수 있습니다. 내장 웹 페이지에서 열며, 그 확장을 제거했으면 브라우저에서 엽니다",
+        "nl": "Webpagina's die per map zijn bewaard; onderliggende mappen zien ze ook. Opent ze in de ingebouwde webpagina, of in je browser als die extensie is verwijderd",
+        "pl": "Strony WWW zapisane dla każdego folderu; foldery wewnątrz też je widzą. Otwiera je we wbudowanej stronie WWW albo w przeglądarce, gdy to rozszerzenie zostało usunięte",
+        "pt-BR": "Páginas web salvas para cada pasta; as pastas dentro dela também as veem. Abre-as na página web integrada, ou no navegador quando essa extensão é removida",
+        "ru": "Веб-страницы, сохранённые для каждой папки; вложенные папки тоже их видят. Открываются во встроенной веб-странице или в вашем браузере, если это расширение удалено",
+        "th": "หน้าเว็บที่บันทึกไว้ของแต่ละโฟลเดอร์ โฟลเดอร์ข้างในก็เห็นด้วย เปิดในหน้าเว็บในตัว หรือในเบราว์เซอร์ของคุณเมื่อลบส่วนขยายนั้นแล้ว",
+        "tr": "Her klasör için kaydedilen web sayfaları; içindeki klasörler de görür. Onları yerleşik web sayfasında, o uzantı kaldırılmışsa tarayıcınızda açar",
+        "uk": "Вебсторінки, збережені для кожної теки; вкладені теки теж їх бачать. Відкриває їх у вбудованій вебсторінці або у вашому браузері, коли те розширення вилучено",
+        "vi": "Trang web được lưu cho từng thư mục; các thư mục bên trong cũng thấy được. Mở chúng trong trang web tích hợp, hoặc trong trình duyệt của bạn khi tiện ích đó đã bị gỡ",
+        "zh-Hans": "每个文件夹存的网页，里面的文件夹也看得到。用内建的网页打开，移除那个 extension 时用浏览器",
+        "zh-Hant": "每個資料夾存的網頁，裡面的資料夾也看得到。用內建的網頁打開，移除那個 extension 時用瀏覽器"
+      }
+    },
+    {
       "name": "system",
       "source": "./plugins/system",
       "description": "CPU, memory, disk, network and battery in the status bar",

@@ -199,6 +199,7 @@ fn choose(request: &Request, key: &str, moves: &[Move]) -> Choose {
         options: moves.iter().map(option).collect(),
         action: "move".to_owned(),
         item: key.to_owned(),
+        ..Choose::default()
     }
 }
 

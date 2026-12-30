@@ -377,6 +377,7 @@ mod tests {
             item: item.map(str::to_owned),
             locale: "en".to_owned(),
             messages: BTreeMap::new(),
+            ..Request::default()
         })
     }
 
@@ -586,6 +587,7 @@ mod tests {
                 item: None,
                 locale: "en".to_owned(),
                 messages: BTreeMap::new(),
+                ..Request::default()
             })
         };
         // 還沒點：打字不會順便連線

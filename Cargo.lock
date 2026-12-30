@@ -75,6 +75,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "bookmarks"
+version = "0.1.0"
+dependencies = [
+ "am-plugin-sdk",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "branch-age"
 version = "0.3.0"
 dependencies = [

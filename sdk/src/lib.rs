@@ -28,6 +28,15 @@ pub struct Request {
     pub input: Option<String>,
     #[serde(default)]
     pub item: Option<String>,
+    /// 協定 5 起：要看哪些資料夾，由外到內，最後一個是 `directory`
+    #[serde(default)]
+    pub levels: Vec<PathBuf>,
+    /// 協定 5 起：有沒有內建的網頁可以打開網址
+    #[serde(default)]
+    pub webview: bool,
+    /// 協定 6 的子命令：命令名稱與後面的參數
+    #[serde(default)]
+    pub args: Vec<String>,
     /// 用哪個語言回答；`en` 是原文。舊版的 App 不給，當成原文
     #[serde(default)]
     pub locale: String,
@@ -79,6 +88,44 @@ pub struct Response {
     pub more: Vec<Action>,
     /// 分頁：請使用者從清單挑一個；挑了送 `action`＋`item`＋`input`（挑的 `id`）
     pub choose: Option<Choose>,
+    /// 列表最下面的按鈕
+    pub footer: Vec<Action>,
+    /// 列表空白處的右鍵選單
+    pub menu: Vec<Action>,
+    /// 請主程式問使用者要不要做；同意就送 `action`（帶 `item`）
+    pub confirm: Option<Confirm>,
+    /// 協定 5 起：打開網址（權限 `open:url`）與放到剪貼簿（`clipboard`）
+    pub browse: Option<Browse>,
+    pub copy: Option<String>,
+    /// 協定 6：子命令與網頁按鈕做不到的原因、`--json` 要印的東西、引用的內容
+    pub error: String,
+    pub output: Option<serde_json::Value>,
+    pub referenced: Option<Referenced>,
+}
+
+#[derive(Debug, Default, Clone, PartialEq, Eq, Serialize)]
+pub struct Confirm {
+    pub title: String,
+    pub text: String,
+    pub label: String,
+    pub action: String,
+    pub item: String,
+}
+
+#[derive(Debug, Default, Clone, PartialEq, Eq, Serialize)]
+pub struct Browse {
+    pub address: String,
+    /// 用預設的瀏覽器
+    pub external: bool,
+}
+
+#[derive(Debug, Default, Serialize)]
+pub struct Referenced {
+    pub label: String,
+    pub icon: String,
+    pub facts: Vec<(String, String)>,
+    /// 第一個字要是自己宣告的子命令
+    pub commands: Vec<Vec<String>>,
 }
 
 #[derive(Debug, Default, Serialize)]
@@ -95,6 +142,8 @@ pub struct Field {
 pub struct Choose {
     pub title: String,
     pub options: Vec<Choice>,
+    /// 協定 5 起：選項由主程式填成側欄的資料夾，扣掉值寫的那一個
+    pub folders: Option<String>,
     pub action: String,
     pub item: String,
 }
@@ -129,6 +178,8 @@ pub struct Row {
     pub meta: String,
     pub body: String,
     pub status: String,
+    /// `<種類>:<代號>`：可以加到對話
+    pub refer: String,
 }
 
 #[derive(Debug, Serialize)]
@@ -166,7 +217,8 @@ pub fn run(handle: impl FnOnce(Request) -> Response) -> ExitCode {
     let Ok(request) = serde_json::from_str::<Request>(&input) else {
         return ExitCode::FAILURE;
     };
-    if request.protocol != 2 {
+    // 2 與之後的 5、6 都是一個請求一個行程
+    if ![2, 5, 6].contains(&request.protocol) {
         return ExitCode::FAILURE;
     }
     let Ok(answer) = serde_json::to_vec(&handle(request)) else {
