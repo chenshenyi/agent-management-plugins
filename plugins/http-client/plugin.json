@@ -19,5 +19,20 @@
   ],
   "contributes": [
     "tab"
-  ]
+  ],
+  "artifacts": {
+    "version": "0.2.0",
+    "targets": {
+      "aarch64-apple-darwin": {
+        "url": "https://github.com/chenshenyi/agent-management-plugins/releases/download/http-client-v0.2.0/http-client-0.2.0-aarch64-apple-darwin",
+        "sha256": "dfa12a4b69a00c6470fcfc664a86e16614168931f0b9c23159c633efd5dbd63f",
+        "size": 4532128
+      },
+      "x86_64-apple-darwin": {
+        "url": "https://github.com/chenshenyi/agent-management-plugins/releases/download/http-client-v0.2.0/http-client-0.2.0-x86_64-apple-darwin",
+        "sha256": "aff5f0e91666b9beb6ff2040ee54a7ce699e9c880cf43cca4697d221ca9d92cf",
+        "size": 4787632
+      }
+    }
+  }
 }

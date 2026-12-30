@@ -5,8 +5,34 @@
   "title": "Jira",
   "description": "Find Jira issues, read all their fields and change their status",
   "version": "0.1.0",
-  "tags": ["Right sidebar", "Jira"],
-  "locales": { "zh-Hant": "locales/zh-Hant.toml", "zh-Hans": "locales/zh-Hans.toml" },
-  "permissions": ["network", "read:workspace"],
-  "contributes": ["tab"]
+  "tags": [
+    "Right sidebar",
+    "Jira"
+  ],
+  "locales": {
+    "zh-Hant": "locales/zh-Hant.toml",
+    "zh-Hans": "locales/zh-Hans.toml"
+  },
+  "permissions": [
+    "network",
+    "read:workspace"
+  ],
+  "contributes": [
+    "tab"
+  ],
+  "artifacts": {
+    "version": "0.1.0",
+    "targets": {
+      "aarch64-apple-darwin": {
+        "url": "https://github.com/chenshenyi/agent-management-plugins/releases/download/jira-v0.1.0/jira-0.1.0-aarch64-apple-darwin",
+        "sha256": "84ebdc37908e1a405a4bdf277190210289f4023251290880c3498f2fc5f942d2",
+        "size": 3215824
+      },
+      "x86_64-apple-darwin": {
+        "url": "https://github.com/chenshenyi/agent-management-plugins/releases/download/jira-v0.1.0/jira-0.1.0-x86_64-apple-darwin",
+        "sha256": "b54cc7580c4f7da80f0bc047260e4543764dbc4ea3552f1a062c1bcba00e093f",
+        "size": 3418560
+      }
+    }
+  }
 }

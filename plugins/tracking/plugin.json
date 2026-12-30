@@ -37,5 +37,20 @@
   "contributes": [
     "card"
   ],
-  "interval": 30
+  "interval": 30,
+  "artifacts": {
+    "version": "0.1.0",
+    "targets": {
+      "aarch64-apple-darwin": {
+        "url": "https://github.com/chenshenyi/agent-management-plugins/releases/download/tracking-v0.1.0/tracking-0.1.0-aarch64-apple-darwin",
+        "sha256": "af0b8ef70cc170967074ebc2b20f55c3610f5bb3da763bf07ff627e574016673",
+        "size": 831328
+      },
+      "x86_64-apple-darwin": {
+        "url": "https://github.com/chenshenyi/agent-management-plugins/releases/download/tracking-v0.1.0/tracking-0.1.0-x86_64-apple-darwin",
+        "sha256": "dcd473c76d8f68fba394c883397300356322bb042ed12081f402263fd4ce4ded",
+        "size": 852976
+      }
+    }
+  }
 }

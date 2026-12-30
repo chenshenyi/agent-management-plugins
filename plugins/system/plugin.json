@@ -36,5 +36,20 @@
   "contributes": [
     "statusbar"
   ],
-  "interval": 30
+  "interval": 30,
+  "artifacts": {
+    "version": "0.1.0",
+    "targets": {
+      "aarch64-apple-darwin": {
+        "url": "https://github.com/chenshenyi/agent-management-plugins/releases/download/system-v0.1.0/system-0.1.0-aarch64-apple-darwin",
+        "sha256": "0ac76fda0215b3d23a111683ae7771686c0373a437508a5d1f15cf2b6e192d01",
+        "size": 787472
+      },
+      "x86_64-apple-darwin": {
+        "url": "https://github.com/chenshenyi/agent-management-plugins/releases/download/system-v0.1.0/system-0.1.0-x86_64-apple-darwin",
+        "sha256": "e04c782d8269d47bded5f920c7aa754c2dc11b527ed46f34f142a7c81d26968d",
+        "size": 792960
+      }
+    }
+  }
 }

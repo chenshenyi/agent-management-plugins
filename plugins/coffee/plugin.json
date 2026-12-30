@@ -22,5 +22,20 @@
   "contributes": [
     "statusbar"
   ],
-  "interval": 30
+  "interval": 30,
+  "artifacts": {
+    "version": "0.3.0",
+    "targets": {
+      "aarch64-apple-darwin": {
+        "url": "https://github.com/chenshenyi/agent-management-plugins/releases/download/coffee-v0.3.0/coffee-0.3.0-aarch64-apple-darwin",
+        "sha256": "fc54f0aa5a71d1d63cfc48dc6f6ac922f150006362ec4df8966c97ead713d676",
+        "size": 663280
+      },
+      "x86_64-apple-darwin": {
+        "url": "https://github.com/chenshenyi/agent-management-plugins/releases/download/coffee-v0.3.0/coffee-0.3.0-x86_64-apple-darwin",
+        "sha256": "2f605c7726b54f428a46fb40492a8b8b647a7450ef7692d2bdaaf3ef137df757",
+        "size": 663744
+      }
+    }
+  }
 }

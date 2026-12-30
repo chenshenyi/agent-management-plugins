@@ -36,5 +36,20 @@
   "contributes": [
     "statusbar"
   ],
-  "interval": 30
+  "interval": 30,
+  "artifacts": {
+    "version": "0.1.0",
+    "targets": {
+      "aarch64-apple-darwin": {
+        "url": "https://github.com/chenshenyi/agent-management-plugins/releases/download/awake-v0.1.0/awake-0.1.0-aarch64-apple-darwin",
+        "sha256": "bd75d78c64f5617d8a890125555b60bb87bd08b9935f87a62b83228d756364d5",
+        "size": 688432
+      },
+      "x86_64-apple-darwin": {
+        "url": "https://github.com/chenshenyi/agent-management-plugins/releases/download/awake-v0.1.0/awake-0.1.0-x86_64-apple-darwin",
+        "sha256": "cde6870f8bf4d10ea29302f327e20b6725be1bb3d0e8181a4d124914e7936a15",
+        "size": 701424
+      }
+    }
+  }
 }
