@@ -49,5 +49,20 @@
       "title": "Bookmark this page in its folder",
       "icon": "bookmark"
     }
-  ]
+  ],
+  "artifacts": {
+    "version": "0.1.0",
+    "targets": {
+      "aarch64-apple-darwin": {
+        "url": "https://github.com/chenshenyi/agent-management-plugins/releases/download/bookmarks-v0.1.0/bookmarks-0.1.0-aarch64-apple-darwin",
+        "sha256": "8c7bf5b274de0c6ba574ec4c5f29a5292fce88039ddf6edc112b7b0d0e7535fb",
+        "size": 808832
+      },
+      "x86_64-apple-darwin": {
+        "url": "https://github.com/chenshenyi/agent-management-plugins/releases/download/bookmarks-v0.1.0/bookmarks-0.1.0-x86_64-apple-darwin",
+        "sha256": "2faf89440f91c63fae2aaa58af5743ff29d7ebef1a023c851cfc070ee07f0af9",
+        "size": 830624
+      }
+    }
+  }
 }
