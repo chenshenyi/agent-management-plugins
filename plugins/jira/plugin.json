@@ -3,8 +3,8 @@
   "name": "jira",
   "bin": "jira",
   "title": "Jira",
-  "description": "Find Jira issues, read all their fields and change their status",
-  "version": "0.1.0",
+  "description": "Work on Jira issues without the website: status, assignee, comments, fields and new issues",
+  "version": "0.2.0",
   "tags": [
     "Right sidebar",
     "Jira"

@@ -72,6 +72,10 @@ impl Server {
                 let missing = || (404, String::new());
                 let (status, body) = answers.lock().unwrap().get(&name).cloned().unwrap_or_else(missing);
                 seen.lock().unwrap().push(text);
+                // 0：收到了但不回答就斷線
+                if status == 0 {
+                    continue;
+                }
                 let length = body.len();
                 let answer =
                     format!("HTTP/1.1 {status} x\r\nContent-Length: {length}\r\nConnection: close\r\n\r\n{body}");
@@ -81,11 +85,12 @@ impl Server {
         made
     }
 
-    /// `at` 是 `GET search`：前面的 `/rest/api/2/` 由這裡補
+    /// `at` 是 `GET search`：前面的 `/rest/api/2/` 由這裡補；`/` 開頭的照原樣。`status` 是 0 時收到後直接斷線
     pub fn answer(&self, at: &str, status: u16, body: &Value) {
         let (method, path) = at.split_once(' ').unwrap();
         let body = if body.is_null() { String::new() } else { body.to_string() };
-        self.answers.lock().unwrap().insert(format!("{method} /rest/api/2/{path}"), (status, body));
+        let path = if path.starts_with('/') { path.to_owned() } else { format!("/rest/api/2/{path}") };
+        self.answers.lock().unwrap().insert(format!("{method} {path}"), (status, body));
     }
 
     /// 收到的請求，看過就清掉

@@ -143,10 +143,10 @@
     {
       "name": "jira",
       "source": "./plugins/jira",
-      "description": "Find Jira issues, read all their fields and change their status",
+      "description": "Work on Jira issues without the website: status, assignee, comments, fields and new issues",
       "locales": {
-        "zh-Hant": "找 Jira 單、看每個欄位、改狀態",
-        "zh-Hans": "查找 Jira 单、查看每个字段、修改状态"
+        "zh-Hant": "找 Jira 單、改狀態、指派、留言、改欄位、開新單",
+        "zh-Hans": "查找 Jira 单、改状态、分配、评论、改字段、新建单"
       }
     }
   ]

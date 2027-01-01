@@ -2,6 +2,7 @@
 
 use serde_json::{Map, Value};
 
+use crate::api::id_of;
 use crate::fields::{text, time};
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
@@ -18,10 +19,14 @@ pub struct Summary {
     pub title: String,
     pub status: String,
     pub stage: Stage,
+    pub priority: String,
+    /// 負責人的名字
+    pub assignee: String,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Line {
+    pub id: String,
     pub name: String,
     pub value: String,
 }
@@ -36,7 +41,12 @@ pub struct Related {
 
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Said {
+    pub id: String,
     pub author: String,
+    /// 認人用的：Cloud 的 `accountId`，自架的使用者名稱
+    pub author_ids: Vec<String>,
+    /// 只給某些人看時的設定
+    pub visibility: Value,
     pub at: String,
     pub body: String,
 }
@@ -44,6 +54,13 @@ pub struct Said {
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Detail {
     pub summary: Summary,
+    /// 網站給的 `fields`：改欄位時要知道現在的值
+    pub raw: Value,
+    /// 欄位代號對到名稱
+    pub names: Value,
+    pub project: String,
+    /// 自己有沒有在追蹤
+    pub watching: bool,
     pub description: String,
     /// 有值的欄位，常用的在前面
     pub fields: Vec<Line>,
@@ -63,8 +80,8 @@ pub struct Move {
     pub name: String,
     /// 做了之後是什麼狀態
     pub to: String,
-    /// 網站要求一起填的欄位；有的話只能在網站上做
-    pub needs: Vec<String>,
+    /// 網站要求一起填的欄位：代號與網站的說明
+    pub needs: Vec<(String, Value)>,
 }
 
 /// 常用的欄位照這個順序排在前面，其他的照名稱
@@ -101,6 +118,11 @@ fn string(value: &Value, name: &str) -> String {
     value.get(name).and_then(Value::as_str).unwrap_or_default().to_owned()
 }
 
+/// 一個人的代號：兩種 Jira 用的欄位不同
+pub fn identities(user: &Value) -> Vec<String> {
+    ["accountId", "name"].iter().filter_map(|key| user.get(key)?.as_str().map(str::to_owned)).collect()
+}
+
 pub fn summary(value: &Value) -> Option<Summary> {
     let key = value.get("key")?.as_str()?.to_owned();
     let fields = value.get("fields").unwrap_or(&Value::Null);
@@ -110,7 +132,38 @@ pub fn summary(value: &Value) -> Option<Summary> {
         Some("indeterminate") => Stage::Doing,
         _ => Stage::Waiting,
     };
-    Some(Summary { key, title: string(fields, "summary"), status: string(status, "name"), stage })
+    let priority = fields.get("priority").map(text).unwrap_or_default();
+    let assignee = fields.get("assignee").map(text).unwrap_or_default();
+    Some(Summary { key, title: string(fields, "summary"), status: string(status, "name"), stage, priority, assignee })
+}
+
+/// 這張單在哪些 sprint：結束的不算
+#[derive(Debug, Default)]
+pub struct Sprints {
+    pub open: Vec<String>,
+}
+
+/// sprint 欄位的代號隨網站不同，找值像 sprint 的那一個。Cloud 是物件，舊的自架是一串字
+pub fn sprint_ids(fields: &Value) -> Sprints {
+    let mut open = Vec::new();
+    let all = fields.as_object().into_iter().flatten().filter(|(id, _)| id.starts_with("customfield_"));
+    for one in all.filter_map(|(_, value)| value.as_array()).flatten() {
+        if let Some(text) = one.as_str() {
+            let inside = text.strip_prefix("com.atlassian.greenhopper").and_then(|rest| rest.split_once("[id="));
+            if let Some((_, rest)) = inside
+                && !rest.contains("state=CLOSED")
+            {
+                open.push(rest.split([',', ']']).next().unwrap_or_default().to_owned());
+            }
+        } else if one.get("boardId").or_else(|| one.get("originBoardId")).is_some()
+            || one.get("state").and_then(Value::as_str).is_some_and(|state| matches!(state, "active" | "future"))
+        {
+            if one.get("state").and_then(Value::as_str) != Some("closed") {
+                open.push(id_of(one));
+            }
+        }
+    }
+    Sprints { open }
 }
 
 fn related(value: &Value) -> Option<Related> {
@@ -139,7 +192,7 @@ fn lines(fields: &Map<String, Value>, names: &Value) -> Vec<Line> {
         .map(|(id, value)| {
             let place = FIRST.iter().position(|one| one == id).unwrap_or(FIRST.len());
             let name = names.get(id).and_then(Value::as_str).unwrap_or(id).to_owned();
-            (place, Line { name, value: text(value) })
+            (place, Line { id: id.clone(), name, value: text(value) })
         })
         .filter(|(_, line)| !line.value.is_empty())
         .collect();
@@ -158,7 +211,11 @@ pub fn detail(value: &Value) -> Option<Detail> {
         .map(|one| {
             let created = string(one, "created");
             let at = time(&created).unwrap_or(created);
+            let author = one.get("author").unwrap_or(&Value::Null);
             Said {
+                id: id_of(one),
+                author_ids: identities(author),
+                visibility: one.get("visibility").cloned().unwrap_or_default(),
                 author: one.get("author").map(text).unwrap_or_default(),
                 at,
                 body: string(one, "body").replace('\r', ""),
@@ -170,6 +227,13 @@ pub fn detail(value: &Value) -> Option<Detail> {
     comments.reverse();
     Some(Detail {
         summary: summary(value)?,
+        raw: fields.clone(),
+        names: value.get("names").cloned().unwrap_or_default(),
+        project: fields.pointer("/project/key").and_then(Value::as_str).map(str::to_owned).unwrap_or_else(|| {
+            value.get("key").and_then(Value::as_str).and_then(|key| key.split_once('-')).map(|(one, _)| one.to_owned())
+                .unwrap_or_default()
+        }),
+        watching: fields.pointer("/watches/isWatching").and_then(Value::as_bool) == Some(true),
         description: fields.get("description").map(text).unwrap_or_default(),
         fields: lines(fields.as_object()?, value.get("names").unwrap_or(&Value::Null)),
         parent: fields.get("parent").and_then(related),
@@ -189,9 +253,7 @@ pub fn moves(value: &Value) -> Option<Vec<Move>> {
             id: one.get("id")?.as_str()?.to_owned(),
             name: string(one, "name"),
             to: one.get("to").map(|to| string(to, "name")).unwrap_or_default(),
-            needs: needed
-                .map(|(id, field)| field.get("name").and_then(Value::as_str).unwrap_or(id).to_owned())
-                .collect(),
+            needs: needed.map(|(id, field)| (id.clone(), field.clone())).collect(),
         })
     };
     Some(value.get("transitions")?.as_array()?.iter().filter_map(one).collect())
@@ -247,7 +309,7 @@ mod tests {
         ] }))
         .unwrap();
         assert_eq!((found[0].to.as_str(), found[0].needs.len()), ("In Progress", 0));
-        assert_eq!(found[1].needs, ["Resolution"]);
+        assert_eq!(found[1].needs[0].0, "resolution");
         assert_eq!(moves(&json!({})), None);
     }
 }

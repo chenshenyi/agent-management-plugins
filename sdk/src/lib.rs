@@ -94,6 +94,8 @@ pub struct Response {
     pub menu: Vec<Action>,
     /// 請主程式問使用者要不要做；同意就送 `action`（帶 `item`）
     pub confirm: Option<Confirm>,
+    /// 請主程式問使用者一段字；填好送 `action`＋`item`＋`input`（不能送空的）
+    pub prompt: Option<Prompt>,
     /// 協定 5 起：打開網址（權限 `open:url`）與放到剪貼簿（`clipboard`）
     pub browse: Option<Browse>,
     pub copy: Option<String>,
@@ -107,7 +109,18 @@ pub struct Response {
 pub struct Confirm {
     pub title: String,
     pub text: String,
+    /// 紅字警告，空的不顯示
+    pub warning: String,
     pub label: String,
+    pub action: String,
+    pub item: String,
+}
+
+#[derive(Debug, Default, Clone, PartialEq, Eq, Serialize)]
+pub struct Prompt {
+    pub title: String,
+    /// 一開始填的字
+    pub value: String,
     pub action: String,
     pub item: String,
 }
@@ -136,6 +149,11 @@ pub struct Field {
     pub value: String,
     /// 不是輸入框，只是一段說明（`placeholder`）
     pub note: bool,
+    /// 多行的輸入框；`tall` 高一點
+    pub multiline: bool,
+    pub tall: bool,
+    /// 後面的文字按鈕，按了送 `<id>`
+    pub buttons: Vec<Action>,
 }
 
 #[derive(Debug, Default, Clone, PartialEq, Eq, Serialize)]
@@ -161,6 +179,8 @@ pub struct Row {
     pub id: String,
     pub text: String,
     pub detail: String,
+    /// `detail` 的語意色（同 `tone`）
+    pub detail_tone: String,
     pub depth: u32,
     /// 最前面的小圖示（`spinner`、`file`…）；`spin` 時轉圈
     pub icon: String,
