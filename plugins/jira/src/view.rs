@@ -36,7 +36,8 @@ fn explain(request: &Request, problem: &Problem) -> String {
         Problem::Missing => request.tr("Jira has no such issue, or you may not see it"),
         Problem::Said(reason) => fill(&request.tr("Jira: {reason}"), &[("reason", reason)]),
         Problem::Network(reason) => fill(
-            &request.tr("Could not reach Jira. Check the address and that this extension may use the network: {reason}"),
+            &request
+                .tr("Could not reach Jira. Check the address and that this extension may use the network: {reason}"),
             &[("reason", reason)],
         ),
         Problem::Unclear => request.tr("The answer does not look like Jira. Check the address"),
@@ -84,8 +85,11 @@ fn describe(request: &Request, write: &Write) -> (String, String, String) {
         all.iter().map(|one| format!("{}: {}", one.name, or_empty(&one.shown))).collect::<Vec<_>>().join("\n")
     };
     let lossy = |on: bool| {
-        if on { tr("This has formatting, mentions or images that plain text cannot keep; saving removes them") }
-        else { String::new() }
+        if on {
+            tr("This has formatting, mentions or images that plain text cannot keep; saving removes them")
+        } else {
+            String::new()
+        }
     };
     match write {
         Write::Move { key, to, fields, .. } => {
@@ -95,11 +99,9 @@ fn describe(request: &Request, write: &Write) -> (String, String, String) {
             }
             (tr("Change status"), text, String::new())
         }
-        Write::Assign { key, who: Some(who) } => (
-            tr("Assign"),
-            fill(&tr("Assign {key} to {name}"), &[("key", key), ("name", &who.name)]),
-            String::new(),
-        ),
+        Write::Assign { key, who: Some(who) } => {
+            (tr("Assign"), fill(&tr("Assign {key} to {name}"), &[("key", key), ("name", &who.name)]), String::new())
+        }
         Write::Assign { key, who: None } => (tr("Assign"), keyed("Remove the assignee of {key}", key), String::new()),
         Write::Comment { key, text, edit, lossy: on } => {
             let title = if edit.is_some() { "Edit your comment on {key}" } else { "Comment on {key}" };
@@ -276,9 +278,9 @@ fn list(request: &Request, state: &State, here: Option<&str>, saved: &[Saved], r
         response.filters.push(chip("sprint", request.tr("Current sprint"), ""));
         response.more.push(button(request, "board", "Choose another board…"));
     }
-    response.filters.extend(
-        saved.iter().enumerate().map(|(at, one)| chip(&format!("saved:{at}"), one.name.clone(), "saved")),
-    );
+    response
+        .filters
+        .extend(saved.iter().enumerate().map(|(at, one)| chip(&format!("saved:{at}"), one.name.clone(), "saved")));
     if !saved.is_empty() {
         response.more.push(button(request, "forget-search", "Delete a saved search…"));
     }
@@ -340,7 +342,7 @@ fn story_points(meta: &Meta) -> bool {
 }
 
 /// 點了就能改的欄位：順序與現在的值。沒有值的只列常用的
-fn editable<'one>(opened: &'one Opened) -> Vec<(&'one Meta, String)> {
+fn editable(opened: &Opened) -> Vec<(&Meta, String)> {
     let detail = &opened.detail;
     let value = |meta: &Meta| match meta.id.as_str() {
         "description" => detail.description.clone(),
@@ -350,7 +352,13 @@ fn editable<'one>(opened: &'one Opened) -> Vec<(&'one Meta, String)> {
     let place = |meta: &Meta| {
         let sprint = meta.kind == Kind::Sprint;
         ORDER.iter().position(|one| *one == meta.id).unwrap_or_else(|| {
-            if sprint { 4 } else if story_points(meta) { 5 } else { ORDER.len() }
+            if sprint {
+                4
+            } else if story_points(meta) {
+                5
+            } else {
+                ORDER.len()
+            }
         })
     };
     let mut all: Vec<(&Meta, String)> = opened
@@ -374,8 +382,7 @@ fn comment_card(request: &Request, said: &Said, me: Option<&Person>) -> Row {
     let mut row = card(request, said.author.clone(), said.at.clone(), &said.body);
     row.id.clone_from(&said.id);
     if me.is_some_and(|me| said.author_ids.contains(&me.id)) {
-        row.buttons =
-            vec![button(request, "edit-comment", "Edit"), button(request, "delete-comment", "Delete")];
+        row.buttons = vec![button(request, "edit-comment", "Edit"), button(request, "delete-comment", "Delete")];
     }
     row
 }
@@ -459,17 +466,14 @@ fn form(request: &Request, form: &Form, response: &mut Response) {
     };
     response.fields.push(label(title));
     if form.lossy {
-        response.fields.push(label(request.tr(
-            "This has formatting, mentions or images that plain text cannot keep; saving removes them",
-        )));
+        response.fields.push(label(
+            request.tr("This has formatting, mentions or images that plain text cannot keep; saving removes them"),
+        ));
     }
     for control in &form.controls {
         let meta = &control.meta;
         // 表單裡固定的那幾格名字是英文原文
-        let own = matches!(
-            form.kind,
-            FormKind::Worklog { .. } | FormKind::Link { .. } | FormKind::Comment { .. }
-        );
+        let own = matches!(form.kind, FormKind::Worklog { .. } | FormKind::Link { .. } | FormKind::Comment { .. });
         let mut name = if own { request.tr(&meta.name) } else { meta.name.clone() };
         if meta.required {
             name.push_str(" *");

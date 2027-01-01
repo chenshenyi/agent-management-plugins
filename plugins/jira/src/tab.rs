@@ -151,7 +151,11 @@ impl Tab {
                 }
                 if let (Some(Ok(detail)), Some(found)) = (&ran.detail, &mut state.list.found) {
                     let key = &detail.summary.key;
-                    found.as_mut().ok().into_iter().flat_map(|found| found.issues.iter_mut())
+                    found
+                        .as_mut()
+                        .ok()
+                        .into_iter()
+                        .flat_map(|found| found.issues.iter_mut())
                         .filter(|one| one.key == *key)
                         .for_each(|one| *one = detail.summary.clone());
                 }

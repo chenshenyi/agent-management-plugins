@@ -212,8 +212,13 @@ fn the_common_actions_are_on_top_of_an_issue() {
 fn a_status_changes_only_after_the_user_agrees() {
     for cloud in [false, true] {
         let (mut stage, _) = Stage::opened(cloud);
-        stage.answer("GET", "issue/ABC-1/transitions", 200, &json!({ "transitions": [
-            { "id": "11", "name": "Start", "to": { "name": "In Progress" } } ] }));
+        stage.answer(
+            "GET",
+            "issue/ABC-1/transitions",
+            200,
+            &json!({ "transitions": [
+            { "id": "11", "name": "Start", "to": { "name": "In Progress" } } ] }),
+        );
         let choose = stage.send(Some("status"), None, None);
         let asked = stage.pick(&choose, "In Progress");
         assert!(asked.confirm.as_ref().unwrap().text.contains("In Progress"));
@@ -234,10 +239,15 @@ fn a_status_changes_only_after_the_user_agrees() {
 #[test]
 fn a_status_that_needs_a_resolution_is_filled_in_here() {
     let (mut stage, _) = Stage::opened(true);
-    stage.answer("GET", "issue/ABC-1/transitions", 200, &json!({ "transitions": [
+    stage.answer(
+        "GET",
+        "issue/ABC-1/transitions",
+        200,
+        &json!({ "transitions": [
         { "id": "31", "name": "Close", "to": { "name": "Done" }, "fields": { "resolution": {
             "required": true, "name": "Resolution", "schema": { "type": "resolution" },
-            "allowedValues": [{ "id": "10", "name": "Fixed" }] } } } ] }));
+            "allowedValues": [{ "id": "10", "name": "Fixed" }] } } } ] }),
+    );
     let choose = stage.send(Some("status"), None, None);
     let form = stage.pick(&choose, "Done");
     assert!(form.confirm.is_none());
@@ -271,7 +281,12 @@ fn assigns_to_me_or_to_someone_found_by_name() {
         let body = if cloud { r#"{"accountId":"a1"}"# } else { r#"{"name":"mei"}"# };
         assert_eq!(stage.wrote(), [format!("PUT {}/issue/ABC-1/assignee {body}", stage.api())]);
 
-        stage.answer("GET", "user/assignable/search", 200, &json!([{ "accountId": "b2", "name": "lin", "displayName": "Lin" }]));
+        stage.answer(
+            "GET",
+            "user/assignable/search",
+            200,
+            &json!([{ "accountId": "b2", "name": "lin", "displayName": "Lin" }]),
+        );
         let people = stage.send(Some("assign"), None, None);
         let search = stage.pick(&people, "Search for someone else…");
         let item = search.prompt.unwrap().item;
@@ -299,11 +314,19 @@ fn comments_are_written_edited_and_deleted() {
         assert!(done.lines.iter().any(|line| line.contains("updated")), "{done:?}");
         assert!(done.fields[0].id != box_id && done.fields[0].value.is_empty(), "the box is emptied");
         let sent = stage.wrote();
-        assert_eq!(sent, [format!("POST {}/issue/ABC-1/comment {}", stage.api(), json!({ "body": body("one\n\ntwo") }))]);
+        assert_eq!(
+            sent,
+            [format!("POST {}/issue/ABC-1/comment {}", stage.api(), json!({ "body": body("one\n\ntwo") }))]
+        );
 
         // 改自己的：只給某些人看的設定原樣送回去
         let seen = json!({ "type": "role", "value": "Developers" });
-        stage.answer("GET", "issue/ABC-1/comment/100", 200, &json!({ "id": "100", "body": body("mine"), "visibility": seen }));
+        stage.answer(
+            "GET",
+            "issue/ABC-1/comment/100",
+            200,
+            &json!({ "id": "100", "body": body("mine"), "visibility": seen }),
+        );
         let form = stage.send(Some("edit-comment"), Some("100"), None);
         stage.type_into(&form, "comment", "better");
         let asked = stage.send(Some("save"), None, None);
@@ -353,7 +376,10 @@ fn a_cloud_description_with_formatting_warns_before_it_is_flattened() {
     stage.answer("GET", "issue/ABC-1", 200, &json!({ "fields": { "description": crate::adf::from_text("new") } }));
     let done = stage.agree(&asked);
     assert!(done.lines.iter().any(|line| line.contains("updated")), "{done:?}");
-    assert!(stage.wrote()[0].contains(r#""description":{"content":[{"content":[{"text":"new""#));
+    // 比值不比字串：整個 workspace 一起編時 JSON 的欄位順序不同
+    let sent = stage.wrote();
+    let body: Value = serde_json::from_str(&sent[0][sent[0].find('{').unwrap()..]).unwrap();
+    assert_eq!(body["fields"]["description"], crate::adf::from_text("new"));
 }
 
 #[test]
@@ -420,7 +446,12 @@ fn a_new_issue_is_filled_in_from_createmeta_and_then_opened() {
         }
         let types = if cloud { "issueTypes" } else { "values" };
         let fields = if cloud { "fields" } else { "values" };
-        stage.answer("GET", "issue/createmeta/ABC/issuetypes", 200, &json!({ "total": 1, types: [{ "id": "1", "name": "Bug" }] }));
+        stage.answer(
+            "GET",
+            "issue/createmeta/ABC/issuetypes",
+            200,
+            &json!({ "total": 1, types: [{ "id": "1", "name": "Bug" }] }),
+        );
         stage.answer("GET", "issue/createmeta/ABC/issuetypes/1", 200, &json!({ "total": 5, fields: [
             { "fieldId": "issuetype", "required": true, "name": "Issue Type", "schema": { "type": "issuetype" } },
             { "fieldId": "summary", "required": true, "name": "Summary", "schema": { "type": "string", "system": "summary" } },
@@ -446,7 +477,10 @@ fn a_new_issue_is_filled_in_from_createmeta_and_then_opened() {
         assert!(made.rows[0].text.starts_with("ABC-9"), "{made:?}");
         assert!(made.lines.iter().any(|line| line.contains("created")), "{made:?}");
         let sent = stage.wrote();
-        assert!(sent[0].contains(r#""project":{"key":"ABC"}"#) && sent[0].contains(r#""customfield_9":{"id":"5"}"#), "{sent:?}");
+        assert!(
+            sent[0].contains(r#""project":{"key":"ABC"}"#) && sent[0].contains(r#""customfield_9":{"id":"5"}"#),
+            "{sent:?}"
+        );
         assert_eq!(sent[0].contains(r#""type":"doc""#), cloud);
     }
 }
@@ -456,11 +490,19 @@ fn the_current_sprint_and_saved_searches_are_in_the_list() {
     let mut stage = Stage::new(false);
     let shown = stage.connect();
     assert!(shown.filters.iter().all(|one| one.id != "sprint"), "no boards, no sprint");
-    stage.jira.answer("GET /rest/agile/1.0/board", 200, &json!({ "isLast": true, "values": [{ "id": 7, "name": "Web", "type": "simple" }] }));
+    stage.jira.answer(
+        "GET /rest/agile/1.0/board",
+        200,
+        &json!({ "isLast": true, "values": [{ "id": 7, "name": "Web", "type": "simple" }] }),
+    );
     stage.tab = Tab::default();
     let shown = stage.send(None, None, None);
     assert!(shown.filters.iter().any(|one| one.id == "sprint"), "{:?}", shown.filters);
-    stage.jira.answer("GET /rest/agile/1.0/board/7/sprint", 200, &json!({ "values": [{ "id": 42, "name": "S1", "state": "active" }] }));
+    stage.jira.answer(
+        "GET /rest/agile/1.0/board/7/sprint",
+        200,
+        &json!({ "values": [{ "id": 42, "name": "S1", "state": "active" }] }),
+    );
     stage.jira.seen();
     let sprint = stage.send(Some("sprint"), None, None);
     assert!(sprint.filters.iter().any(|one| one.id == "sprint" && one.checked));
@@ -491,8 +533,13 @@ fn work_is_logged_issues_are_linked_and_watched() {
         assert!(done.lines.iter().any(|line| line.contains("updated")), "{done:?}");
         assert!(stage.wrote()[0].ends_with(r#"{"timeSpent":"1h"}"#));
 
-        stage.answer("GET", "issueLinkType", 200, &json!({ "issueLinkTypes": [
-            { "name": "Blocks", "inward": "is blocked by", "outward": "blocks" } ] }));
+        stage.answer(
+            "GET",
+            "issueLinkType",
+            200,
+            &json!({ "issueLinkTypes": [
+            { "name": "Blocks", "inward": "is blocked by", "outward": "blocks" } ] }),
+        );
         let kinds = stage.send(Some("link"), None, None);
         let form = stage.pick(&kinds, "blocks");
         stage.type_into(&form, "other", "abc-2");
@@ -523,7 +570,11 @@ fn work_is_logged_issues_are_linked_and_watched() {
 fn a_sprint_is_set_through_the_agile_api() {
     let (mut stage, _) = Stage::opened(true);
     stage.jira.answer("GET /rest/agile/1.0/board", 200, &json!({ "values": [{ "id": 7, "name": "Web" }] }));
-    stage.jira.answer("GET /rest/agile/1.0/board/7/sprint", 200, &json!({ "values": [{ "id": 42, "name": "S1", "state": "active" }] }));
+    stage.jira.answer(
+        "GET /rest/agile/1.0/board/7/sprint",
+        200,
+        &json!({ "values": [{ "id": 42, "name": "S1", "state": "active" }] }),
+    );
     let choose = stage.send(None, Some("edit:customfield_2"), None);
     let asked = stage.pick(&choose, "S1");
     stage.jira.answer("POST /rest/agile/1.0/sprint/42/issue", 204, &Value::Null);

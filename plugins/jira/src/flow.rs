@@ -208,10 +208,8 @@ impl Tab {
         let purpose = Purpose::Field { key: key.clone(), id: id.to_owned() };
         match &found.kind {
             Kind::One(choices) => {
-                let mut options: Vec<Opt> = choices
-                    .iter()
-                    .map(|one| Opt::new(one.label.clone(), "", Pick::Value(Some(one.clone()))))
-                    .collect();
+                let mut options: Vec<Opt> =
+                    choices.iter().map(|one| Opt::new(one.label.clone(), "", Pick::Value(Some(one.clone())))).collect();
                 if !found.required {
                     options.push(Opt::new("Clear", "", Pick::Value(None)));
                 }
@@ -604,8 +602,8 @@ impl Tab {
                 let mut controls: Vec<Control> = Vec::new();
                 for (id, one) in &all {
                     let found = meta(id, one);
-                    let wanted = matches!(id.as_str(), "summary" | "description")
-                        || (found.required && !found.has_default);
+                    let wanted =
+                        matches!(id.as_str(), "summary" | "description") || (found.required && !found.has_default);
                     if !wanted || matches!(id.as_str(), "project" | "issuetype") {
                         continue;
                     }
@@ -615,8 +613,7 @@ impl Tab {
                     {
                         let by = if cloud { "accountId" } else { "name" };
                         let value = json!({ by: me.id });
-                        control.input =
-                            Input::Picked(vec![crate::meta::Choice { label: me.name.clone(), value }]);
+                        control.input = Input::Picked(vec![crate::meta::Choice { label: me.name.clone(), value }]);
                     }
                     controls.push(control);
                 }
@@ -722,11 +719,8 @@ impl Tab {
 
     pub fn forget_search(&self, data: &Path) {
         let all: Vec<Saved> = store::load(data, SAVED);
-        let options = all
-            .into_iter()
-            .enumerate()
-            .map(|(at, one)| Opt::new(one.name, one.jql, Pick::Saved(at)))
-            .collect();
+        let options =
+            all.into_iter().enumerate().map(|(at, one)| Opt::new(one.name, one.jql, Pick::Saved(at))).collect();
         self.state().pick(Purpose::Forget, options);
     }
 }

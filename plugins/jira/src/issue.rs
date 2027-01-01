@@ -155,10 +155,10 @@ pub fn sprint_ids(fields: &Value) -> Sprints {
             {
                 open.push(rest.split([',', ']']).next().unwrap_or_default().to_owned());
             }
-        } else if one.get("boardId").or_else(|| one.get("originBoardId")).is_some()
-            || one.get("state").and_then(Value::as_str).is_some_and(|state| matches!(state, "active" | "future"))
-        {
-            if one.get("state").and_then(Value::as_str) != Some("closed") {
+        } else {
+            let state = one.get("state").and_then(Value::as_str);
+            let board = one.get("boardId").or_else(|| one.get("originBoardId")).is_some();
+            if state != Some("closed") && (board || matches!(state, Some("active" | "future"))) {
                 open.push(id_of(one));
             }
         }
@@ -230,7 +230,11 @@ pub fn detail(value: &Value) -> Option<Detail> {
         raw: fields.clone(),
         names: value.get("names").cloned().unwrap_or_default(),
         project: fields.pointer("/project/key").and_then(Value::as_str).map(str::to_owned).unwrap_or_else(|| {
-            value.get("key").and_then(Value::as_str).and_then(|key| key.split_once('-')).map(|(one, _)| one.to_owned())
+            value
+                .get("key")
+                .and_then(Value::as_str)
+                .and_then(|key| key.split_once('-'))
+                .map(|(one, _)| one.to_owned())
                 .unwrap_or_default()
         }),
         watching: fields.pointer("/watches/isWatching").and_then(Value::as_bool) == Some(true),

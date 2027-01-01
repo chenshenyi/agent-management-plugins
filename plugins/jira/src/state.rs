@@ -92,7 +92,10 @@ pub enum Purpose {
     Move(String),
     Assign(String),
     /// 直接改一個欄位
-    Field { key: String, id: String },
+    Field {
+        key: String,
+        id: String,
+    },
     /// 表單裡的一個欄位
     Control(String),
     Project,

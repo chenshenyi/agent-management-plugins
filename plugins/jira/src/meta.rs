@@ -110,8 +110,10 @@ pub fn meta(id: &str, value: &Value) -> Meta {
         Kind::Parent
     } else if matches!(system, "description" | "environment") || custom.ends_with(":textarea") {
         Kind::Long
-    } else if matches!(id, "project" | "issuetype" | "attachment" | "issuelinks" | "comment" | "worklog" | "timetracking")
-    {
+    } else if matches!(
+        id,
+        "project" | "issuetype" | "attachment" | "issuelinks" | "comment" | "worklog" | "timetracking"
+    ) {
         Kind::Unsupported(id.to_owned())
     } else if let Some(allowed) = allowed {
         let choices = options(allowed);
@@ -294,7 +296,10 @@ mod tests {
                 "allowedValues": [{ "id": "1", "value": "Asia", "children": [{ "id": "2", "value": "Taipei" }] }] }),
         );
         let Kind::One(all) = &cascading.kind else { panic!("{cascading:?}") };
-        assert_eq!((all[0].label.as_str(), &all[0].value), ("Asia / Taipei", &json!({ "id": "1", "child": { "id": "2" } })));
+        assert_eq!(
+            (all[0].label.as_str(), &all[0].value),
+            ("Asia / Taipei", &json!({ "id": "1", "child": { "id": "2" } }))
+        );
         let raw = json!({ "id": "1", "value": "Asia", "child": { "id": "2", "value": "Taipei" } });
         assert_eq!(current(&cascading, &raw), Input::Picked(vec![all[0].clone()]));
         let sprint = meta("customfield_2", &json!({ "schema": { "type": "array", "custom": "x:gh-sprint" } }));

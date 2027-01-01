@@ -131,6 +131,7 @@ impl Tab<'_> {
                     label: self.say.tr("Remove"),
                     action: "confirm-remove".to_owned(),
                     item: one.id,
+                    ..Confirm::default()
                 });
             }
             Some("confirm-remove") => self.store.remove(item)?,
@@ -173,7 +174,7 @@ impl Tab<'_> {
                 id: id.to_owned(),
                 placeholder: self.say.tr(placeholder),
                 value,
-                note: false,
+                ..Field::default()
             };
             out.fields = vec![
                 field("address", "Address, such as localhost:5173", form.address),
