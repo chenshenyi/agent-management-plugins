@@ -361,6 +361,46 @@ fn a_lost_comment_is_not_sent_again() {
 }
 
 #[test]
+fn a_comment_the_site_took_is_not_offered_again_when_it_reads_differently() {
+    let (mut stage, shown) = Stage::opened(false);
+    let box_id = shown.fields[0].id.clone();
+    stage.send(Some(&format!("set:{box_id}")), None, Some("hello"));
+    let asked = stage.send(Some("comment"), None, None);
+    stage.answer("POST", "issue/ABC-1/comment", 201, &json!({ "id": "102" }));
+    stage.answer("GET", "issue/ABC-1/comment/102", 200, &json!({ "id": "102", "body": "hello (edited)" }));
+    let done = stage.agree(&asked);
+    assert!(done.message.contains("does not show"), "{done:?}");
+    assert!(done.fields[0].id != box_id && done.fields[0].value.is_empty());
+    assert!(stage.send(Some("comment"), None, None).confirm.is_none());
+    assert_eq!(stage.wrote().len(), 1);
+}
+
+#[test]
+fn a_refused_reread_does_not_count_as_deleted() {
+    let (mut stage, _) = Stage::opened(false);
+    let asked = stage.send(Some("delete-comment"), Some("100"), None);
+    stage.answer("DELETE", "issue/ABC-1/comment/100", 0, &Value::Null);
+    stage.answer("GET", "issue/ABC-1/comment/100", 500, &json!({ "errorMessages": ["broken"] }));
+    let lost = stage.agree(&asked);
+    assert!(lost.message.contains("connection broke"), "{lost:?}");
+}
+
+#[test]
+fn a_board_without_sprints_is_not_remembered_and_saved_searches_outlive_the_token() {
+    let mut stage = Stage::new(false);
+    stage.jira.answer("GET /rest/agile/1.0/board", 200, &json!({ "values": [{ "id": 7, "name": "Flow" }] }));
+    stage.connect();
+    stage.jira.answer("GET /rest/agile/1.0/board/7/sprint", 400, &json!({ "errorMessages": ["no sprints"] }));
+    assert!(stage.send(Some("sprint"), None, None).message.contains("no sprints"));
+    assert!(!stage.data.path().join("board.json").exists());
+    stage.send(Some("submit"), None, Some("project = ABC"));
+    let item = stage.send(Some("save-search"), None, None).prompt.unwrap().item;
+    stage.send(Some("typed"), Some(&item), Some("All"));
+    stage.send(Some("disconnect"), None, None);
+    assert!(stage.data.path().join("searches.json").exists());
+}
+
+#[test]
 fn a_cloud_description_with_formatting_warns_before_it_is_flattened() {
     let (mut stage, _) = Stage::opened(true);
     let rich = json!({ "fields": { "description": { "type": "doc", "version": 1, "content": [

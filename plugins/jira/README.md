@@ -10,7 +10,7 @@
 | 自架 | `jira.example.com`（可以有路徑） | 留空 | 個人資料 → 個人存取權杖（Personal Access Tokens） |
 
 - 先確認登得進去才會存。token 存在這個 extension 自己的資料夾（`account.json`，只有你的帳號讀得到），**沒有加密**：沙箱用不了鑰匙圈。
-  「⋯ → 中斷連線並刪掉 token」會刪掉它（存起的搜尋與選的看板也一起刪）。token 與信箱不會出現在畫面的任何訊息裡。
+  「⋯ → 中斷連線並刪掉 token」會刪掉它與選的看板；存起的搜尋留著。token 與信箱不會出現在畫面的任何訊息裡。
 - 有限定範圍（scoped）的 Cloud token，位址要填 `https://api.atlassian.com/ex/jira/<cloudId>`。
 - 不跟轉址，不用系統的代理伺服器。自架網站的憑證要由公開的機構簽發；公司自己簽的、只裝在鑰匙圈裡的連不上。
 - `http://` 開頭的也能用，但 token 在網路上沒有加密，分頁會一直提醒。

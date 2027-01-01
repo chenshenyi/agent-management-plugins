@@ -38,7 +38,7 @@ pub fn wrote(form: &FormKind, write: &Write) -> bool {
 }
 
 fn simple(id: &str, name: &str, kind: Kind, required: bool) -> Control {
-    let meta = Meta { id: id.to_owned(), name: name.to_owned(), kind, required, has_default: false };
+    let meta = Meta { id: id.to_owned(), name: name.to_owned(), kind, required, has_default: false, points: false };
     Control::new(meta, Input::Text(String::new()))
 }
 
@@ -373,11 +373,8 @@ impl Tab {
             }
             (Purpose::Board, Pick::SearchBoards) => state.prompt(Asking::Boards),
             (Purpose::Board, Pick::Board(board)) => {
-                if let Err(error) = store::save(data, BOARD, &board) {
-                    state.told.push(Note::Unwritten(error.to_string()));
-                }
                 drop(state);
-                self.sprint_of(board);
+                self.sprint_of(board, data);
             }
             (Purpose::Relation(key), Pick::Relation(kind, phrase, outward)) => {
                 let control = simple("other", "Issue key", Kind::Text, true);
@@ -662,7 +659,7 @@ impl Tab {
     pub fn current_sprint(&self, data: &Path) {
         let board: Board = store::load(data, BOARD);
         if !board.id.is_empty() {
-            self.sprint_of(board);
+            self.sprint_of(board, data);
             return;
         }
         let only = match &self.state().boards.found {
@@ -670,7 +667,7 @@ impl Tab {
             _ => None,
         };
         match only {
-            Some(board) => self.sprint_of(board),
+            Some(board) => self.sprint_of(board, data),
             None => self.choose_board(""),
         }
     }
@@ -695,16 +692,22 @@ impl Tab {
         );
     }
 
-    fn sprint_of(&self, board: Board) {
+    /// 列出看板進行中的 sprint；問得到才記住這個看板（看板式的會被拒絕）
+    fn sprint_of(&self, board: Board, data: &Path) {
+        let data = data.to_path_buf();
         self.act_once(
             move |client| {
                 let found = client.sprints(&board.id, "active")?;
+                let unsaved = store::save(&data, BOARD, &board).err().map(|error| error.to_string());
                 let ids: Vec<String> = found.into_iter().map(|one| one.0).collect();
                 let jql = (!ids.is_empty())
                     .then(|| format!("sprint in ({}) ORDER BY priority DESC, updated DESC", ids.join(", ")));
-                Ok::<_, Problem>(jql)
+                Ok::<_, Problem>((jql, unsaved))
             },
-            |state, found| match found {
+            |state, found| match found.map(|(jql, unsaved)| {
+                state.told.extend(unsaved.map(Note::Unwritten));
+                jql
+            }) {
                 Ok(Some(jql)) => {
                     (state.preset, state.jql, state.key) = ("sprint".to_owned(), jql, None);
                     state.leave();

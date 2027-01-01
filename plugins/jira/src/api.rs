@@ -187,6 +187,15 @@ impl Client {
         format!("{}/{prefix}/{path}", self.account.site)
     }
 
+    /// 這個東西是不是已經不在了（404）。其他的拒絕照樣是錯誤
+    pub fn gone(&self, base: Base, path: &str) -> Outcome<bool> {
+        let answer = self.call(Method::Get, base, path, &[], None);
+        match answer {
+            Ok(answer) if answer.status().as_u16() == 404 => Ok(true),
+            answer => answer.and_then(read).map(|_| false).map_err(|problem| self.clean(problem)),
+        }
+    }
+
     pub fn send(
         &self,
         method: Method,
@@ -195,6 +204,18 @@ impl Client {
         query: &[(&str, &str)],
         body: Option<&Value>,
     ) -> Outcome<Value> {
+        let answer = self.call(method, base, path, query, body);
+        answer.and_then(read).map_err(|problem| self.clean(problem))
+    }
+
+    fn call(
+        &self,
+        method: Method,
+        base: Base,
+        path: &str,
+        query: &[(&str, &str)],
+        body: Option<&Value>,
+    ) -> Outcome<http::Response<Body>> {
         let url = self.url(base, path);
         let verb = match method {
             Method::Get => http::Method::GET,
@@ -228,7 +249,7 @@ impl Client {
                 asked.map_err(|_| Problem::Unclear).and_then(|one| self.agent.run(one).map_err(lost))
             }
         };
-        answer.and_then(read).map_err(|problem| self.clean(problem))
+        answer.map_err(|problem| self.clean(problem))
     }
 
     pub fn get(&self, base: Base, path: &str, query: &[(&str, &str)]) -> Outcome<Value> {

@@ -20,9 +20,7 @@ pub fn save<T: Serialize>(data: &Path, file: &str, value: &T) -> io::Result<()> 
     fs::rename(draft, data.join(file))
 }
 
-/// 換帳號或中斷連線時看板不能留著
+/// 換帳號或中斷連線時看板不能留著；存起的搜尋是使用者寫的，留著
 pub fn forget(data: &Path) {
-    for file in [SAVED, BOARD] {
-        drop(fs::remove_file(data.join(file)));
-    }
+    drop(fs::remove_file(data.join(BOARD)));
 }

@@ -39,6 +39,8 @@ pub struct Meta {
     pub kind: Kind,
     pub required: bool,
     pub has_default: bool,
+    /// story points：名字會翻譯，看型別
+    pub points: bool,
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -140,6 +142,7 @@ pub fn meta(id: &str, value: &Value) -> Meta {
         kind: found,
         required: yes("required"),
         has_default: yes("hasDefaultValue"),
+        points: custom.ends_with(":jsw-story-points"),
     }
 }
 

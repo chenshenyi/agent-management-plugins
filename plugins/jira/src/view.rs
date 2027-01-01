@@ -338,7 +338,7 @@ fn long(value: &str) -> bool {
 }
 
 fn story_points(meta: &Meta) -> bool {
-    meta.name.to_lowercase().contains("story point")
+    meta.points || meta.name.to_lowercase().contains("story point")
 }
 
 /// 點了就能改的欄位：順序與現在的值。沒有值的只列常用的

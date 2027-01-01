@@ -215,10 +215,8 @@ impl Write {
             }
             Self::Delete { id, .. } => {
                 let path = format!("issue/{}/comment/{}", plain(key)?, plain(id)?);
-                match client.get(Base::Write, &path, &[]) {
-                    Err(Problem::Missing | Problem::Said(_)) => Ok(true),
-                    other => other.map(|_| false),
-                }
+                // 只有「沒有這一則」算刪掉了；其他的拒絕不代表它不在
+                client.gone(Base::Write, &path)
             }
             Self::Set { changed, .. } => {
                 let got = client.field(key, &changed.id)?;
@@ -297,7 +295,8 @@ impl Write {
             Ok(true) if matches!(self, Self::Move { .. }) => good(Told::Moved(key.clone(), status)),
             Ok(true) => good(Told::Done(key.clone())),
             Ok(false) if lost => (Told::Unsure(key.clone()), false),
-            Ok(false) => (Told::Differs(key.clone()), false),
+            // 不能重送的那幾種網站已經收了：草稿與表單不留著，免得再按一次變兩份
+            Ok(false) => (Told::Differs(key.clone()), !self.repeatable()),
             Err(_) if lost => (Told::Unsure(key.clone()), false),
             // 網站收了：不能讓使用者以為要再送一次
             Err(_) => good(Told::Unread(key.clone())),
