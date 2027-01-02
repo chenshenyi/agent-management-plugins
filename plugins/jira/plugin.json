@@ -21,17 +21,17 @@
     "tab"
   ],
   "artifacts": {
-    "version": "0.3.0",
+    "version": "0.4.0",
     "targets": {
       "aarch64-apple-darwin": {
-        "url": "https://github.com/chenshenyi/agent-management-plugins/releases/download/jira-v0.3.0/jira-0.3.0-aarch64-apple-darwin",
-        "sha256": "6c4828816cb4a6f606afe688333b6f638c475c1c7e8edb0c8749acae52ec1876",
-        "size": 3796784
+        "url": "https://github.com/chenshenyi/agent-management-plugins/releases/download/jira-v0.4.0/jira-0.4.0-aarch64-apple-darwin",
+        "sha256": "f3fc2c9fc5be58e079e4763df396748659bfa2671471b00f09923099bdb8cc0a",
+        "size": 3818048
       },
       "x86_64-apple-darwin": {
-        "url": "https://github.com/chenshenyi/agent-management-plugins/releases/download/jira-v0.3.0/jira-0.3.0-x86_64-apple-darwin",
-        "sha256": "d9fb9c971f624102e5321cfe6a3a3775aa1fc8ed2c4d0dcf11794b43bcc1cc76",
-        "size": 4049504
+        "url": "https://github.com/chenshenyi/agent-management-plugins/releases/download/jira-v0.4.0/jira-0.4.0-x86_64-apple-darwin",
+        "sha256": "c9411b36ca7cc0c1beb57fe2ec1a371a6a579d53a0887631759f820ec2567013",
+        "size": 4079120
       }
     }
   }
