@@ -4,7 +4,7 @@
   "bin": "bookmarks",
   "title": "Bookmarks",
   "description": "Web pages saved for each folder; folders inside it see them too. Opens them in the built-in web page, or in your browser when that extension is removed",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "tags": [
     "Right sidebar",
     "Web"

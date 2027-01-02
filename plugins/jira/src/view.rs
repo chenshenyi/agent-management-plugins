@@ -1,12 +1,12 @@
 //! 把狀態畫成分頁：連線表單、清單、一張單，或填到一半的表單。常用的動作直接露出，少用的收進「⋯」。
 
-use am_plugin_sdk::{Action, Choice, Choose, Confirm, Field, Prompt, Request, Response, Row};
+use am_plugin_sdk::{Action, Choice, Choose, Confirm, Field, FieldKind, Prompt, Request, Response, Row};
 
 use crate::account::{Account, clean};
 use crate::api::{Found, Person, Problem};
 use crate::issue::{Related, Said, Stage, Summary, identities};
 use crate::listing::now;
-use crate::meta::{Input, Kind, Meta};
+use crate::meta::{self, Control, Input, Kind, Meta, ids};
 use crate::state::{Asking, Form, FormKind, Note, Opened, Opt, PRESETS, Pick, Purpose, Saved, State};
 use crate::write::{Told, Write};
 
@@ -202,16 +202,19 @@ fn label(text: String) -> Field {
 }
 
 fn connect(request: &Request, state: &State, response: &mut Response) {
-    let field = |id: &str, title: &str, value: &str| Field {
+    let field = |id: &str, title: &str, example: &str| Field {
         id: id.to_owned(),
-        placeholder: request.tr(title),
-        value: value.to_owned(),
+        label: request.tr(title),
+        placeholder: example.to_owned(),
         ..Field::default()
     };
     response.fields = vec![
-        field("site", "Address, for example example.atlassian.net", &state.draft.site),
+        Field { value: state.draft.site.clone(), ..field("site", "Address", "example.atlassian.net") },
         // 信箱與 token 不放回回答裡
-        field("email", "Email (Jira Cloud); leave empty for a personal access token of your own server", ""),
+        Field {
+            optional: true,
+            ..field("email", "Email", &request.tr("Only for Jira Cloud; leave it empty for your own server"))
+        },
         field("token", "API token or personal access token", ""),
         label(request.tr(
             "The token is saved unencrypted in this extension's own folder; only your account on this Mac can read it.",
@@ -465,6 +468,27 @@ fn detail(request: &Request, opened: &Opened, me: Option<&Person>) -> Vec<Row> {
     rows
 }
 
+/// 從選項裡挑的欄位；只能選一個又可以不填的，最前面多一個「沒有設」
+fn pick(request: &Request, field: Field, all: &[meta::Choice], control: &Control) -> Field {
+    let names = ids(all);
+    let chosen = match &control.input {
+        Input::Picked(chosen) => chosen.as_slice(),
+        Input::Text(_) => &[],
+    };
+    let value: Vec<&str> =
+        all.iter().zip(&names).filter(|(one, _)| chosen.contains(one)).map(|(_, id)| id.as_str()).collect();
+    let none = (field.kind == FieldKind::Choice && field.optional)
+        .then(|| Choice { text: request.tr("Not set"), ..Choice::default() });
+    let named =
+        all.iter().zip(&names).map(|(one, id)| Choice { id: id.clone(), text: one.label.clone(), ..Choice::default() });
+    Field {
+        // 認不得的字（舊版的 App 打的）留著給人改
+        value: if value.is_empty() { field.value } else { value.join(",") },
+        options: none.into_iter().chain(named).collect(),
+        ..field
+    }
+}
+
 /// 填到一半的表單畫在最上面
 fn form(request: &Request, form: &Form, response: &mut Response) {
     let number = form.number;
@@ -490,48 +514,44 @@ fn form(request: &Request, form: &Form, response: &mut Response) {
         let meta = &control.meta;
         // 表單裡固定的那幾格名字是英文原文
         let own = matches!(form.kind, FormKind::Worklog { .. } | FormKind::Link { .. } | FormKind::Comment { .. });
-        let mut name = if own { request.tr(&meta.name) } else { meta.name.clone() };
-        if meta.required {
-            name.push_str(" *");
-        }
+        let name = if own { request.tr(&meta.name) } else { meta.name.clone() };
         let id = format!("f{number}:{}", meta.id);
-        let input = |multiline: bool| Field {
+        let field = |kind: FieldKind, example: &str| Field {
             id: id.clone(),
+            kind,
+            label: name.clone(),
+            optional: !meta.required && meta.id != "summary",
+            placeholder: example.to_owned(),
             value: match &control.input {
                 Input::Text(one) => one.clone(),
                 Input::Picked(_) => String::new(),
             },
-            multiline,
-            tall: multiline,
             ..Field::default()
         };
-        match &meta.kind {
-            Kind::One(_) | Kind::Many(_) | Kind::User | Kind::Users => {
+        response.fields.push(match &meta.kind {
+            Kind::One(all) => pick(request, field(FieldKind::Choice, ""), all, control),
+            Kind::Many(all) => pick(request, field(FieldKind::Choices, ""), all, control),
+            Kind::User | Kind::Users => {
                 let shown = control.shown();
                 let shown = if shown.is_empty() { request.tr("Not set") } else { shown };
-                let mut field = label(format!("{name}: {shown}"));
-                field.id = id.clone();
-                field.buttons = vec![button(request, &format!("pick:{}", meta.id), "Choose…")];
-                response.fields.push(field);
+                Field {
+                    id: id.clone(),
+                    buttons: vec![button(request, &format!("pick:{}", meta.id), "Choose…")],
+                    ..label(format!("{name}: {shown}"))
+                }
             }
             Kind::Sprint | Kind::Unsupported(_) => {
                 let text = request.tr("{fields} cannot be filled in here; use the website");
-                response.fields.push(label(fill(&text, &[("fields", &name)])));
+                label(fill(&text, &[("fields", &name)]))
             }
-            kind => {
-                let format = match kind {
-                    Kind::Labels => request.tr("separated by spaces"),
-                    Kind::Date => "2027-01-31".to_owned(),
-                    Kind::DateTime => "2027-01-31T13:00:00.000+0800".to_owned(),
-                    Kind::Parent => request.tr("Issue key; empty removes it"),
-                    _ => String::new(),
-                };
-                response.fields.push(label(name.clone()));
-                let mut field = input(*kind == Kind::Long);
-                field.placeholder = if format.is_empty() { name } else { format };
-                response.fields.push(field);
-            }
-        }
+            Kind::Long => Field { multiline: true, tall: true, ..field(FieldKind::Text, "") },
+            Kind::Date => field(FieldKind::Date, "YYYY-MM-DD"),
+            Kind::DateTime => field(FieldKind::Text, "2027-01-31T13:00:00.000+0800"),
+            Kind::Labels => field(FieldKind::Text, &request.tr("separated by spaces")),
+            Kind::Parent => field(FieldKind::Text, &request.tr("Issue key; empty removes it")),
+            Kind::Text if meta.id == "timeSpent" => field(FieldKind::Text, "1h 30m"),
+            Kind::Text | Kind::Number => field(FieldKind::Text, ""),
+        });
     }
     let send = match form.kind {
         FormKind::Create { .. } => "Create",

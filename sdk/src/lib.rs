@@ -145,9 +145,35 @@ pub struct Referenced {
     pub commands: Vec<Vec<String>>,
 }
 
+/// 欄位要填哪一種內容，畫法由主程式決定。值一律是字串；舊版的 App 不認得，一律畫成文字框
+#[derive(Debug, Default, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "lowercase")]
+pub enum FieldKind {
+    #[default]
+    Text,
+    /// 有字時多一顆清除
+    Search,
+    /// 整數，範圍是 `min`、`max`
+    Number,
+    /// `YYYY-MM-DD`，可以從月曆挑；空的是沒有
+    Date,
+    /// `options` 裡的一個，值是它的 `id`；沒有選項時是文字框
+    Choice,
+    /// `options` 裡的好幾個，值是用逗號隔開的 `id`；沒有選項時是文字框
+    Choices,
+}
+
 #[derive(Debug, Default, Serialize)]
 pub struct Field {
     pub id: String,
+    pub kind: FieldKind,
+    /// 欄位上面的標題；`optional` 在旁邊寫「選填」
+    pub label: String,
+    pub optional: bool,
+    pub options: Vec<Choice>,
+    pub min: Option<i32>,
+    pub max: Option<i32>,
+    /// 框裡的淡色字：有標題時拿來舉例
     pub placeholder: String,
     /// 第一次打開分頁時放進輸入框的字
     pub value: String,

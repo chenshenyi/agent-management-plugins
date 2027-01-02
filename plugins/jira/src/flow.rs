@@ -288,41 +288,21 @@ impl Tab {
         let Some(control) = form.controls.iter_mut().find(|one| one.meta.id == id) else {
             return false;
         };
-        control.input = Input::Text(text.to_owned());
+        control.choose(text);
         true
     }
 
     /// 表單裡要挑的欄位按了「選…」
     pub fn pick_for(&self, id: &str) {
-        let mut state = self.state();
+        let state = self.state();
         let Some(control) = state.form.as_ref().and_then(|form| form.controls.iter().find(|one| one.meta.id == id))
         else {
             return;
         };
-        let chosen = match &control.input {
-            Input::Picked(all) => all.clone(),
-            Input::Text(_) => Vec::new(),
-        };
-        let purpose = Purpose::Control(id.to_owned());
-        match &control.meta.kind {
-            Kind::One(choices) | Kind::Many(choices) => {
-                let mut options: Vec<Opt> = choices
-                    .iter()
-                    .map(|one| {
-                        let mark = if chosen.contains(one) { "✓" } else { "" };
-                        Opt::new(one.label.clone(), mark, Pick::Value(Some(one.clone())))
-                    })
-                    .collect();
-                if !control.meta.required {
-                    options.push(Opt::new("Clear", "", Pick::Value(None)));
-                }
-                state.pick(purpose, options);
-            }
-            Kind::User | Kind::Users => {
-                drop(state);
-                self.choose_person(purpose, "");
-            }
-            _ => {}
+        // 其他的用欄位自己的下拉選單；人要打字找
+        if matches!(control.meta.kind, Kind::User | Kind::Users) {
+            drop(state);
+            self.choose_person(Purpose::Control(id.to_owned()), "");
         }
     }
 
@@ -460,6 +440,7 @@ impl Tab {
                         crate::meta::Bad::Number => "must be a number",
                         crate::meta::Bad::Date => "must be a date like 2027-01-31",
                         crate::meta::Bad::Required => "cannot be empty",
+                        crate::meta::Bad::Choice => "is not one of the choices",
                         crate::meta::Bad::Unsupported => "cannot be filled in here",
                     };
                     let name = control.meta.name.clone();
@@ -629,8 +610,8 @@ impl Tab {
 
     pub fn worklog(&self, key: &str) {
         let controls = vec![
-            simple("timeSpent", "Time spent, for example 1h 30m", Kind::Text, true),
-            simple("comment", "What was done (optional)", Kind::Long, false),
+            simple("timeSpent", "Time spent", Kind::Text, true),
+            simple("comment", "What was done", Kind::Long, false),
         ];
         self.state().open_form(FormKind::Worklog { key: key.to_owned() }, controls, false);
     }

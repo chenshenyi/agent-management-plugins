@@ -61,11 +61,22 @@ pub enum Bad {
     Number,
     Date,
     Required,
+    /// 不是選項裡的
+    Choice,
     Unsupported,
 }
 
 fn string<'value>(value: &'value Value, name: &str) -> &'value str {
     value.get(name).and_then(Value::as_str).unwrap_or_default()
+}
+
+/// 選項的代號，順序跟 `choices` 一樣：平常就是名稱；有重複或帶逗號（分不開好幾個）時用第幾個
+pub fn ids(choices: &[Choice]) -> Vec<String> {
+    let names: std::collections::BTreeSet<&str> = choices.iter().map(|one| one.label.as_str()).collect();
+    if names.len() == choices.len() && !names.iter().any(|one| one.contains(',') || one.trim() != *one) {
+        return choices.iter().map(|one| one.label.clone()).collect();
+    }
+    (0..choices.len()).map(|at| at.to_string()).collect()
 }
 
 /// 一個可以選的值：有代號就送代號
@@ -207,13 +218,37 @@ fn date(text: &str) -> bool {
 }
 
 impl Control {
-    pub fn new(meta: Meta, input: Input) -> Self {
+    pub fn new(mut meta: Meta, input: Input) -> Self {
+        // 網站上現在的值可能已經不在選項裡：留著，才看得到也不會被清掉
+        if let (Kind::One(choices) | Kind::Many(choices), Input::Picked(all)) = (&mut meta.kind, &input) {
+            for one in all {
+                if !choices.contains(one) {
+                    choices.push(one.clone());
+                }
+            }
+        }
         Self { meta, input }
     }
 
     pub fn empty(meta: Meta) -> Self {
         let input = current(&meta, &Value::Null);
-        Self { meta, input }
+        Self::new(meta, input)
+    }
+
+    /// 從下拉選單選的（或舊版的 App 打的名稱）；認不得的留著原來的字，存的時候說
+    pub fn choose(&mut self, text: &str) {
+        let (Kind::One(choices) | Kind::Many(choices)) = &self.meta.kind else {
+            self.input = Input::Text(text.to_owned());
+            return;
+        };
+        let wanted: Vec<&str> = match self.meta.kind {
+            Kind::Many(_) => text.split(',').map(str::trim).filter(|one| !one.is_empty()).collect(),
+            _ => Some(text.trim()).filter(|one| !one.is_empty()).into_iter().collect(),
+        };
+        let names = ids(choices);
+        let find = |name: &&str| choices.iter().zip(&names).find(|(_, id)| id == name).map(|(one, _)| one.clone());
+        let found: Option<Vec<Choice>> = wanted.iter().map(find).collect();
+        self.input = found.map_or_else(|| Input::Text(text.to_owned()), Input::Picked);
     }
 
     pub fn is_empty(&self) -> bool {
@@ -246,6 +281,7 @@ impl Control {
             Input::Text(text) => {
                 let text = text.trim();
                 Ok(match self.meta.kind {
+                    Kind::One(_) | Kind::Many(_) => return Err(Bad::Choice),
                     Kind::Long if cloud => adf::from_text(text),
                     Kind::Long => Value::String(text.replace('\r', "")),
                     Kind::Number => {
@@ -309,6 +345,29 @@ mod tests {
         assert_eq!(sprint.kind, Kind::Sprint);
         let odd = meta("customfield_3", &json!({ "schema": { "type": "option2" } }));
         assert_eq!(Control::empty(odd).encode(false), Err(Bad::Unsupported));
+    }
+
+    #[test]
+    fn a_choice_is_found_by_its_name_or_its_place() {
+        let of = |kind: &str, names: &[&str]| {
+            let allowed: Vec<_> =
+                names.iter().enumerate().map(|(at, name)| json!({ "id": at.to_string(), "value": name })).collect();
+            Control::empty(meta("customfield_1", &json!({ "schema": { "type": kind }, "allowedValues": allowed })))
+        };
+        let mut many = of("array", &["Web", "iOS"]);
+        many.choose("iOS,Web");
+        assert_eq!(many.encode(false), Ok(json!([{ "id": "1" }, { "id": "0" }])));
+        many.choose("iOS,Wat");
+        assert_eq!(many.encode(false), Err(Bad::Choice), "認不得的不會默默清掉");
+        many.choose("");
+        assert_eq!(many.encode(false), Ok(json!([])));
+        // 名稱帶逗號：代號是第幾個
+        let mut odd = of("option", &["A, B", "C"]);
+        odd.choose("0");
+        assert_eq!(odd.shown(), "A, B");
+        // 網站上的值已經不在選項裡
+        let gone = Control::new(of("option", &["C"]).meta, current(&odd.meta, &json!({ "id": "9", "value": "Old" })));
+        assert!(matches!(&gone.meta.kind, Kind::One(all) if all.len() == 2) && gone.shown() == "Old");
     }
 
     #[test]

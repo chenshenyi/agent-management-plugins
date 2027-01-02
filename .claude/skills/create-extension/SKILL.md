@@ -126,6 +126,19 @@ tags = ["狀態列"]
 - 圖示只有 App 認得的：`replace`、`list`、`tree`、`play`、`plus`、`minus`、`refresh`、`close`、`search`、`sparkles`、`eye`、`external`、`folder`、`file`、`filter`、`copy`、`stop`、`undo`、`case`、`regex`；不認得的畫成「⋯」。
 - SDK 只有常用的欄位。App 還支援勾選框、右鍵選單、多行欄位、確認對話框等（App 的 `docs/extensions.md`「分頁的列與動作」）；要用時把欄位加進 `sdk/src/lib.rs`，名稱照 App 的 `crates/plugin-api`。
 
+- 要使用者填東西時用 `fields`，`kind` 說要填的是哪一種內容，畫法由 App 決定。日期、選項不要做成「自己打」的文字框：
+
+  | `FieldKind` | 用在 | 值 |
+  |---|---|---|
+  | `Text`（`multiline`、`tall`） | 名稱、說明 | 打的字 |
+  | `Search` | 篩選 | 打的字 |
+  | `Number`（`min`、`max`） | 整數；有小數的用 `Text` | 整數 |
+  | `Date` | 日期 | `YYYY-MM-DD`，空的是沒有 |
+  | `Choice`、`Choices`（`options`） | 固定的選項，選一個或好幾個 | `id`；好幾個用逗號隔開，所以 `id` 不能有逗號 |
+
+  標題寫 `label`，可以不填的加 `optional`，`placeholder` 只拿來舉例。只能選一個又可以不填時，自己放一個 `id` 是空的選項。
+  改了送 `set:<id>` 加 `input`。舊版的 App 一律畫成文字框，所以收到選項以外的字要說出來，不要當成沒填。範例：`plugins/jira/src/view.rs` 的表單。
+
 **協定選哪個**：預設用 2（`run`，問一次開一次行程，狀態寫進 `request.data` 資料夾）。
 要記在記憶體、要自己推更新或要一直佔著資源時才用 3（`"protocol": 3`、`run_persistent`、`push`）；stdin 關了要在 300 ms 內結束。
 

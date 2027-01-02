@@ -5,7 +5,7 @@ use std::path::Path;
 use std::thread::sleep;
 use std::time::Duration;
 
-use am_plugin_sdk::{Request, Response};
+use am_plugin_sdk::{FieldKind, Request, Response};
 use serde_json::{Value, json};
 
 use crate::listing::{FILE, now};
@@ -254,9 +254,17 @@ fn a_status_that_needs_a_resolution_is_filled_in_here() {
     let form = stage.pick(&choose, "Done");
     assert!(form.confirm.is_none());
     assert!(stage.send(Some("save"), None, None).message.contains("Resolution"), "required");
-    let options = stage.send(Some("pick:resolution"), None, None);
-    let form = stage.pick(&options, "Fixed");
-    assert!(form.fields.iter().any(|one| one.placeholder == "Resolution *: Fixed"), "{:?}", form.fields);
+    let field = form.fields.iter().find(|one| one.label == "Resolution").unwrap();
+    assert_eq!(
+        (field.kind, field.optional, field.options.len()),
+        (FieldKind::Choice, false, 1),
+        "必填的沒有「沒有設」"
+    );
+    stage.type_into(&form, "resolution", "Nope");
+    assert!(stage.send(Some("save"), None, None).message.contains("choices"));
+    stage.type_into(&form, "resolution", "Fixed");
+    let form = stage.send(None, None, None);
+    assert!(form.fields.iter().any(|one| one.label == "Resolution" && one.value == "Fixed"), "{:?}", form.fields);
     let asked = stage.send(Some("save"), None, None);
     assert!(asked.confirm.as_ref().unwrap().text.contains("Resolution: Fixed"));
     stage.answer("POST", "issue/ABC-1/transitions", 204, &Value::Null);
@@ -508,12 +516,11 @@ fn a_new_issue_is_filled_in_from_createmeta_and_then_opened() {
         let choose = stage.send(Some("create"), None, None);
         let types = stage.pick(&choose, "ABC  App");
         let form = stage.pick(&types, "Bug");
-        assert!(form.fields.iter().any(|one| one.placeholder == "Reporter *: Mei"), "{:?}", form.fields);
+        assert!(form.fields.iter().any(|one| one.placeholder == "Reporter: Mei"), "{:?}", form.fields);
         stage.type_into(&form, "summary", "Crash");
         stage.type_into(&form, "description", "steps");
         assert!(stage.send(Some("save"), None, None).message.contains("Team"));
-        let options = stage.send(Some("pick:customfield_9"), None, None);
-        stage.pick(&options, "Web");
+        stage.type_into(&form, "customfield_9", "Web");
         let asked = stage.send(Some("save"), None, None);
         assert!(asked.confirm.as_ref().unwrap().text.contains("Summary: Crash"));
         stage.answer("POST", "issue", 201, &json!({ "key": "ABC-9" }));
@@ -751,5 +758,27 @@ fn disconnecting_deletes_the_kept_lists_even_while_one_is_on_its_way() {
         sleep(Duration::from_millis(40));
         assert!(!file.exists());
         stage.connect();
+    }
+}
+
+/// 畫面上的字都有中文：直接寫在 `tr("…")`、`button(request, …, "…")` 裡的，語系檔裡都要找得到
+#[test]
+fn what_is_written_on_the_tab_is_translated() {
+    let view = include_str!("view.rs");
+    let after = |start: &str| -> Vec<String> {
+        let found = view.split(start).skip(1).map(str::trim_start).filter_map(|rest| rest.strip_prefix('"'));
+        found.filter_map(|rest| rest.split_once('"')).map(|(text, _)| text.to_owned()).collect()
+    };
+    let titles = view.split("button(request, \"").skip(1).filter_map(|rest| {
+        let (_, title) = rest.split_once("\", \"")?;
+        Some(title.split_once('"')?.0.to_owned())
+    });
+    let all: Vec<String> = after("request.tr(").into_iter().chain(titles).collect();
+    assert!(all.len() > 50, "{}", all.len());
+    for (name, locale) in
+        [("zh-Hant", include_str!("../locales/zh-Hant.toml")), ("zh-Hans", include_str!("../locales/zh-Hans.toml"))]
+    {
+        let missing: Vec<_> = all.iter().filter(|text| !locale.contains(&format!("\n\"{text}\" = "))).collect();
+        assert!(missing.is_empty(), "{name}: {missing:?}");
     }
 }

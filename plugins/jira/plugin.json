@@ -4,7 +4,7 @@
   "bin": "jira",
   "title": "Jira",
   "description": "Work on Jira issues without the website: status, assignee, comments, fields and new issues",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "tags": [
     "Right sidebar",
     "Jira"

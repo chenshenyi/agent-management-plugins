@@ -170,15 +170,19 @@ impl Tab<'_> {
 
     fn show(&self, out: &mut Response) -> Result<(), String> {
         if let Some(form) = self.form() {
-            let field = |id: &str, placeholder: &str, value: String| Field {
+            let field = |id: &str, label: &str, value: String| Field {
                 id: id.to_owned(),
-                placeholder: self.say.tr(placeholder),
+                label: self.say.tr(label),
                 value,
                 ..Field::default()
             };
             out.fields = vec![
-                field("address", "Address, such as localhost:5173", form.address),
-                field("title", "Name (the address if empty)", form.title),
+                Field { placeholder: "localhost:5173".to_owned(), ..field("address", "Address", form.address) },
+                Field {
+                    optional: true,
+                    placeholder: self.say.tr("The address if empty"),
+                    ..field("title", "Name", form.title)
+                },
             ];
             let save = if form.id.is_some() { "Save" } else { "Add" };
             out.commands = vec![button("save", self.say.tr(save)), button("cancel", self.say.tr("Cancel"))];
