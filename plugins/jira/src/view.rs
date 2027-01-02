@@ -5,6 +5,7 @@ use am_plugin_sdk::{Action, Choice, Choose, Confirm, Field, Prompt, Request, Res
 use crate::account::{Account, clean};
 use crate::api::{Found, Person, Problem};
 use crate::issue::{Related, Said, Stage, Summary, identities};
+use crate::listing::now;
 use crate::meta::{Input, Kind, Meta};
 use crate::state::{Asking, Form, FormKind, Note, Opened, Opt, PRESETS, Pick, Purpose, Saved, State};
 use crate::write::{Told, Write};
@@ -258,6 +259,17 @@ fn listed(request: &Request, one: &Summary, depth: u32) -> Row {
     }
 }
 
+/// 看到的是多久以前的
+fn ago(request: &Request, seconds: u64) -> String {
+    let (text, count) = match seconds {
+        ..60 => return request.tr("just now"),
+        60..3600 => ("{count} min ago", seconds / 60),
+        3600..86400 => ("{count} h ago", seconds / 3600),
+        _ => ("{count} d ago", seconds / 86400),
+    };
+    fill(&request.tr(text), &[("count", &count.to_string())])
+}
+
 fn heading(text: String) -> Row {
     Row { text, strong: true, ..Row::default() }
 }
@@ -293,8 +305,12 @@ fn list(request: &Request, state: &State, here: Option<&str>, saved: &[Saved], r
         let text = fill(&request.tr("This branch: {key}"), &[("key", key)]);
         response.rows.push(Row { id: key.to_owned(), text, strong: true, ..Row::default() });
     }
-    match &state.list.found {
+    if let Some(problem) = &state.list.trouble {
+        response.lines.push(explain(request, problem));
+    }
+    match state.list.found() {
         Some(Ok(Found { issues, more })) => {
+            response.summary = ago(request, now().saturating_sub(state.list.seen));
             if issues.is_empty() {
                 response.lines.push(request.tr("No issues"));
             }
@@ -596,6 +612,8 @@ pub fn draw(request: &Request, state: &mut State, here: Option<&str>, saved: &[S
     {
         let (title, text, warning) = describe(request, write);
         response.confirm = Some(Confirm {
+            // 有警告的都是會弄丟東西的
+            safe: warning.is_empty(),
             title,
             text,
             warning,

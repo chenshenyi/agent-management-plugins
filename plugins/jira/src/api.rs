@@ -4,6 +4,7 @@
 use std::sync::{Arc, OnceLock};
 use std::time::Duration;
 
+use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use ureq::tls::TlsConfig;
 use ureq::{Agent, Body, http};
@@ -33,7 +34,7 @@ pub enum Problem {
 
 pub type Outcome<T> = Result<T, Problem>;
 
-#[derive(Debug, Clone, Default, PartialEq, Eq)]
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Found {
     pub issues: Vec<Summary>,
     /// 後面還有，沒列出來

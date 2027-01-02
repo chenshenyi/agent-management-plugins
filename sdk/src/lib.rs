@@ -66,6 +66,8 @@ pub struct Response {
     pub lines: Vec<String>,
     pub actions: Vec<Action>,
     pub message: String,
+    /// 分頁：寫在標題右邊的一句話，收合也看得到
+    pub summary: String,
     pub chips: Vec<Chip>,
     /// 分頁：輸入框的提示字（空的不顯示）與各列
     pub placeholder: String,
@@ -114,6 +116,8 @@ pub struct Confirm {
     pub label: String,
     pub action: String,
     pub item: String,
+    /// 按下去不會拿掉或蓋掉東西：按鈕用主要的顏色，不用紅的
+    pub safe: bool,
 }
 
 #[derive(Debug, Default, Clone, PartialEq, Eq, Serialize)]

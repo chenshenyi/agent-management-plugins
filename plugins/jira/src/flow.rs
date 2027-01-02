@@ -712,7 +712,6 @@ impl Tab {
                     (state.preset, state.jql, state.key) = ("sprint".to_owned(), jql, None);
                     state.leave();
                     state.list.clear();
-                    state.search_wanted = true;
                 }
                 Ok(None) => state.told.push(Note::Say("That board has no sprint in progress")),
                 Err(problem) => state.told.push(Note::Failed(problem)),

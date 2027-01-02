@@ -8,6 +8,7 @@ mod branch;
 mod fields;
 mod flow;
 mod issue;
+mod listing;
 mod meta;
 #[cfg(test)]
 mod server;

@@ -1,11 +1,12 @@
 //! 一張單：清單上的一行、每個欄位，與能換到哪些狀態。
 
+use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
 
 use crate::api::id_of;
 use crate::fields::{text, time};
 
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Stage {
     #[default]
     Waiting,
@@ -13,7 +14,7 @@ pub enum Stage {
     Done,
 }
 
-#[derive(Debug, Clone, Default, PartialEq, Eq)]
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Summary {
     pub key: String,
     pub title: String,

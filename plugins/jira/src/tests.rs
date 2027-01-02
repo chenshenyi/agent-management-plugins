@@ -1,5 +1,6 @@
 //! 整個分頁對假 Jira 走一遍，Cloud 與自架兩種。
 
+use std::fs;
 use std::path::Path;
 use std::thread::sleep;
 use std::time::Duration;
@@ -7,6 +8,7 @@ use std::time::Duration;
 use am_plugin_sdk::{Request, Response};
 use serde_json::{Value, json};
 
+use crate::listing::{FILE, now};
 use crate::server::{Scratch, Server};
 use crate::tab::{Tab, query};
 
@@ -306,7 +308,8 @@ fn comments_are_written_edited_and_deleted() {
         let box_id = shown.fields[0].id.clone();
         stage.send(Some(&format!("set:{box_id}")), None, Some("one\n\ntwo"));
         let asked = stage.send(Some("comment"), None, None);
-        assert!(asked.confirm.as_ref().unwrap().text.ends_with("one\n\ntwo"));
+        let confirm = asked.confirm.as_ref().unwrap();
+        assert!(confirm.text.ends_with("one\n\ntwo") && confirm.safe);
         let body = |text: &str| if cloud { crate::adf::from_text(text) } else { json!(text) };
         stage.answer("POST", "issue/ABC-1/comment", 201, &json!({ "id": "102" }));
         stage.answer("GET", "issue/ABC-1/comment/102", 200, &json!({ "id": "102", "body": body("one\n\ntwo") }));
@@ -338,7 +341,8 @@ fn comments_are_written_edited_and_deleted() {
         assert!(sent[0].contains(r#""visibility":{"type":"role","value":"Developers"}"#), "{sent:?}");
 
         let asked = stage.send(Some("delete-comment"), Some("100"), None);
-        assert!(asked.confirm.as_ref().unwrap().text.contains("mine"));
+        let confirm = asked.confirm.as_ref().unwrap();
+        assert!(confirm.text.contains("mine") && !confirm.safe);
         stage.answer("DELETE", "issue/ABC-1/comment/100", 204, &Value::Null);
         stage.answer("GET", "issue/ABC-1/comment/100", 404, &Value::Null);
         let done = stage.agree(&asked);
@@ -411,7 +415,8 @@ fn a_cloud_description_with_formatting_warns_before_it_is_flattened() {
     assert!(form.fields.iter().any(|one| one.note && one.placeholder.contains("formatting")));
     stage.type_into(&form, "description", "new");
     let asked = stage.send(Some("save"), None, None);
-    assert!(!asked.confirm.as_ref().unwrap().warning.is_empty());
+    let confirm = asked.confirm.as_ref().unwrap();
+    assert!(!confirm.warning.is_empty() && !confirm.safe);
     stage.answer("PUT", "issue/ABC-1", 204, &Value::Null);
     stage.answer("GET", "issue/ABC-1", 200, &json!({ "fields": { "description": crate::adf::from_text("new") } }));
     let done = stage.agree(&asked);
@@ -522,6 +527,10 @@ fn a_new_issue_is_filled_in_from_createmeta_and_then_opened() {
             "{sent:?}"
         );
         assert_eq!(sent[0].contains(r#""type":"doc""#), cloud);
+        // 清單裡該有新的單：存著的不算數，回去就重查
+        assert!(!stage.data.path().join(FILE).exists());
+        stage.send(Some("back"), None, None);
+        assert!(stage.jira.seen().iter().any(|one| one.contains("search")) && stage.data.path().join(FILE).exists());
     }
 }
 
@@ -641,4 +650,106 @@ fn odd_keys_are_not_sent_and_text_becomes_a_search() {
     assert_eq!(query("login (page)"), "text ~ \"login page\" ORDER BY updated DESC");
     assert_eq!(query("status is not empty"), "status is not empty");
     assert_eq!(query("project = ABC"), "project = ABC");
+}
+
+fn searches(stage: &Stage) -> usize {
+    stage.jira.seen().iter().filter(|one| one.starts_with("GET /rest/api/2/search")).count()
+}
+
+/// 存著的清單當作 `seconds` 秒前查的
+fn aged(stage: &Stage, seconds: u64) {
+    let file = stage.data.path().join(FILE);
+    let mut all: Value = serde_json::from_slice(&fs::read(&file).unwrap()).unwrap();
+    for one in all.as_array_mut().unwrap() {
+        one["at"] = json!(now() - seconds);
+    }
+    fs::write(file, all.to_string()).unwrap();
+}
+
+#[test]
+fn a_list_is_kept_for_ten_minutes_and_shown_at_once_after_a_restart() {
+    let mut stage = Stage::new(false);
+    stage.connect();
+    stage.send(Some("reported"), None, None);
+    assert_eq!(searches(&stage), 1);
+    let back = stage.send(Some("mine"), None, None);
+    assert_eq!(
+        (row(&back, "ABC-1").detail.as_str(), back.summary.as_str(), searches(&stage)),
+        ("To Do", "just now", 0)
+    );
+    stage.send(Some("refresh"), None, None);
+    assert_eq!(searches(&stage), 1, "refresh always asks");
+
+    stage.tab = Tab::default();
+    assert_eq!(row(&stage.send(None, None, None), "ABC-1").detail, "To Do");
+    assert_eq!(searches(&stage), 0);
+
+    // 太舊的先給舊的，同時重查
+    aged(&stage, 900);
+    stage.jira.answer("GET search", 200, &json!({ "total": 1, "issues": [issue("ABC-1", "Done")] }));
+    stage.tab = Tab::default();
+    let first = stage.tab.handle(&ask(stage.data.path(), None, None, None));
+    assert_eq!(
+        (row(&first, "ABC-1").detail.as_str(), first.summary.as_str(), first.pending),
+        ("To Do", "15 min ago", true)
+    );
+    let fresh = stage.send(None, None, None);
+    assert_eq!(
+        (row(&fresh, "ABC-1").detail.as_str(), fresh.summary.as_str(), searches(&stage)),
+        ("Done", "just now", 1)
+    );
+}
+
+#[test]
+fn a_refresh_that_fails_keeps_the_list_and_says_why() {
+    let mut stage = Stage::new(false);
+    stage.connect();
+    aged(&stage, 7300);
+    stage.jira.answer("GET search", 500, &json!({ "errorMessages": ["down for maintenance"] }));
+    stage.tab = Tab::default();
+    for _ in 0..2 {
+        let shown = stage.send(None, None, None);
+        assert_eq!((row(&shown, "ABC-1").detail.as_str(), shown.summary.as_str()), ("To Do", "2 h ago"));
+        assert!(shown.lines.iter().any(|one| one.contains("down for maintenance")), "{:?}", shown.lines);
+    }
+    assert_eq!(searches(&stage), 1, "not asked again right away");
+}
+
+#[test]
+fn what_was_changed_here_is_in_the_kept_lists_and_the_other_ones_are_asked_again() {
+    let mut stage = Stage::new(false);
+    stage.connect();
+    stage.send(Some("reported"), None, None);
+    stage.send(None, Some("ABC-1"), None);
+    stage.jira.seen();
+    let asked = stage.send(Some("assign-me"), None, None);
+    stage.answer("PUT", "issue/ABC-1/assignee", 204, &Value::Null);
+    let mut now = issue("ABC-1", "To Do");
+    now["fields"]["assignee"] = json!({ "name": "mei", "displayName": "Mei" });
+    stage.jira.answer("GET issue/ABC-1", 200, &now);
+    stage.agree(&asked);
+    let back = stage.send(Some("back"), None, None);
+    assert!(row(&back, "ABC-1").text.ends_with("Medium · Mei"));
+    assert_eq!(searches(&stage), 0);
+    // 「交給我的」現在多了一張，只有網站知道：先給舊的，同時重查
+    stage.jira.answer("GET search", 200, &json!({ "total": 2, "issues": [issue("ABC-2", "To Do"), now] }));
+    let first = stage.tab.handle(&ask(stage.data.path(), Some("mine"), None, None));
+    assert!(row(&first, "ABC-1").text.ends_with("Medium · Mei") && first.pending && first.summary == "just now");
+    assert_eq!(row(&stage.send(None, None, None), "ABC-2").detail, "To Do");
+    assert_eq!(searches(&stage), 1);
+}
+
+#[test]
+fn disconnecting_deletes_the_kept_lists_even_while_one_is_on_its_way() {
+    let mut stage = Stage::new(false);
+    stage.connect();
+    let file = stage.data.path().join(FILE);
+    assert!(file.exists());
+    for _ in 0..10 {
+        stage.tab.handle(&ask(stage.data.path(), Some("refresh"), None, None));
+        stage.tab.handle(&ask(stage.data.path(), Some("disconnect"), None, None));
+        sleep(Duration::from_millis(40));
+        assert!(!file.exists());
+        stage.connect();
+    }
 }

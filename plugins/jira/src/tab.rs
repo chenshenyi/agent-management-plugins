@@ -1,6 +1,6 @@
 //! 分頁的動作。要問網站的都丟到另一條執行緒，做完放回來；期間回 `pending`，主程式稍後再問。
 
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 use std::thread;
 
@@ -9,6 +9,7 @@ use am_plugin_sdk::{Request, Response};
 use crate::account::{Account, clean};
 use crate::api::{Client, Problem};
 use crate::branch;
+use crate::listing;
 use crate::state::{Asking, Note, PRESETS, Saved, State};
 use crate::store::{self, SAVED};
 use crate::view;
@@ -24,6 +25,8 @@ fn lock(shared: &Shared) -> MutexGuard<'_, State> {
 pub struct Tab {
     state: Shared,
     client: Option<Client>,
+    /// 自己的資料夾
+    data: PathBuf,
 }
 
 /// 搜尋框的字：像 JQL 就照原樣，其他的找文字
@@ -81,18 +84,44 @@ impl Tab {
 
     pub fn search(&self) {
         let mut state = self.state();
-        let (turn, jql) = (state.list.begin(), state.jql.clone());
+        let (turn, jql, at) = (state.list.begin(), state.jql.clone(), listing::now());
         drop(state);
-        self.ask(move |client| client.search(&jql), move |state, found| state.list.end(turn, found));
+        let data = self.data.clone();
+        self.ask(
+            move |client| client.search(&jql),
+            move |state, found| {
+                // 中斷連線之後才回來的沒有帳號，不會把刪掉的清單又寫回去
+                if let (Some(found), Some(account)) = (state.list.end(turn, at, found), &state.account) {
+                    listing::keep(&data, account, &state.jql, at, found);
+                }
+            },
+        );
     }
 
+    /// 看清單：先給存著的，沒有或太舊才問網站
+    fn look(&self) {
+        let mut state = self.state();
+        if state.key.is_some() || state.jql.is_empty() || state.list.busy() {
+            return;
+        }
+        if state.list.found().is_none()
+            && let Some(kept) = state.account.as_ref().and_then(|one| listing::recall(&self.data, one, &state.jql))
+        {
+            state.list.restore(kept);
+        }
+        let due = state.list.due(listing::now());
+        drop(state);
+        if due {
+            self.search();
+        }
+    }
+
+    /// 換條件；這一輪最後會去拿清單
     pub fn show(&self, preset: &str, jql: String) {
         let mut state = self.state();
         (state.preset, state.jql, state.key) = (preset.to_owned(), jql, None);
         state.leave();
         state.list.clear();
-        drop(state);
-        self.search();
     }
 
     fn preset(&self, id: &str) {
@@ -126,6 +155,7 @@ impl Tab {
     }
 
     pub fn write(&self, write: Write) {
+        let data = self.data.clone();
         self.act_once(
             move |client| {
                 let ran = write.run(client);
@@ -135,29 +165,30 @@ impl Tab {
                 };
                 (write, ran, again)
             },
-            |state, (write, ran, again)| {
+            move |state, (write, ran, again)| {
                 if ran.done {
                     let number = state.next();
                     match &write {
                         Write::Comment { key, edit: None, .. } => {
                             state.drafts.insert(key.clone(), (number, String::new()));
                         }
-                        Write::Create { .. } => state.list.clear(),
+                        // 新的單該列在哪幾份，只有網站知道
+                        Write::Create { .. } => {
+                            state.list.clear();
+                            drop(listing::forget(&data));
+                        }
                         _ => {}
                     }
                     if state.form.as_ref().is_some_and(|form| crate::flow::wrote(&form.kind, &write)) {
                         state.form = None;
                     }
                 }
-                if let (Some(Ok(detail)), Some(found)) = (&ran.detail, &mut state.list.found) {
-                    let key = &detail.summary.key;
-                    found
-                        .as_mut()
-                        .ok()
-                        .into_iter()
-                        .flat_map(|found| found.issues.iter_mut())
-                        .filter(|one| one.key == *key)
-                        .for_each(|one| *one = detail.summary.clone());
+                // 沒成功的沒有動到什麼；斷線、重讀不到的可能已經改了
+                let untouched = matches!(ran.told, Told::Failed(_) | Told::NoMove | Told::Created(_));
+                if !untouched && state.account.is_some() {
+                    let new = ran.detail.as_ref().and_then(|one| one.as_ref().ok()).map(|one| &one.summary);
+                    state.list.wrote(new);
+                    listing::wrote(&data, &state.jql, new);
                 }
                 if let Some(Ok(opened)) = again
                     && state.key.as_deref() == Some(write.key())
@@ -202,7 +233,7 @@ impl Tab {
 
     fn disconnect(&mut self, data: &Path) {
         let mut state = self.state();
-        if let Err(error) = Account::forget(data) {
+        if let Err(error) = Account::forget(data).and_then(|()| listing::forget(data)) {
             state.told.push(Note::Unwritten(error.to_string()));
             return;
         }
@@ -344,6 +375,7 @@ impl Tab {
     }
 
     pub fn handle(&mut self, request: &Request) -> Response {
+        self.data.clone_from(&request.data);
         if self.client.is_none()
             && let Some(account) = Account::load(&request.data)
         {
@@ -368,7 +400,7 @@ impl Tab {
         response
     }
 
-    /// 第一次打開、開完新單之後要自己做的事
+    /// 第一次打開、換條件、清單太舊、開完新單之後要自己做的事
     fn settle(&self) {
         let state = self.state();
         // 剛中斷連線：沒有東西可問
@@ -378,18 +410,11 @@ impl Tab {
         let first = state.jql.is_empty() && state.key.is_none();
         let opening = state.key.clone().filter(|_| !state.detail.busy && state.detail.found.is_none());
         let boards = !state.boards.busy && state.boards.found.is_none();
-        // 開完新單之後清單要重查
-        let stale = state.key.is_none() && !state.jql.is_empty() && !state.list.busy && state.list.found.is_none();
         drop(state);
-        if stale {
-            self.search();
-        }
-        if std::mem::take(&mut self.state().search_wanted) {
-            self.search();
-        }
         if first {
             self.preset("mine");
         }
+        self.look();
         if let Some(key) = opening {
             self.open(&key);
         }

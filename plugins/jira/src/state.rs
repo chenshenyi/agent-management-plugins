@@ -6,8 +6,9 @@ use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
 use crate::account::Account;
-use crate::api::{Found, Person, Problem};
+use crate::api::{Person, Problem};
 use crate::issue::{Detail, Move};
+use crate::listing::Listing;
 use crate::meta::{Choice, Control, Meta};
 use crate::write::{Told, Write};
 
@@ -33,6 +34,11 @@ impl<T> Default for Slot<T> {
 }
 
 impl<T> Slot<T> {
+    /// 這個答案是不是最後問的那一次的
+    pub const fn current(&self, turn: u64) -> bool {
+        self.turn == turn
+    }
+
     pub fn begin(&mut self) -> u64 {
         self.turn += 1;
         self.busy = true;
@@ -43,6 +49,11 @@ impl<T> Slot<T> {
         if self.turn == turn {
             (self.busy, self.found) = (false, Some(found));
         }
+    }
+
+    /// 還在路上的答案不要了，看到的留著
+    pub const fn drop_answer(&mut self) {
+        (self.turn, self.busy) = (self.turn + 1, false);
     }
 
     pub fn clear(&mut self) {
@@ -199,9 +210,7 @@ pub struct State {
     /// 現成條件的代號；搜尋時是空的
     pub preset: String,
     pub jql: String,
-    pub list: Slot<Found>,
-    /// 條件換好了，下一步去搜尋
-    pub search_wanted: bool,
+    pub list: Listing,
     /// 正在看哪一張單
     pub key: Option<String>,
     pub detail: Slot<Opened>,
@@ -226,9 +235,12 @@ pub struct State {
 
 impl State {
     pub const fn busy(&self) -> bool {
-        // 後兩個是下一輪請求要自己做的事，主程式要再問一次
-        let unread = self.key.is_some() && self.detail.found.is_none();
-        self.acting || self.list.busy || self.detail.busy || self.boards.busy || self.search_wanted || unread
+        // 最後一個是下一輪請求要自己做的事，主程式要再問一次
+        let unread = match self.key {
+            Some(_) => self.detail.found.is_none(),
+            None => !self.jql.is_empty() && self.list.found().is_none(),
+        };
+        self.acting || self.list.busy() || self.detail.busy || self.boards.busy || unread
     }
 
     pub const fn next(&mut self) -> u64 {

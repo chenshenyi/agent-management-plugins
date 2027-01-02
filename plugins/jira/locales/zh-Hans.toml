@@ -85,3 +85,7 @@ tags = ["右侧栏", "Jira"]
 "The connection broke after sending. Check {key} before doing it again" = "发送后连接断开。请先查看 {key}，再决定是否重做"
 "Sent, but {key} does not show what was sent. Check it" = "已发送，但 {key} 上的值与发送的不一致，请检查"
 "Sent, but {key} could not be read back" = "已发送，但无法重新读取 {key}"
+"just now" = "刚刚"
+"{count} min ago" = "{count} 分钟前"
+"{count} h ago" = "{count} 小时前"
+"{count} d ago" = "{count} 天前"
